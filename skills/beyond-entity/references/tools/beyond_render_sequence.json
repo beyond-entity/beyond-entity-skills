@@ -1,0 +1,116 @@
+{
+  "name": "beyond_render_sequence",
+  "description": "Save a self-contained HTML sequence diagram. MUST read BOTH code and current BE definitions before calling; filter Transformation IDs against the requested code execution path. Read diagram_rendering_guide. Supply explicit ordered participants and steps; BE Transformation order is NOT execution order. participants are BE Entity/Processor IDs in display order. Steps use call/return/self, or alt/else/opt/loop/end block markers. Each step may cite selected transformation_ids and source_refs (caller-provided file/function/line evidence, not server-verified code). Reuses architecture view list/get/refresh, HTML resource and WebView routes. Does not modify BE designs.",
+  "source_mcp_version": "3.2.54",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 4000,
+        "default": ""
+      },
+      "participants": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "maxItems": 40,
+        "uniqueItems": true
+      },
+      "steps": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 300,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "message"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "call",
+                "return",
+                "self",
+                "alt",
+                "else",
+                "opt",
+                "loop",
+                "end"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "from": {
+              "type": "string"
+            },
+            "to": {
+              "type": "string"
+            },
+            "transformation_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxItems": 200,
+              "default": []
+            },
+            "source_refs": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "default": "light"
+      },
+      "include_html": {
+        "type": "boolean",
+        "default": false
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ],
+        "default": "auto",
+        "description": "Transport delivery for large HTML results. Resources request full delivery."
+      }
+    },
+    "required": [
+      "title",
+      "participants",
+      "steps"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

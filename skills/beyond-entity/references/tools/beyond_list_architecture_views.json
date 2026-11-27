@@ -1,0 +1,26 @@
+{
+  "name": "beyond_list_architecture_views",
+  "description": "List saved architecture snapshots owned by the current user in the active project/branch. Current object permissions are checked before exposing snapshot metadata.",
+  "source_mcp_version": "3.2.54",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 50
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

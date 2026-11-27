@@ -1,0 +1,35 @@
+{
+  "name": "beyond_refresh_architecture_view",
+  "description": "Re-read exactly the saved selection against current BE data and create a NEW snapshot. Does not discover or add other transformations; the previous snapshot is preserved. Fails if selected objects/transformations are missing or no longer accessible.",
+  "source_mcp_version": "3.2.54",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "view_id": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{32}$"
+      },
+      "include_html": {
+        "type": "boolean",
+        "default": false
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ],
+        "default": "auto",
+        "description": "Transport delivery for large HTML results. Resources request full delivery."
+      }
+    },
+    "required": [
+      "view_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

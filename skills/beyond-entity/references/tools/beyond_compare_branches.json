@@ -1,7 +1,7 @@
 {
   "name": "beyond_compare_branches",
   "description": "Compare two branches.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {

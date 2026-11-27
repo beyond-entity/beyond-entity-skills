@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_processor",
   "description": "Get processor details with ports, attributes, optional transformations, and lineage. Optional lineage uses context/focused defaults. Inspect lineage_status; follow its continuation with beyond_get_lineage. logical returns a flat graph. Partial/focused lineage cannot prove absence. context returns direct_detail and remote_summary records with interpretation metadata. Repeated summary IDs across pages are additive fragments, not duplicates; process each page_index once. Explicit physical preserves legacy detail shape. For Controller edits, use the current processor_info.endpoints and preserve returned endpoint/contract IDs. Retrieval does not auto-create missing contracts; verified handlers are synchronized on creation/modification.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -277,6 +277,93 @@
             },
             "raw_expression": "issued_qty = issued_qty + :issuedCount"
           }
+        ]
+      },
+      "canvas_object_diagram_info": {
+        "type": "object",
+        "properties": {
+          "logical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          },
+          "physical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          }
+        },
+        "required": [
+          "logical_canvas",
+          "physical_canvas"
         ]
       },
       "filter_item": {
@@ -878,6 +965,10 @@
           "lineage_status": {
             "type": "object",
             "description": "Lineage coverage only (separate from inventory/search pagination). complete means this single response includes the whole selected traversal; traversal_complete means traversal finished across all graph pages. focused is policy-limited. Follow continuation.tool/cursor until exhausted; combine all prior pages. A depth/path/state limit requires a narrower or deeper new query."
+          },
+          "diagram_info": {
+            "$ref": "#/definitions/canvas_object_diagram_info",
+            "description": "Only included by beyond_get_canvas with include_diagram_info=true. No placement in the requested canvas means both sides are null."
           }
         }
       },

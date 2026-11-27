@@ -1,0 +1,39 @@
+{
+  "name": "beyond_get_architecture_view",
+  "description": "Open a saved snapshot without refreshing its data. Re-checks current permissions. The self-contained HTML can be loaded by a BE WebView or browser; use the resource_uri or include_html.",
+  "source_mcp_version": "3.2.54",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "view_id": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{32}$"
+      },
+      "include_html": {
+        "type": "boolean",
+        "default": true
+      },
+      "include_graph": {
+        "type": "boolean",
+        "default": false
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ],
+        "default": "auto",
+        "description": "Transport delivery for large HTML results. Resources request full delivery."
+      }
+    },
+    "required": [
+      "view_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

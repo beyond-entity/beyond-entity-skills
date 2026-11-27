@@ -1,7 +1,7 @@
 {
   "name": "beyond_load_schema",
   "description": "Load all entity and processor schemas for the current Platform project. Use once at session start and again before coding from confirmed design so the AI can cache the current schema for auto-completion and code generation. Keep this schema, including each processor's transformations, in the AI's temporary or working context while coding. Returns schema without lineage details; each returned processor also includes its transformations. Compact mode still includes stable ids such as entity_id, processor_id, and attribute_id in their natural enclosing objects.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -263,6 +263,93 @@
             },
             "raw_expression": "issued_qty = issued_qty + :issuedCount"
           }
+        ]
+      },
+      "canvas_object_diagram_info": {
+        "type": "object",
+        "properties": {
+          "logical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          },
+          "physical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          }
+        },
+        "required": [
+          "logical_canvas",
+          "physical_canvas"
         ]
       },
       "constraint": {
@@ -745,6 +832,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "diagram_info": {
+            "$ref": "#/definitions/canvas_object_diagram_info",
+            "description": "Only included by beyond_get_canvas with include_diagram_info=true. No placement in the requested canvas means both sides are null."
           }
         }
       },
@@ -1930,6 +2021,10 @@
           "lineage_status": {
             "type": "object",
             "description": "Lineage coverage only (separate from inventory/search pagination). complete means this single response includes the whole selected traversal; traversal_complete means traversal finished across all graph pages. focused is policy-limited. Follow continuation.tool/cursor until exhausted; combine all prior pages. A depth/path/state limit requires a narrower or deeper new query."
+          },
+          "diagram_info": {
+            "$ref": "#/definitions/canvas_object_diagram_info",
+            "description": "Only included by beyond_get_canvas with include_diagram_info=true. No placement in the requested canvas means both sides are null."
           }
         }
       },

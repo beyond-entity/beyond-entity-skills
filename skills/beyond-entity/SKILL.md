@@ -18,6 +18,7 @@ Use BE as the shared, persistent architecture memory. Keep intended design, veri
 
 ## Rules for every workflow
 
+- Before calling `beyond_render_architecture` or `beyond_render_sequence`, read BOTH the relevant code and current BE definitions; filter Transformation IDs against the requested execution path. Search hits, names and Processor ownership alone are insufficient. Follow [Diagram rendering](references/diagram-rendering.md).
 - Respect project checkout, current permissions and locks. Use returned IDs and verified code/configuration/requirements; do not guess objects, routes, framework types or fields.
 - Keep physical identifiers separate from logical business names. Use the user's language for logical names; preserve verified physical names and IDs.
 - Read the full applicable guide content. `delivery=reference` is sufficient only while that revision's full content remains in context. Otherwise follow `details` or call `beyond_get_definitions` with the guide ID, `mode="full"`, `include_examples=true`. Assemble every transport page.
@@ -30,6 +31,7 @@ Use BE as the shared, persistent architecture memory. Keep intended design, veri
 
 | Task | Reference |
 | --- | --- |
+| Architecture/sequence HTML, code-based Transformation filtering and saved WebViews | [Diagram rendering](references/diagram-rendering.md) |
 | Project selection, context recovery, project documents | [Project context](references/project-context.md) |
 | Model/type selection, entities, attributes, constraints, relationships | [Modeling](references/modeling.md) |
 | Processor INPUT/LOOKUP/OUTPUT, HTTP routes, nested contracts | [Processors and contracts](references/processors.md) |
@@ -45,6 +47,6 @@ For an exact tool input/output shape, use [the tool index](references/tools.md),
 
 ## Existing server behavior
 
-Baseline: inspected `beserv` source at MCP **3.2.53**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Prefer live definitions when runtime versions differ; confirm source-only features are deployed before using them.
+Baseline: inspected `beserv` source at MCP **3.2.54**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Prefer live definitions when runtime versions differ; confirm source-only features are deployed before using them.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.

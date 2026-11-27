@@ -4,6 +4,7 @@ Read only the applicable guide. These are baseline source-generated bodies, not 
 
 | Guide | Read when |
 | --- | --- |
+| [diagram_rendering_guide](guides/diagram_rendering_guide.json) | Render architecture/sequence HTML only after reading code and BE and filtering Transformations. |
 | [design_navigation_guide](guides/design_navigation_guide.json) | Discover current technologies before selecting a model. |
 | [model_selection_guide](guides/model_selection_guide.json) | Compare model boundaries when the technology choice is unclear. |
 | [transformation_design_guide](guides/transformation_design_guide.json) | Design actual data movement across UI, service and storage layers. |

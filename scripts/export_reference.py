@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "skills" / "beyond-entity" / "references"
 GUIDES = {
+    "diagram_rendering_guide": "Render architecture/sequence HTML only after reading code and BE and filtering Transformations.",
     "design_navigation_guide": "Discover current technologies before selecting a model.",
     "model_selection_guide": "Compare model boundaries when the technology choice is unclear.",
     "transformation_design_guide": "Design actual data movement across UI, service and storage layers.",
@@ -81,6 +82,8 @@ def export(source: Path) -> None:
         "be_mcp_core/guide_delivery.py", "be_mcp_core/response_paging.py",
         "be_mcp_core/tool_registry.py", "be_mcp_core/development_tools.py",
         "be_mcp_core/version.py", "be_mcp_core/reader_contract.py",
+        "be_mcp_core/architecture_tools.py", "be_mcp_core/sequence_renderer.py",
+        "be_mcp_core/architecture_renderer.py", "be_mcp_core/architecture_routing.py",
         "be_desktop/mcp_server.py", "be_server/mcp/service.py",
         "docs/beyond_entity_mcp_usage_guide_en.md", "docs/beyond_entity_mcp_usage_guide_ko.md",
         "be_core/project_db/attribute_security.py", "be_core/project_db/pii.py",

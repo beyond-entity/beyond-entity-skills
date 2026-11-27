@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.53; 101 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.54; 107 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -25,6 +25,12 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_get_model](tools/beyond_get_model.json) | `model_id` | declared |
 | [beyond_get_entity](tools/beyond_get_entity.json) | `entity_id` | declared |
 | [beyond_get_processor](tools/beyond_get_processor.json) | `processor_id` | declared |
+| [beyond_render_sequence](tools/beyond_render_sequence.json) | `title`, `participants`, `steps` | not declared |
+| [beyond_render_architecture](tools/beyond_render_architecture.json) | `title` | not declared |
+| [beyond_list_architecture_views](tools/beyond_list_architecture_views.json) | — | not declared |
+| [beyond_get_architecture_view](tools/beyond_get_architecture_view.json) | `view_id` | not declared |
+| [beyond_refresh_architecture_view](tools/beyond_refresh_architecture_view.json) | `view_id` | not declared |
+| [beyond_grep](tools/beyond_grep.json) | `query` | not declared |
 
 ## MCP review board
 

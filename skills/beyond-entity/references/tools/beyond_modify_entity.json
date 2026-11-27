@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity",
   "description": "Modify entity properties.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {

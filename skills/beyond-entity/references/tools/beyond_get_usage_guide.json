@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_usage_guide",
   "description": "Get workflow guide for common tasks. Call this when unsure how to proceed or need step-by-step instructions. Official Skill: https://github.com/beyond-entity/beyond-entity-skills. Use workflow=skill_installation for complete ZIP download, verification and client installation guidance.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -23,7 +23,11 @@
           "code_analysis_guide",
           "checkpoint_run",
           "checkpoint_run_guide",
-          "skill_installation"
+          "skill_installation",
+          "diagram_rendering",
+          "diagram_rendering_guide",
+          "architecture_rendering",
+          "sequence_rendering"
         ],
         "default": "getting_started",
         "description": "Workflow name. Security aliases: security_findings/security_findings_guide and attribute_security/attribute_security_guide."

@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_transformations",
   "description": "Get transformations of a processor.",
-  "source_mcp_version": "3.2.53",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {

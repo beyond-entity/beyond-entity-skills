@@ -1,0 +1,76 @@
+{
+  "name": "beyond_render_architecture",
+  "description": "Create and persist a self-contained HTML architecture snapshot for the requested logic. MUST read BOTH source code and current BE definitions before calling; filter Transformation IDs against the requested code execution path, never names or Processor ownership alone. Read diagram_rendering_guide. Pass ONLY explicitly selected transformation_ids; never include all transformations of matched objects. The server re-reads names, attributes, models and exact transformation references, adding only required endpoints. Groups use BE app layer display names where defined, otherwise model names; layers remain scoped to their model. All boxes start collapsed. Returns saved HTML/resource references; include_html returns the HTML itself. Snapshots do not change BE canvas layouts. Refresh with beyond_refresh_architecture_view.",
+  "source_mcp_version": "3.2.54",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 4000,
+        "default": ""
+      },
+      "entity_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 200,
+        "default": []
+      },
+      "processor_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 200,
+        "default": []
+      },
+      "transformation_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 200,
+        "default": []
+      },
+      "theme": {
+        "type": "string",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "default": "light"
+      },
+      "include_html": {
+        "type": "boolean",
+        "default": false
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ],
+        "default": "auto",
+        "description": "Transport delivery for large HTML results. Resources request full delivery."
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_canvas",
-  "description": "Get canvas details with models, entities, and processors.",
-  "source_mcp_version": "3.2.53",
+  "description": "Get canvas details with models, entities, and processors. include_diagram_info=true returns saved independent logical/physical model and object layout for the requested canvas only, without creating placements.",
+  "source_mcp_version": "3.2.54",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -33,7 +33,7 @@
       },
       "include_diagram_info": {
         "type": "boolean",
-        "description": "Include diagram layout information if available",
+        "description": "Include diagram_info on models and each entity/processor, with independent logical_canvas and physical_canvas. Object position_x/position_y are relative to the model box, matching beyond_set_canvas_layout; width/height are saved sizes. Unregistered layout is null; missing saved fields remain null. Model sections also contain registered entities/processors arrays for copying after ID mapping. false preserves existing responses without diagram_info.",
         "default": false
       },
       "response_format": {
@@ -277,6 +277,244 @@
           }
         }
       },
+      "canvas_model_diagram_info": {
+        "type": "object",
+        "properties": {
+          "logical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "offset_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "offset_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "entities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entity_id": {
+                      "type": "string"
+                    },
+                    "position_x": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "position_y": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "width": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_id",
+                    "position_x",
+                    "position_y",
+                    "width",
+                    "height"
+                  ]
+                }
+              },
+              "processors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "processor_id": {
+                      "type": "string"
+                    },
+                    "position_x": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "position_y": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "width": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "processor_id",
+                    "position_x",
+                    "position_y",
+                    "width",
+                    "height"
+                  ]
+                }
+              }
+            }
+          },
+          "physical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "offset_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "offset_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "entities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entity_id": {
+                      "type": "string"
+                    },
+                    "position_x": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "position_y": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "width": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "entity_id",
+                    "position_x",
+                    "position_y",
+                    "width",
+                    "height"
+                  ]
+                }
+              },
+              "processors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "processor_id": {
+                      "type": "string"
+                    },
+                    "position_x": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "position_y": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "width": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "height": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "processor_id",
+                    "position_x",
+                    "position_y",
+                    "width",
+                    "height"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Saved model box and registered object arrays for this canvas only. Object positions are model-box-relative, matching beyond_set_canvas_layout. Missing placement rows are omitted from arrays and explicitly null in per-object diagram_info. No missing geometry is synthesized."
+      },
       "canvas_model_payload": {
         "type": "object",
         "properties": {
@@ -320,12 +558,99 @@
             "type": "object"
           },
           "diagram_info": {
-            "type": "object"
+            "$ref": "#/definitions/canvas_model_diagram_info"
           },
           "model_storage_design_guide": {
             "$ref": "#/definitions/model_storage_design_guide"
           }
         }
+      },
+      "canvas_object_diagram_info": {
+        "type": "object",
+        "properties": {
+          "logical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          },
+          "physical_canvas": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "position_x": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "position_y": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "position_x",
+              "position_y",
+              "width",
+              "height"
+            ],
+            "description": "Saved model-box-relative geometry in the requested canvas. Null means no registered layout; null fields retain missing stored values. Logical and physical layouts are independent."
+          }
+        },
+        "required": [
+          "logical_canvas",
+          "physical_canvas"
+        ]
       },
       "constraint": {
         "type": "object",
@@ -807,6 +1132,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "diagram_info": {
+            "$ref": "#/definitions/canvas_object_diagram_info",
+            "description": "Only included by beyond_get_canvas with include_diagram_info=true. No placement in the requested canvas means both sides are null."
           }
         }
       },
@@ -2822,6 +3151,10 @@
           "lineage_status": {
             "type": "object",
             "description": "Lineage coverage only (separate from inventory/search pagination). complete means this single response includes the whole selected traversal; traversal_complete means traversal finished across all graph pages. focused is policy-limited. Follow continuation.tool/cursor until exhausted; combine all prior pages. A depth/path/state limit requires a narrower or deeper new query."
+          },
+          "diagram_info": {
+            "$ref": "#/definitions/canvas_object_diagram_info",
+            "description": "Only included by beyond_get_canvas with include_diagram_info=true. No placement in the requested canvas means both sides are null."
           }
         }
       },
