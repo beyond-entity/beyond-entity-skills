@@ -1,8 +1,17 @@
 {
   "guide_id": "transformation_design_guide",
-  "guide_revision": "9c055d04bc700827",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "11fde32985226ace",
+  "source_mcp_version": "3.2.88",
   "content": {
+    "code_to_transformation": [
+      "Scope. Read the current BE project, branch, recent checkpoints, processor contracts, transformations and ontology. Identify the actual source revision and active entry points. Record included and excluded clients, roles, build variants and files. Start a bounded EXTRACTION run for authorized work.",
+      "Discover in both directions. Follow data from API, events, files, local state and user input through adapters, stores, selectors, formatters and guards. Independently inventory reachable displays, reveal actions, file exports, clipboard, browser or device cache, logs, print, email and integrations. Trace each destination back to its sources. Check shared components, dynamic branches, server rendering and background paths. Exclude demos or dead code only with evidence.",
+      "Reconcile by behavior and field identity, not spelling. For each flow record source ID, transform, destination, activation condition, role, handling, evidence location and limits. Report matching, code-only, design-only, divergent and unverified paths separately. A missing edge proves neither absence nor safety. Never infer a route, encryption, authorization or logging success from a name, display mask or attempted call.",
+      "Model each confirmed destination and handling separately. Reuse existing IDs. Read processor_design_guide:<type> and respect use_lookup. Keep render context in LOOKUP when supported. Declare real exported values as OUTPUT. If a port or guard cannot be represented, preserve evidence and mark the gap PARTIAL. Never invent ports, calls or business predicates. Re-read before and after writes and verify each source/target ID and port. Never retry successful items.",
+      "Review protection independently for each path. Distinguish missing mapping, generated value candidate, aggregate, unbound parameter and upstream causes. For missing final use, trace consumers or document verified non-use. For unknown boundaries identify both owners and obtain actual audience and exposure restrictions before changing levels. Check raw versus masked export, reveal authorization, audit failure paths and encryption separately. Keep credentials and data samples out of evidence.",
+      "Verify and hand off. Check semantic synchronization and re-run the protection preview. Compare before/after counts, unresolved causes and independent destination inventory against saved IDs. Provide a concrete next action and evidence for every outstanding issue. Finish the analysis with the actual scope, source revision, unresolved reasons and comparison status. Read back the result. A checkpoint or zero warnings cannot certify synchronization. Re-run on code, architecture or access changes."
+    ],
+    "frontend_use": "Trace verified frontend use past responses and state, through formatters and event guards to screen, reveal, download (CSV/Excel/PDF), clipboard, storage/cache, print, email, external API or access log. Use a separate SQL projection per handling and destination. Screen rendering uses LOOKUP where allowed, exported artifacts use an existing or predeclared OUTPUT. Preserve real source IDs, transformation names and conditions. Supply other_info.frontend_usage with kind (screen|reveal|download|clipboard|storage|print|email|external_api|log), handling (raw|masked|conditional|derived|unknown), repository-relative source_file, line and optional end_line. Keep guard/log failure evidence in description. Never include samples or credentials. Re-read mappings and preview_semantic_schema(view=protection) for input_reasons, final_uses and final_use_unmapped. No use found is not proof of safety.",
     "scope": "A transformation represents verified data movement or derivation inside or between modeled processors/entities. SQL is BE lineage notation, not a requirement that the runtime executes SQL.",
     "rules": [
       "Review relevant UI, interaction, state, application/service, integration and data-access flows. Do not restrict transformations to processors with runtime SQL or to DAO/Repository.",
@@ -22,6 +31,17 @@
       "returned_result": "SELECT s.result AS result FROM BE_OBJECT('<source_processor_id>') s",
       "in_memory_derivation": "SELECT UPPER(:name) AS normalized_name"
     },
-    "pattern_note": "Patterns are templates. Verify IDs, fields, nested contracts and target IO policy through MCP before use."
+    "pattern_note": "Patterns are templates. Verify IDs, fields, nested contracts and target IO policy through MCP before use.",
+    "ontology": {
+      "design_and_extraction": "Check the existing ontology first. Include intrinsic semantic_expression YAML when designing or extracting supported business concepts, child-to-parent predicates and transformation actions. Keep evidence and inferred proposals separate.",
+      "verification": "Inspect semantic_sync after writes. Use beyond_check_semantic_schema after design, extraction and external edits. Correct BE with beyond_update_semantic_expressions and reconcile with beyond_refresh_semantic_schema. Recheck unresolved or unconfirmed evidence.",
+      "implementation": "Read schema.yaml via beyond_get_semantic_files and the enabled environment via beyond_get_data_graph_targets. Generate idempotent node and edge writes using verified identities, full composite keys, predicates, deletion handling and the chosen sync mode. Never invent missing targets, secrets or bindings."
+    },
+    "risk_review": [
+      "Before and after design, permission or code changes, paginate beyond_list_security_findings without an OPEN-only filter. Match source_file, target IDs, attributes and downstream uses. Report accepted residual risks by display_key even if the scan is clean.",
+      "risk_state OBSERVED, NOT_OBSERVED, REMEDIATED or DISPUTED describes evidence. review_state UNREVIEWED, ACCEPTED, REVIEW_REQUIRED or CLOSED is evaluated on read. Legacy status ACCEPTED_RISK is the last decision, never proof of remediation or a current approval.",
+      "For REVIEW_REQUIRED inspect review_reasons, check the actual source/sink, access, export and audit controls, update linked design and code fingerprints, rescan and ask the responsible human. Missing evidence, expiry, a changed branch or a changed baseline invalidates reliance. No live filesystem monitoring.",
+      "Only on explicit human authorization use beyond_modify_security_finding with status ACCEPTED_RISK, fresh status_reason, review_scope, compensating_controls and future accepted_until (epoch ms). Reapproval requires the same explicit fields. Never infer acceptance, automatically renew, delete or suppress an accepted finding."
+    ]
   }
 }

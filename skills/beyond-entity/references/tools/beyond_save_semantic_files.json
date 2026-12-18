@@ -1,0 +1,56 @@
+{
+  "name": "beyond_save_semantic_files",
+  "description": "Atomically save one to three working ontology files for the active project. Requires project write and all-canvas access. Read first with beyond_get_semantic_files and pass expected_sha256 per file (null to create). On conflict re-read and merge. schema.yaml requires a non-empty mapping, JSONL requires one object per line. Omitted files are preserved.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Active project ID."
+      },
+      "files": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "schema.yaml",
+                "vocabulary.jsonl",
+                "provenance.jsonl"
+              ]
+            },
+            "content": {
+              "type": "string"
+            },
+            "expected_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Use null to create, otherwise the last read sha256."
+            }
+          },
+          "required": [
+            "name",
+            "content",
+            "expected_sha256"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "project_id",
+      "files"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

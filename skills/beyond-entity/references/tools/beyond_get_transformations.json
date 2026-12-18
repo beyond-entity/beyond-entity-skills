@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_transformations",
   "description": "Get transformations of a processor.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -1370,6 +1370,13 @@
         "type": "object",
         "description": "The logic engine of Beyond Entity. Maps data flow between Entities (Tables, Files, Caches) and Processors. Every transformation item automatically generates a Lineage record.",
         "properties": {
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Stored ontology expression."
+          },
           "transformation_name": {
             "type": "string",
             "description": "Use a short human-readable action and purpose, e.g. \"Fetch active orders\" or \"주문별 결제 합계 계산\". Do not paste SQL into the name; original SQL is retained separately."

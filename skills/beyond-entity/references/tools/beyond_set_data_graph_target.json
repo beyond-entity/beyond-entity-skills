@@ -1,0 +1,83 @@
+{
+  "name": "beyond_set_data_graph_target",
+  "description": "Replace one environment graph destination. Read first, use registered storage_type and graph_model, environment variable names only, enabled=false to disable. Requires project write and all-canvas access. Does not provision or connect.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      },
+      "target": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "storage_type": {
+            "type": "string",
+            "enum": [
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
+            ]
+          },
+          "graph_model": {
+            "type": "string",
+            "enum": [
+              "property_graph",
+              "rdf"
+            ]
+          },
+          "endpoint_env": {
+            "type": "string",
+            "description": "Environment variable holding the runtime endpoint."
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Database, graph name or RDF namespace."
+          },
+          "credential_env": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional credential environment variable name."
+          },
+          "sync_mode": {
+            "type": "string",
+            "enum": [
+              "outbox",
+              "cdc",
+              "events",
+              "batch"
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "storage_type",
+          "graph_model",
+          "endpoint_env",
+          "namespace",
+          "sync_mode"
+        ]
+      }
+    },
+    "required": [
+      "project_id",
+      "environment",
+      "target"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

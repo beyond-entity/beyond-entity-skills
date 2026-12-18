@@ -1,7 +1,7 @@
 {
   "name": "beyond_render_sequence",
-  "description": "Save a self-contained HTML sequence diagram. MUST read BOTH code and current BE definitions before calling; filter Transformation IDs against the requested code execution path. Read diagram_rendering_guide. Supply explicit ordered participants and steps; BE Transformation order is NOT execution order. participants are BE Entity/Processor IDs in display order. Steps use call/return/self, or alt/else/opt/loop/end block markers. Each step may cite selected transformation_ids and source_refs (caller-provided file/function/line evidence, not server-verified code). Reuses architecture view list/get/refresh, HTML resource and WebView routes. Does not modify BE designs.",
-  "source_mcp_version": "3.2.54",
+  "description": "Discover be-diagram-rendering via skills/list or resources/list and read its SKILL.md and references/workflow.md via resources/read. Save a self-contained HTML sequence diagram. MUST read BOTH code and current BE definitions before calling; filter Transformation IDs against the requested code execution path. Read diagram_rendering_guide. Supply explicit ordered participants and steps; BE Transformation order is NOT execution order. participants are BE Entity/Processor IDs in display order. Steps use call/return/self, or alt/else/opt/loop/end block markers. Each step may cite selected transformation_ids and source_refs (caller-provided file/function/line evidence, not server-verified code). Reuses architecture view list/get/refresh, HTML resource and WebView routes. Does not modify BE designs.",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -86,7 +86,36 @@
           "light",
           "dark"
         ],
-        "default": "light"
+        "default": "dark"
+      },
+      "code_review": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "matched",
+              "mismatched"
+            ],
+            "default": "unverified"
+          },
+          "source_basis": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          }
+        },
+        "description": "Caller-provided code/BE comparison, not server-verified. Pass mismatched with concrete findings; the HTML advises code/BE alignment first. Omitted means unverified."
       },
       "include_html": {
         "type": "boolean",

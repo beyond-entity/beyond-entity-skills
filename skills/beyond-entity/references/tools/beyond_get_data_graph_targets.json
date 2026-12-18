@@ -1,0 +1,24 @@
+{
+  "name": "beyond_get_data_graph_targets",
+  "description": "Read graph destinations for the active project, optionally by environment. Returns supported storage types, graph models and sync modes. Does not connect or resolve variables.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

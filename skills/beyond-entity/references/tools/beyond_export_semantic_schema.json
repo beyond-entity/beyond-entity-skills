@@ -1,0 +1,42 @@
+{
+  "name": "beyond_export_semantic_schema",
+  "description": "Read saved semantic expressions in the active BE project's authorized canvases and return two files as data.files entries: schema.yaml and an offline schema-graph.html with clickable BE evidence. Version 1 JSON claims use subject, predicate and object (or value for a rule). Optional base_schema_yaml merges the same project and branch baseline, retaining authored concepts, rules and reasoning. Equal graph claims share one edge with multiple BE evidence records. Stored prose is preserved as annotations without inferring relationships. Follow beyond_get_result_page when the result is paged and write each file's content to its name if the user wants local files. Full project exports reuse saved schema.yaml unless base_schema_yaml is supplied. Export does not write files. Optionally return a third file classifications.json, linked by source.classification_sha256.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "base_schema_yaml": {
+        "type": "string",
+        "description": "Existing schema.yaml text for an authorized full-project merge."
+      },
+      "canvas_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ]
+      },
+      "page_size_bytes": {
+        "type": "integer"
+      },
+      "include_json_content": {
+        "type": "boolean"
+      },
+      "include_classifications": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include classifications.json v2 with declared levels, effective PII, required encryption methods, unresolved inputs, declaration gaps and field dependency links [source attribute ID, target attribute ID, transformation ID or nested]. Design only. Never grants data access."
+      }
+    }
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

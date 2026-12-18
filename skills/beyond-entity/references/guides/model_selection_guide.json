@@ -1,7 +1,7 @@
 {
   "guide_id": "model_selection_guide",
-  "guide_revision": "74622f62b151544f",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "25e0e4c4b94aa29d",
+  "source_mcp_version": "3.2.88",
   "content": {
     "spring_boot_application": {
       "model_storage_type": "spring_boot_application",
@@ -1298,6 +1298,24 @@
           "mode": "full"
         }
       }
+    },
+    "graph_databases": {
+      "storage_types": {
+        "neo4j": [
+          "property_graph"
+        ],
+        "amazon_neptune": [
+          "property_graph",
+          "rdf"
+        ],
+        "apache_age": [
+          "property_graph"
+        ],
+        "rdf_sparql": [
+          "rdf"
+        ]
+      },
+      "scope": "Choose the physical backend separately from the graph model. Configure the target environment with beyond_set_data_graph_target."
     },
     "sqlite": {
       "model_storage_type": "sqlite",

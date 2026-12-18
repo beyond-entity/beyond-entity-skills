@@ -1,7 +1,7 @@
 {
   "name": "beyond_list_architecture_views",
   "description": "List saved architecture snapshots owned by the current user in the active project/branch. Current object permissions are checked before exposing snapshot metadata.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {

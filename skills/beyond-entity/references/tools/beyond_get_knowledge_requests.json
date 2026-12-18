@@ -1,0 +1,29 @@
+{
+  "name": "beyond_get_knowledge_requests",
+  "description": "Read BE business questions, confirmed knowledge revision references and READY handoff payloads. Filter by workspace_id, request_id or status. Check existing definitions and questions before creating a new one. No messages are sent.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "workspace_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

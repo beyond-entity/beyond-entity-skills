@@ -1,7 +1,7 @@
 {
   "name": "beyond_add_security_findings",
   "description": "Add security findings and related targets/standard snapshots atomically in the active project. Unique project fingerprints; Read beyond_get_usage_guide(workflow=\"security_findings\") or beyond_get_definitions(definition_names=[\"security_findings_guide\"]) first.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -184,6 +184,18 @@
               "$ref": "#/definitions/security_finding_standard"
             },
             "description": "Finding-time standard version snapshots. Omitted preserves on modify; [] clears."
+          },
+          "review_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "compensating_controls": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [

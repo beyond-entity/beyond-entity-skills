@@ -1,0 +1,56 @@
+{
+  "name": "beyond_update_semantic_expressions",
+  "description": "Atomically replace only SEMANTIC_EXPRESSION on existing working-stage entity, relationship and transformation IDs in the active project. Requires project write and all-canvas access. Explicit null clears a value. Returns saved values and per-item changed flags. Repeating the same batch is safe. Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts. Use semantic_expression YAML v1: predicate from child to parent, optional inverse, meaning, rationale, qualification. Do not copy endpoints, keys or physical names. Use semantic_expression YAML v1 only for verified business effects: action, optional claims [{predicate, role, qualification}], meaning, rationale, qualification. Omit pass-throughs, raw SQL, IDs, paths and copied endpoints.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "ID of the active project."
+      },
+      "updates": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "entity",
+                "relationship",
+                "transformation"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "semantic_expression": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "semantic_expression"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "project_id",
+      "updates"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

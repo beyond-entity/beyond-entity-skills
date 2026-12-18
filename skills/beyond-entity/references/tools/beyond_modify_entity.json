@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity",
   "description": "Modify entity properties.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -189,6 +189,13 @@
                 }
               ]
             }
+          },
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts."
           }
         }
       }

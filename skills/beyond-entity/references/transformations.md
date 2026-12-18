@@ -16,6 +16,15 @@ BE SQL is data-flow notation; BE records lineage and does not execute the SQL. R
 
 Use `beyond_add_transformation_by_sql` with `processor_id` and a supported single SELECT, INSERT, UPDATE or DELETE. A SELECT maps verified source results or caller inputs to the current processor. INSERT into another processor maps arguments directly to its existing INPUT; it does not assert a runtime database write. Preserve verified expressions and conditions.
 
+For a verified business effect, supply semantic_expression as YAML text with
+version 1 and action. Optional claims contain predicate, optional role and qualification.
+For example, use action: archive and claims: [{predicate: derivedFrom, role: source}]
+only when supported by the implementation. A source claim runs from mapped target to source.
+Leave simple pass-throughs unset. Inspect every affected flow and keep ambiguous
+mappings unresolved. Recheck conditions and guard logic in source code.
+See [Ontology](ontology.md) for binding and verification.
+
+
 Read all `auto_created_attributes` and IDs. Do not add them twice. Automatic targets are flat and follow `use_lookup`; pre-create nested targets when object/array contracts matter. Reuse verified OUTPUT targets for final results. Never create dummy INPUT, OUTPUT, LOOKUP, payload entities or `SELECT 1` just to draw an edge.
 
 ## Identify objects and fields precisely
@@ -35,3 +44,11 @@ The baseline supports top-level SELECT UNION / UNION ALL / UNION DISTINCT with p
 Parameterless SQL reads may create object-level QUERY_PARAMETER dependencies without attribute IDs. This does not provide a general execution-call graph. For pure control calls, DDL or unsupported propagation, record caller, target, condition and actual source evidence in supported metadata/documents; state the representation gap. In-memory results do not imply a backing store.
 
 Re-read saved transformation IDs, target attributes, conditions and ordering. Existing transformations are not implicitly rewritten/deleted, and stored raw SQL is not rewritten on renames. Before completion, inspect `transformation_check` / warnings and report saved/reused mappings, justified exclusions and unresolved flows. A successful conversion proves only that submitted mapping.
+
+## Frontend evidence and coverage
+
+Trace verified frontend use past responses and state, through formatters and event guards to screen, reveal, download (CSV/Excel/PDF), clipboard, storage/cache, print, email, external API or access log. Use a separate SQL projection per handling and destination. Screen rendering uses LOOKUP where allowed, exported artifacts use an existing or predeclared OUTPUT. Preserve real source IDs, transformation names and conditions. Supply other_info.frontend_usage with kind (screen|reveal|download|clipboard|storage|print|email|external_api|log), handling (raw|masked|conditional|derived|unknown), repository-relative source_file, line and optional end_line. Keep guard/log failure evidence in description. Never include samples or credentials. Re-read mappings and preview_semantic_schema(view=protection) for input_reasons, final_uses and final_use_unmapped. No use found is not proof of safety.
+
+## Residual risk review
+
+Before and after changing a design, code, access or output, read the live security_findings_guide. Paginate beyond_list_security_findings across statuses. Match source_file, owner, transformation IDs and attribute IDs through final uses. Inspect risk_state, review_state and review_reasons separately. Include accepted risks in the handoff with display_key, exposure, scope, safeguards, reviewer and expiry. Treat missing evidence or REVIEW_REQUIRED as an outstanding check. Recheck each sink, authorization and audit behavior. Record changed source fingerprints and scope, rescan and verify the saved status. Mask evidence. Never grant, renew or suppress acceptance on your own.

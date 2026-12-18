@@ -1,8 +1,9 @@
 {
   "guide_id": "code_analysis_guide",
-  "guide_revision": "37b22540be73b6f0",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "b7915f4e7a9ecd25",
+  "source_mcp_version": "3.2.88",
   "content": {
+    "comparison": "For an actual design comparison, start EXTRACTION with source_commit or source_snapshot_hash and precise scope. At finish set result_summary.architecture_comparison to PARTIAL for limited coverage or DIFFERENCES for verified divergence. Reserve MATCHED for completed FULL PROJECT extraction with no unresolved targets, a clean commit or snapshot and explicit comparison. get_code_analysis.project_comparison is the latest project observation, not live source freshness. Recheck after design or source changes. A checkpoint is not a comparison.",
     "workflow": "start_code_analysis -> analyze -> finish_code_analysis -> get_code_analysis",
     "identity": "RUN_ID is independent; CP_AT groups work. source_commit is source repository Git, never BE Git.",
     "storage": "Latest-only node observations (two kinds). Every finish retains the latest 100 run summaries plus RUNNING/referenced runs, deleting at most 200 obsolete summaries per call; prune permits earlier cleanup. No result snapshots or finding observation history.",
@@ -75,10 +76,30 @@
       "sequence": "beyond_render_sequence takes participants (BE Entity/Processor IDs in display order) and ordered steps. Message kinds call/return/self use from/to and message; optional transformation_ids and source_refs cite evidence. Blocks alt/else/opt/loop/end preserve caller-provided control flow. Derive order and guards from code, never Transformation processing_order or BE reference direction.",
       "missing_code": "If relevant code cannot be read, disclose that code verification and reliable filtering are incomplete. Request the missing source while continuing BE inspection; do not call either render tool and present BE-only candidates as code-verified execution.",
       "missing_mapping": "Sequence steps may describe code-verified operations without transformation_ids, labeled as missing BE mappings. Architecture cannot show unregistered connections without design changes. Read/review/render requests do not authorize BE design, analysis-run, checkpoint or status writes.",
+      "code_review": "Pass code_review with status unverified/matched/mismatched, source_basis and findings. Concrete mismatches must be shown in the HTML with guidance to perform code/BE alignment first. Omission is unverified, never matched. Rendering does not authorize automatic design edits.",
       "source_refs": "Caller-supplied file/function/line references are evidence labels. The renderer checks BE access and ownership; it does not read code or verify execution claims.",
       "saved_views": "Both tools save immutable self-contained HTML beside the project/workspace for browser or BE WebView use. Use beyond_list_architecture_views, beyond_get_architecture_view and beyond_refresh_architecture_view. Refresh preserves selection/steps and re-reads BE metadata; re-analyze changed code before producing a newly verified flow.",
       "comparison": "When reporting added/removed items relative to BE-only selection, identify an actual same-scope baseline. Distinguish render selection changes, scope reductions and BE design writes. If no baseline exists, report qualitative differences without inventing counts.",
       "availability": "Check live tools. Source catalogs and installed Skills do not prove deployment. If a render tool is absent, report the build/deployment gap; do not claim it was called."
-    }
+    },
+    "ontology": {
+      "design_and_extraction": "Check the existing ontology first. Include intrinsic semantic_expression YAML when designing or extracting supported business concepts, child-to-parent predicates and transformation actions. Keep evidence and inferred proposals separate.",
+      "verification": "Inspect semantic_sync after writes. Use beyond_check_semantic_schema after design, extraction and external edits. Correct BE with beyond_update_semantic_expressions and reconcile with beyond_refresh_semantic_schema. Recheck unresolved or unconfirmed evidence.",
+      "implementation": "Read schema.yaml via beyond_get_semantic_files and the enabled environment via beyond_get_data_graph_targets. Generate idempotent node and edge writes using verified identities, full composite keys, predicates, deletion handling and the chosen sync mode. Never invent missing targets, secrets or bindings."
+    },
+    "risk_review": [
+      "Before and after design, permission or code changes, paginate beyond_list_security_findings without an OPEN-only filter. Match source_file, target IDs, attributes and downstream uses. Report accepted residual risks by display_key even if the scan is clean.",
+      "risk_state OBSERVED, NOT_OBSERVED, REMEDIATED or DISPUTED describes evidence. review_state UNREVIEWED, ACCEPTED, REVIEW_REQUIRED or CLOSED is evaluated on read. Legacy status ACCEPTED_RISK is the last decision, never proof of remediation or a current approval.",
+      "For REVIEW_REQUIRED inspect review_reasons, check the actual source/sink, access, export and audit controls, update linked design and code fingerprints, rescan and ask the responsible human. Missing evidence, expiry, a changed branch or a changed baseline invalidates reliance. No live filesystem monitoring.",
+      "Only on explicit human authorization use beyond_modify_security_finding with status ACCEPTED_RISK, fresh status_reason, review_scope, compensating_controls and future accepted_until (epoch ms). Reapproval requires the same explicit fields. Never infer acceptance, automatically renew, delete or suppress an accepted finding."
+    ],
+    "code_to_transformation": [
+      "Scope. Read the current BE project, branch, recent checkpoints, processor contracts, transformations and ontology. Identify the actual source revision and active entry points. Record included and excluded clients, roles, build variants and files. Start a bounded EXTRACTION run for authorized work.",
+      "Discover in both directions. Follow data from API, events, files, local state and user input through adapters, stores, selectors, formatters and guards. Independently inventory reachable displays, reveal actions, file exports, clipboard, browser or device cache, logs, print, email and integrations. Trace each destination back to its sources. Check shared components, dynamic branches, server rendering and background paths. Exclude demos or dead code only with evidence.",
+      "Reconcile by behavior and field identity, not spelling. For each flow record source ID, transform, destination, activation condition, role, handling, evidence location and limits. Report matching, code-only, design-only, divergent and unverified paths separately. A missing edge proves neither absence nor safety. Never infer a route, encryption, authorization or logging success from a name, display mask or attempted call.",
+      "Model each confirmed destination and handling separately. Reuse existing IDs. Read processor_design_guide:<type> and respect use_lookup. Keep render context in LOOKUP when supported. Declare real exported values as OUTPUT. If a port or guard cannot be represented, preserve evidence and mark the gap PARTIAL. Never invent ports, calls or business predicates. Re-read before and after writes and verify each source/target ID and port. Never retry successful items.",
+      "Review protection independently for each path. Distinguish missing mapping, generated value candidate, aggregate, unbound parameter and upstream causes. For missing final use, trace consumers or document verified non-use. For unknown boundaries identify both owners and obtain actual audience and exposure restrictions before changing levels. Check raw versus masked export, reveal authorization, audit failure paths and encryption separately. Keep credentials and data samples out of evidence.",
+      "Verify and hand off. Check semantic synchronization and re-run the protection preview. Compare before/after counts, unresolved causes and independent destination inventory against saved IDs. Provide a concrete next action and evidence for every outstanding issue. Finish the analysis with the actual scope, source revision, unresolved reasons and comparison status. Read back the result. A checkpoint or zero warnings cannot certify synchronization. Re-run on code, architecture or access changes."
+    ]
   }
 }

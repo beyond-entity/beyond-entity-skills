@@ -1,0 +1,30 @@
+{
+  "name": "beyond_repair_relationship_mappings",
+  "description": "Repair crossed composite FK references in place on selected working relationships. Use only for verified same-name columns in the same declared PK and FK order. Requires full access. Fails the entire batch on ambiguous keys, names or types. Corrects reversed reference endpoints, preserving relationship IDs, key membership and semantic expressions. Recheck schema evidence and qualifications afterwards.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "relationship_ids": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "project_id",
+      "relationship_ids"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

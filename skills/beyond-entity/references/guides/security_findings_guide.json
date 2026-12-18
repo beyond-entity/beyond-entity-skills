@@ -1,7 +1,7 @@
 {
   "guide_id": "security_findings_guide",
-  "guide_revision": "7c4843e2b6447638",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "ef31562dbfc0d3ce",
+  "source_mcp_version": "3.2.88",
   "content": {
     "tools": [
       "beyond_add_security_findings",
@@ -17,6 +17,12 @@
       "object_type/object_id": "NODE_TYPE/NODE_ID",
       "resolved_checkpoint_id": "RESOLVED_DETECTED_CHECKPOINT_ID"
     },
+    "risk_review": [
+      "Before and after design, permission or code changes, paginate beyond_list_security_findings without an OPEN-only filter. Match source_file, target IDs, attributes and downstream uses. Report accepted residual risks by display_key even if the scan is clean.",
+      "risk_state OBSERVED, NOT_OBSERVED, REMEDIATED or DISPUTED describes evidence. review_state UNREVIEWED, ACCEPTED, REVIEW_REQUIRED or CLOSED is evaluated on read. Legacy status ACCEPTED_RISK is the last decision, never proof of remediation or a current approval.",
+      "For REVIEW_REQUIRED inspect review_reasons, check the actual source/sink, access, export and audit controls, update linked design and code fingerprints, rescan and ask the responsible human. Missing evidence, expiry, a changed branch or a changed baseline invalidates reliance. No live filesystem monitoring.",
+      "Only on explicit human authorization use beyond_modify_security_finding with status ACCEPTED_RISK, fresh status_reason, review_scope, compensating_controls and future accepted_until (epoch ms). Reapproval requires the same explicit fields. Never infer acceptance, automatically renew, delete or suppress an accepted finding."
+    ],
     "status_rules": [
       "By default a repeated fingerprint updates only last_detected_checkpoint_id and last_detected_commit; metadata and related targets/standards remain unchanged.",
       "Set refresh_scanner_fields=true to refresh explicitly supplied scanner metadata (model, title/message, rule version/CWE, severity/confidence, location/snippet/evidence) and detected_by. Supplied targets/standards replace mappings, [] clears them, omission preserves them. This option can overwrite human edits to those fields; use it only when the scanner owns them. Status decisions, reasons, accepted_until and first-detected history are always preserved.",

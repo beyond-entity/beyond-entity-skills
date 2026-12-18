@@ -1,7 +1,7 @@
 {
   "name": "beyond_search",
   "description": "Search across entities, processors, attributes, and constraints. Defaults to detail_level='name-only' for compact results with IDs, logical names, physical names, and model names. Use detail_level='full' for richer entity/processor payloads. entity/processor search only their own fields, not attribute names; use search_type=attribute or beyond_find_attributes for columns. Results are definition-level; inspect match_scope, total_matches, exhaustive, has_more and next_offset.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -492,7 +492,11 @@
               "google_document",
               "google_slide",
               "google_drive_file",
-              "google_gmail_message"
+              "google_gmail_message",
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
             ]
           },
           "entity_data_type": {
@@ -589,6 +593,13 @@
                 }
               ]
             }
+          },
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts."
           }
         },
         "required": [

@@ -1,7 +1,7 @@
 {
   "name": "beyond_refresh_architecture_view",
   "description": "Re-read exactly the saved selection against current BE data and create a NEW snapshot. Does not discover or add other transformations; the previous snapshot is preserved. Fails if selected objects/transformations are missing or no longer accessible.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {

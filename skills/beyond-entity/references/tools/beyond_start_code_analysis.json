@@ -1,7 +1,7 @@
 {
   "name": "beyond_start_code_analysis",
-  "description": "Start an extraction/security run linked optionally to CP_AT. scope_summary.nodes explicitly plans up to 200 targets; split larger analyses into runs. Reuse run_id on retry. Source Git metadata is separate from BE Git.",
-  "source_mcp_version": "3.2.54",
+  "description": "For EXTRACTION first read code_analysis_guide and transformation_design_guide in full. Follow code_to_transformation from sources to final uses and independently from destinations back to sources. Start an extraction/security run linked optionally to CP_AT. scope_summary.nodes explicitly plans up to 200 targets; split larger analyses into runs. Reuse run_id on retry. Source Git metadata is separate from BE Git. Include supported business semantics in entity, relationship and transformation YAML during design or extraction. Verify with beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {

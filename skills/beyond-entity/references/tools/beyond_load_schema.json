@@ -1,7 +1,7 @@
 {
   "name": "beyond_load_schema",
-  "description": "Load all entity and processor schemas for the current Platform project. Use once at session start and again before coding from confirmed design so the AI can cache the current schema for auto-completion and code generation. Keep this schema, including each processor's transformations, in the AI's temporary or working context while coding. Returns schema without lineage details; each returned processor also includes its transformations. Compact mode still includes stable ids such as entity_id, processor_id, and attribute_id in their natural enclosing objects.",
-  "source_mcp_version": "3.2.54",
+  "description": "Load all entity and processor schemas for the current Platform project. Use once at session start and again before coding from confirmed design so the AI can cache the current schema for auto-completion and code generation. Keep this schema, including each processor's transformations, in the AI's temporary or working context while coding. Returns schema without lineage details; each returned processor also includes its transformations. Compact mode still includes stable ids such as entity_id, processor_id, and attribute_id in their natural enclosing objects. Include supported business semantics in entity, relationship and transformation YAML during design or extraction. Verify with beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -992,7 +992,11 @@
               "google_document",
               "google_slide",
               "google_drive_file",
-              "google_gmail_message"
+              "google_gmail_message",
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
             ]
           },
           "entity_data_type": {
@@ -1089,6 +1093,13 @@
                 }
               ]
             }
+          },
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts."
           }
         },
         "required": [
@@ -1591,7 +1602,11 @@
               "tauri_react_application",
               "tauri_react_rust_application",
               "tauri_general_application",
-              "external_system"
+              "external_system",
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
             ]
           },
           "database_name": {
@@ -3120,6 +3135,13 @@
       "relationship": {
         "type": "object",
         "properties": {
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Stored ontology expression."
+          },
           "relationship_name": {
             "type": "string",
             "description": "Logical relationship name"
@@ -3191,6 +3213,36 @@
           "parent_entity_id": {
             "type": "string",
             "description": "Explicit parent entity ID. Parent owns the PK; child owns the FK."
+          },
+          "attribute_mappings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "parent_attribute_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "child_attribute_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "parent_attribute_id",
+                "child_attribute_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "confirm_mapping": {
+            "type": "boolean",
+            "description": "Confirm an intentional crossing of explicitly paired keys after review."
+          },
+          "confirm_nullability": {
+            "type": "boolean",
+            "description": "Accept a reviewed FK nullability conflict. Identifying keys become NOT NULL."
           },
           "parent_attribute_ids": {
             "type": "array",
@@ -3321,7 +3373,7 @@
             ]
           }
         ],
-        "description": "Create FK relationships. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the complete PK; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
+        "description": "Create FK relationships. Use attribute_mappings or paired IDs for composite keys. Child-only inputs require unique matching physical names. On AMBIGUOUS_COMPOSITE_KEY_MAPPING verify pairs and retry explicitly. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the complete PK; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
       },
       "sorting_item": {
         "type": "object",
@@ -3435,6 +3487,13 @@
         "type": "object",
         "description": "The logic engine of Beyond Entity. Maps data flow between Entities (Tables, Files, Caches) and Processors. Every transformation item automatically generates a Lineage record.",
         "properties": {
+          "semantic_expression": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Stored ontology expression."
+          },
           "transformation_name": {
             "type": "string",
             "description": "Use a short human-readable action and purpose, e.g. \"Fetch active orders\" or \"주문별 결제 합계 계산\". Do not paste SQL into the name; original SQL is retained separately."

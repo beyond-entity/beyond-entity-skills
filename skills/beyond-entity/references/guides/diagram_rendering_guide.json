@@ -1,7 +1,7 @@
 {
   "guide_id": "diagram_rendering_guide",
-  "guide_revision": "8c4071accc365651",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "74e3815b6bf8f270",
+  "source_mcp_version": "3.2.88",
   "content": {
     "purpose": "Code-verified architecture and sequence HTML for a specific user question or review.",
     "required_evidence": "Before calling beyond_render_architecture OR beyond_render_sequence, read BOTH the relevant source code and the latest BE schema, Processor INPUT/OUTPUT and Transformations through MCP. Names, search hits, descriptions and shared Processor ownership identify candidates, not execution-path membership.",
@@ -16,6 +16,7 @@
     "sequence": "beyond_render_sequence takes participants (BE Entity/Processor IDs in display order) and ordered steps. Message kinds call/return/self use from/to and message; optional transformation_ids and source_refs cite evidence. Blocks alt/else/opt/loop/end preserve caller-provided control flow. Derive order and guards from code, never Transformation processing_order or BE reference direction.",
     "missing_code": "If relevant code cannot be read, disclose that code verification and reliable filtering are incomplete. Request the missing source while continuing BE inspection; do not call either render tool and present BE-only candidates as code-verified execution.",
     "missing_mapping": "Sequence steps may describe code-verified operations without transformation_ids, labeled as missing BE mappings. Architecture cannot show unregistered connections without design changes. Read/review/render requests do not authorize BE design, analysis-run, checkpoint or status writes.",
+    "code_review": "Pass code_review with status unverified/matched/mismatched, source_basis and findings. Concrete mismatches must be shown in the HTML with guidance to perform code/BE alignment first. Omission is unverified, never matched. Rendering does not authorize automatic design edits.",
     "source_refs": "Caller-supplied file/function/line references are evidence labels. The renderer checks BE access and ownership; it does not read code or verify execution claims.",
     "saved_views": "Both tools save immutable self-contained HTML beside the project/workspace for browser or BE WebView use. Use beyond_list_architecture_views, beyond_get_architecture_view and beyond_refresh_architecture_view. Refresh preserves selection/steps and re-reads BE metadata; re-analyze changed code before producing a newly verified flow.",
     "comparison": "When reporting added/removed items relative to BE-only selection, identify an actual same-scope baseline. Distinguish render selection changes, scope reductions and BE design writes. If no baseline exists, report qualitative differences without inventing counts.",

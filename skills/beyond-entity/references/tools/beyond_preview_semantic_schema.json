@@ -1,0 +1,44 @@
+{
+  "name": "beyond_preview_semantic_schema",
+  "description": "Inspect input_reasons (one example per cause), final_uses and final_use_unmapped under protection nodes. Use view=protection to inspect declared/effective field levels, gaps, proposals, links [source,target,transformation,boundary], incomplete paths and review_hash before applying selected design declarations. Read the saved project Schema Graph or preview changes without writing. Returns concepts, relationships, rules, review findings, vocabulary and provenance. Requires all-canvas access. Read all result pages. Use design to rebuild a read-only draft without saved concepts, vocabulary or provenance. Design candidates require review. classification lists current entity field declarations keyed by BE ID. Compare its sha256 with schema.source.classification_sha256. No runtime protection or access is implied.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "view": {
+        "type": "string",
+        "enum": [
+          "saved",
+          "changes",
+          "design",
+          "protection"
+        ],
+        "default": "saved"
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ]
+      },
+      "page_size_bytes": {
+        "type": "integer"
+      },
+      "include_json_content": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

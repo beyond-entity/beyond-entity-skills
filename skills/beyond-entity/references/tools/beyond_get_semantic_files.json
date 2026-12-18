@@ -1,0 +1,37 @@
+{
+  "name": "beyond_get_semantic_files",
+  "description": "Read project-wide working ontology files with exact text, byte counts, SHA-256 and missing names. Requires all-canvas access. Use include_content=false for metadata only.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Active project ID."
+      },
+      "names": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "schema.yaml",
+            "vocabulary.jsonl",
+            "provenance.jsonl"
+          ]
+        }
+      },
+      "include_content": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

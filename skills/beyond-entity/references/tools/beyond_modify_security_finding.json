@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_security_finding",
-  "description": "Modify a finding, including manual status decisions. targets/standards omitted preserve, [] clear. Reasons required for accepted risk/false positive; authenticated actor/time recorded. Read beyond_get_usage_guide(workflow=\"security_findings\") or beyond_get_definitions(definition_names=[\"security_findings_guide\"]) first.",
-  "source_mcp_version": "3.2.54",
+  "description": "Modify a finding, including manual status decisions. Require explicit human direction for acceptance, status_reason, review_scope, compensating_controls and future accepted_until (epoch ms). targets/standards omitted preserve, [] clear. Reasons required for accepted risk/false positive; authenticated actor/time recorded. Read beyond_get_usage_guide(workflow=\"security_findings\") or beyond_get_definitions(definition_names=[\"security_findings_guide\"]) first.",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -275,6 +275,18 @@
               "$ref": "#/definitions/security_finding_standard"
             },
             "description": "Finding-time standard version snapshots. Omitted preserves on modify; [] clears."
+          },
+          "review_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "compensating_controls": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "minProperties": 1,

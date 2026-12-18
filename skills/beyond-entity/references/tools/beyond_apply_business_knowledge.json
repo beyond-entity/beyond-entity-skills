@@ -1,0 +1,251 @@
+{
+  "name": "beyond_apply_business_knowledge",
+  "description": "Atomically apply the identical previewed CONFIRMED Studio bundle and BE mappings to the working stage. Omit bindings to preserve. Explicit bindings replace only listed codes. No commit or deployment.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "bundle": {
+        "type": "object",
+        "description": "Studio v1 normalized values. workspace_id, mapping_version=1, items, BE bindings and/or mappings. See docs/business-knowledge. Bound references must pin record_id and result_id.",
+        "required": [
+          "workspace_id",
+          "mapping_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          },
+          "mapping_version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "work_unit_id": {
+                  "type": "string"
+                },
+                "record_id": {
+                  "type": "string"
+                },
+                "result_id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "CONCEPT",
+                    "TERM",
+                    "RULE",
+                    "PROCESS",
+                    "STATE",
+                    "EVENT",
+                    "ROLE",
+                    "METRIC",
+                    "CONSTRAINT",
+                    "SCENARIO"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "CONFIRMED"
+                  ]
+                },
+                "form_version": {
+                  "type": "integer",
+                  "enum": [
+                    1
+                  ]
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "values": {
+                  "type": "object",
+                  "description": "Semantic field keys or dataset IDs with forms. References are arrays of {record_id,result_id}."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "work_unit_id",
+                "record_id",
+                "result_id",
+                "type",
+                "status",
+                "form_version",
+                "revision",
+                "values"
+              ]
+            }
+          },
+          "forms": {
+            "type": "object",
+            "description": "Optional work_unit_id to {template_id,type,form_version,fields:{dataset_field_id:semantic_key}}."
+          },
+          "mappings": {
+            "type": "object",
+            "description": "BE mapping per CONCEPT code or standalone TERM without a Studio concept. Pin result_id and existing schema concept. Use attribute_ids in order, optional parallel attribute_concepts for composites, relationship key for relationship, descriptive condition plus fields for condition. Omit to preserve, null per code to unmap.",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "result_id",
+                    "kind",
+                    "concept"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "result_id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "concept",
+                        "attribute",
+                        "relationship",
+                        "composite",
+                        "condition"
+                      ],
+                      "type": "string"
+                    },
+                    "concept": {
+                      "type": "string"
+                    },
+                    "attribute_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "attribute_concepts": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "relationship": {
+                      "type": "string"
+                    },
+                    "condition": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "checks": {
+            "type": "object",
+            "description": "BE-owned checks keyed by confirmed RULE/CONSTRAINT code. Only after explicit review. Pin result_id and source_hash from get_business_knowledge, bind entity and two UTC timestamp attribute IDs. Fixed-offset calendar, override coverage required at runtime. Logical source_ref only. Omit to retain, null per code to remove.",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "result_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_hash": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "entity_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "start_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "end_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "calendar_deadline"
+                      ]
+                    },
+                    "days": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3660
+                    },
+                    "offset_minutes": {
+                      "type": "integer",
+                      "minimum": -840,
+                      "maximum": 840
+                    },
+                    "approved": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "result_id",
+                    "source_hash",
+                    "entity_id",
+                    "start_id",
+                    "end_id",
+                    "source_ref",
+                    "kind",
+                    "days",
+                    "offset_minutes",
+                    "approved"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "bindings": {
+            "type": "object",
+            "description": "Optional code to complete list of {type,id,predicate}. Types: entity, processor, attribute, relation, transformation, policy. Predicates: appliesTo, implementedBy, constrains, triggeredBy, calculatedBy, enforcedBy. Empty list clears that code."
+          }
+        }
+      },
+      "preview_hash": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_id",
+      "bundle",
+      "preview_hash"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

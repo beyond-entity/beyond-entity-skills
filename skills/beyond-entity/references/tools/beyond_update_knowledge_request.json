@@ -1,0 +1,343 @@
+{
+  "name": "beyond_update_knowledge_request",
+  "description": "Manage a BE business clarification. create requires spec (stable topic_key, verified BE evidence and source_revision recommended). Never paste secrets. Other actions require request_id, expected_revision and source_hash from the latest read. prepare a reviewed DRAFT for manual handoff only. answer a READY request with answer text and optional option/studio_request_id. resolve ANSWERED only using the matching existing confirmed knowledge_id, knowledge_hash (SOURCE_HASH), result_id (SOURCE_RESULT_ID) after business knowledge preview/apply. cancel requires note. revise requires note and full spec, returns to DRAFT. Does not send, approve or deploy. For v31 use receive with the exact Studio reply (ANSWER, CLARIFY, or LINK_REQUEST) plus the latest request_id/expected_revision/source_hash. Reply revision pins the original published question. LINK_REQUEST stages the matching definition for a separate resolve. To split, receive CLARIFY purpose SPLIT, then create a child with spec.related_requests. cancel may include a shareable public_note. Use export with requests=[{request_id,expected_revision,source_hash}] to log and return a single handoff or BATCH of questions/statuses. No external transmission.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "command": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "revise",
+              "prepare",
+              "answer",
+              "resolve",
+              "cancel",
+              "receive",
+              "export"
+            ]
+          },
+          "spec": {
+            "type": "object",
+            "properties": {
+              "workspace_id": {
+                "type": "string"
+              },
+              "topic_key": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "proposed_answer": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "source_revision": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "CONCEPT",
+                  "TERM",
+                  "RULE",
+                  "PROCESS",
+                  "STATE",
+                  "EVENT",
+                  "ROLE",
+                  "METRIC",
+                  "CONSTRAINT",
+                  "SCENARIO"
+                ]
+              },
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "DESIGN",
+                  "CODE",
+                  "ONTOLOGY",
+                  "VALIDATION",
+                  "QUESTION",
+                  "CHANGE"
+                ]
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "NORMAL",
+                  "HIGH"
+                ]
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "entity",
+                        "processor",
+                        "attribute",
+                        "transformation",
+                        "relation",
+                        "policy"
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "related_requests": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "SPLIT_FROM"
+                      ]
+                    },
+                    "request_id": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "source_hash": {
+                      "type": "string"
+                    },
+                    "studio_request_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "relation",
+                    "request_id",
+                    "revision",
+                    "source_hash"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "workspace_id",
+              "type",
+              "title",
+              "question",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "expected_revision": {
+            "type": "integer"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "source_hash": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "option": {
+            "type": "string"
+          },
+          "studio_request_id": {
+            "type": "string"
+          },
+          "knowledge_id": {
+            "type": "string"
+          },
+          "knowledge_hash": {
+            "type": "string"
+          },
+          "result_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "public_note": {
+            "type": "string"
+          },
+          "requests": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "request_id": {
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "source_hash": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "request_id",
+                "expected_revision",
+                "source_hash"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reply": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ANSWER",
+                  "CLARIFY",
+                  "LINK_REQUEST"
+                ]
+              },
+              "workspace_id": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_hash": {
+                "type": "string"
+              },
+              "studio_request_id": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              },
+              "option": {
+                "type": "string"
+              },
+              "answer_from_proposal": {
+                "type": "boolean"
+              },
+              "proposal_source": {
+                "type": "object",
+                "properties": {
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "source_hash": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "revision",
+                  "source_hash"
+                ],
+                "additionalProperties": false
+              },
+              "note": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "SPLIT"
+                ]
+              },
+              "definition": {
+                "type": "object",
+                "properties": {
+                  "work_unit_id": {
+                    "type": "string"
+                  },
+                  "record_id": {
+                    "type": "string"
+                  },
+                  "result_id": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "work_unit_id",
+                  "record_id",
+                  "result_id",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "kind",
+              "workspace_id",
+              "request_id",
+              "revision",
+              "source_hash"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "project_id",
+      "command"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

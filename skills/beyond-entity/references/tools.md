@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.54; 107 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.88; 128 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -25,12 +25,26 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_get_model](tools/beyond_get_model.json) | `model_id` | declared |
 | [beyond_get_entity](tools/beyond_get_entity.json) | `entity_id` | declared |
 | [beyond_get_processor](tools/beyond_get_processor.json) | `processor_id` | declared |
+| [beyond_repair_relationship_mappings](tools/beyond_repair_relationship_mappings.json) | `project_id`, `relationship_ids` | not declared |
 | [beyond_render_sequence](tools/beyond_render_sequence.json) | `title`, `participants`, `steps` | not declared |
 | [beyond_render_architecture](tools/beyond_render_architecture.json) | `title` | not declared |
 | [beyond_list_architecture_views](tools/beyond_list_architecture_views.json) | — | not declared |
 | [beyond_get_architecture_view](tools/beyond_get_architecture_view.json) | `view_id` | not declared |
 | [beyond_refresh_architecture_view](tools/beyond_refresh_architecture_view.json) | `view_id` | not declared |
 | [beyond_grep](tools/beyond_grep.json) | `query` | not declared |
+| [beyond_preview_architecture](tools/beyond_preview_architecture.json) | `title` | not declared |
+| [beyond_get_knowledge_requests](tools/beyond_get_knowledge_requests.json) | `project_id` | not declared |
+| [beyond_update_knowledge_request](tools/beyond_update_knowledge_request.json) | `project_id`, `command` | not declared |
+| [beyond_get_business_knowledge](tools/beyond_get_business_knowledge.json) | `project_id` | not declared |
+| [beyond_preview_business_knowledge](tools/beyond_preview_business_knowledge.json) | `project_id`, `bundle` | not declared |
+| [beyond_apply_business_knowledge](tools/beyond_apply_business_knowledge.json) | `project_id`, `bundle`, `preview_hash` | not declared |
+| [beyond_get_data_graph_targets](tools/beyond_get_data_graph_targets.json) | `project_id` | not declared |
+| [beyond_set_data_graph_target](tools/beyond_set_data_graph_target.json) | `project_id`, `environment`, `target` | not declared |
+| [beyond_get_decisions](tools/beyond_get_decisions.json) | `project_id` | not declared |
+| [beyond_manage_decision](tools/beyond_manage_decision.json) | `project_id`, `action` | not declared |
+| [beyond_ask_gateway](tools/beyond_ask_gateway.json) | `project_id`, `question` | not declared |
+| [beyond_export_ontology](tools/beyond_export_ontology.json) | `project_id` | not declared |
+| [beyond_apply_protection_levels](tools/beyond_apply_protection_levels.json) | `project_id`, `review_hash`, `attribute_ids` | not declared |
 
 ## MCP review board
 
@@ -54,6 +68,18 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_compare_branches](tools/beyond_compare_branches.json) | `base_branch` | not declared |
 | [beyond_compare_commits](tools/beyond_compare_commits.json) | `base_commit` | not declared |
 | [beyond_get_commit_history](tools/beyond_get_commit_history.json) | — | not declared |
+
+## Ontology
+
+| Tool | Top-level required | Output schema |
+| --- | --- | --- |
+| [beyond_export_semantic_schema](tools/beyond_export_semantic_schema.json) | — | not declared |
+| [beyond_update_semantic_expressions](tools/beyond_update_semantic_expressions.json) | `project_id`, `updates` | not declared |
+| [beyond_get_semantic_files](tools/beyond_get_semantic_files.json) | `project_id` | not declared |
+| [beyond_save_semantic_files](tools/beyond_save_semantic_files.json) | `project_id`, `files` | not declared |
+| [beyond_preview_semantic_schema](tools/beyond_preview_semantic_schema.json) | `project_id` | not declared |
+| [beyond_check_semantic_schema](tools/beyond_check_semantic_schema.json) | `project_id` | not declared |
+| [beyond_refresh_semantic_schema](tools/beyond_refresh_semantic_schema.json) | `project_id` | not declared |
 
 ## Analysis and implementation status
 

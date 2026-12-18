@@ -1,0 +1,67 @@
+{
+  "name": "beyond_manage_decision",
+  "description": "Record an authorized decision in the customer Gateway. save requires decision text, exact question and private evidence_token from investigate=true. Optionally supersedes a decision_id. recheck or archive requires decision_id. acknowledge requires decision_id and current event_id and marks the alert seen without clearing review. Archive stops monitoring. Do not persist unsolicited decisions. save accepts optional study. notify submits a signal to re-evaluate the current owner’s matching decisions. Never treat analysis or reported approvals as permission to execute.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "save",
+          "recheck",
+          "acknowledge",
+          "archive",
+          "notify"
+        ]
+      },
+      "decision_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "decision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "evidence_token": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48000
+      },
+      "supersedes": {
+        "type": "string",
+        "minLength": 1
+      },
+      "event_id": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "study": {
+        "type": "object",
+        "description": "Versioned alternatives, evidence, coverage and external outcomes per action=contract."
+      },
+      "signal": {
+        "type": "object",
+        "description": "Idempotent scoped business event per beyond_get_decisions action=contract."
+      }
+    },
+    "required": [
+      "project_id",
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

@@ -28,6 +28,15 @@ Each entity is atomic but a batch can partially succeed. Inspect the complete cr
 
 Prefer explicit `parent_entity_id` / `parent_attribute_ids` and `child_entity_id` / `child_attribute_ids` after checking the [relationship tool schema](tools/beyond_create_relationships.json). Parent owns the complete PK; child owns the FK. Preserve pair ordering. Legacy `from` / `to` names have surprising direction and alias semantics; never infer their meaning from prefixes.
 
+For verified business entities, set entity_info.semantic_expression to YAML text with
+version 1 and concept. Use role to distinguish different representations of a concept.
+For relationships, set semantic_expression on each beyond_create_relationships item
+to YAML with predicate from child to parent and optional inverse. Resolve both ends
+from the live BE relationship. Do not duplicate subject, object, keys or cardinality.
+Keep technical entities and uncertain predicates unset. Reuse the project vocabulary.
+
+See [Ontology](ontology.md) for YAML examples, evidence and update rules.
+
 Choose optionality/identifying semantics explicitly using `relationship_type`; cardinality alone is insufficient. Check whether missing child columns will be auto-created and reuse existing verified columns when intended.
 
 `on_delete` / `on_update` are reference metadata in `other_info`; BE does not execute or guarantee the referential actions. They can inform separately verified DDL/code generation.

@@ -32,3 +32,7 @@ Use `alias.OUTPUT.handler.field` for source response children and `AS "handler.f
 After creation/modification, inspect auto-created contract attributes and IDs rather than creating duplicates. Verify routes, IO, mappings and allowed types through a fresh processor read with `include_transformations=true`.
 
 Full selected baseline guides are available from [the guide index](guides.md); use live selected-type guides for technology-specific behavior.
+
+## Frontend evidence and coverage
+
+Trace verified frontend use past responses and state, through formatters and event guards to screen, reveal, download (CSV/Excel/PDF), clipboard, storage/cache, print, email, external API or access log. Use a separate SQL projection per handling and destination. Screen rendering uses LOOKUP where allowed, exported artifacts use an existing or predeclared OUTPUT. Preserve real source IDs, transformation names and conditions. Supply other_info.frontend_usage with kind (screen|reveal|download|clipboard|storage|print|email|external_api|log), handling (raw|masked|conditional|derived|unknown), repository-relative source_file, line and optional end_line. Keep guard/log failure evidence in description. Never include samples or credentials. Re-read mappings and preview_semantic_schema(view=protection) for input_reasons, final_uses and final_use_unmapped. No use found is not proof of safety.

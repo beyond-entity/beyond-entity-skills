@@ -60,6 +60,8 @@ def group(name: str) -> str:
         return "Analysis and implementation status"
     if "checkpoint" in name or "architecture_diff" in name:
         return "Checkpoints"
+    if "semantic" in name:
+        return "Ontology"
     if "document" in name:
         return "Project documents"
     if "transformation" in name or "lineage" in name:

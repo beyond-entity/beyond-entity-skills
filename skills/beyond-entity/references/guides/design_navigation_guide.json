@@ -1,7 +1,7 @@
 {
   "guide_id": "design_navigation_guide",
-  "guide_revision": "b97c841e87e104f3",
-  "source_mcp_version": "3.2.54",
+  "guide_revision": "ebed07e1b49e68ec",
+  "source_mcp_version": "3.2.88",
   "content": {
     "rules": [
       "Check this current-runtime catalog before claiming a technology is unsupported. A current model allowlist is not the global catalog.",
@@ -279,9 +279,40 @@
         "model_storage_type": "external_system",
         "title": "External System",
         "details": "model_design_guide:external_system"
+      },
+      {
+        "model_storage_type": "neo4j",
+        "title": "Neo4j",
+        "details": "model_design_guide:neo4j"
+      },
+      {
+        "model_storage_type": "amazon_neptune",
+        "title": "Amazon Neptune",
+        "details": "model_design_guide:amazon_neptune"
+      },
+      {
+        "model_storage_type": "apache_age",
+        "title": "Apache AGE",
+        "details": "model_design_guide:apache_age"
+      },
+      {
+        "model_storage_type": "rdf_sparql",
+        "title": "RDF/SPARQL",
+        "details": "model_design_guide:rdf_sparql"
       }
     ],
     "next": "Fetch details through beyond_get_definitions(definition_names=[details]). The selected model acceptable_processors is the creation allowlist.",
-    "transformation_rule": "SQL is BE data-flow notation across all relevant layers, including React UI, Controller, Service and integration; runtime SQL is not required. Read transformation_design_guide. Review relevant processor flows, not only DAO/Repository."
+    "transformation_rule": "SQL is BE data-flow notation across all relevant layers, including React UI, Controller, Service and integration; runtime SQL is not required. Read transformation_design_guide. Review relevant processor flows, not only DAO/Repository.",
+    "ontology": {
+      "design_and_extraction": "Check the existing ontology first. Include intrinsic semantic_expression YAML when designing or extracting supported business concepts, child-to-parent predicates and transformation actions. Keep evidence and inferred proposals separate.",
+      "verification": "Inspect semantic_sync after writes. Use beyond_check_semantic_schema after design, extraction and external edits. Correct BE with beyond_update_semantic_expressions and reconcile with beyond_refresh_semantic_schema. Recheck unresolved or unconfirmed evidence.",
+      "implementation": "Read schema.yaml via beyond_get_semantic_files and the enabled environment via beyond_get_data_graph_targets. Generate idempotent node and edge writes using verified identities, full composite keys, predicates, deletion handling and the chosen sync mode. Never invent missing targets, secrets or bindings."
+    },
+    "risk_review": [
+      "Before and after design, permission or code changes, paginate beyond_list_security_findings without an OPEN-only filter. Match source_file, target IDs, attributes and downstream uses. Report accepted residual risks by display_key even if the scan is clean.",
+      "risk_state OBSERVED, NOT_OBSERVED, REMEDIATED or DISPUTED describes evidence. review_state UNREVIEWED, ACCEPTED, REVIEW_REQUIRED or CLOSED is evaluated on read. Legacy status ACCEPTED_RISK is the last decision, never proof of remediation or a current approval.",
+      "For REVIEW_REQUIRED inspect review_reasons, check the actual source/sink, access, export and audit controls, update linked design and code fingerprints, rescan and ask the responsible human. Missing evidence, expiry, a changed branch or a changed baseline invalidates reliance. No live filesystem monitoring.",
+      "Only on explicit human authorization use beyond_modify_security_finding with status ACCEPTED_RISK, fresh status_reason, review_scope, compensating_controls and future accepted_until (epoch ms). Reapproval requires the same explicit fields. Never infer acceptance, automatically renew, delete or suppress an accepted finding."
+    ]
   }
 }

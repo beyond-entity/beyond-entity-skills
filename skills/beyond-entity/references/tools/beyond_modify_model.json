@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_model",
   "description": "Modify model properties.",
-  "source_mcp_version": "3.2.54",
+  "source_mcp_version": "3.2.88",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -81,7 +81,11 @@
               "tauri_react_application",
               "tauri_react_rust_application",
               "tauri_general_application",
-              "external_system"
+              "external_system",
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
             ],
             "description": " Use model_storage_type='spring_boot_application' for legacy Spring Boot, Spring AI, and Spring MVC (including non-Boot MVC). When extracting architecture from code, use the actual class name as processor physical name/module_name; exclude its package and record verified package_name, qualified_class_name and source_file in other_info for class tracing. Choose the closest matching allowed spring_boot_* processor type, such as spring_boot_controller or spring_boot_service; use module_general for an unmatched class/module or processor_general for an individual operation. Use model_storage_type='google_workspace' for Google Workspace resources and automation. Query beyond_get_definitions(definition_names=[\"model_selection_guide\"]) for the full rules and examples."
           },
@@ -243,7 +247,11 @@
               "tauri_react_application",
               "tauri_react_rust_application",
               "tauri_general_application",
-              "external_system"
+              "external_system",
+              "neo4j",
+              "amazon_neptune",
+              "apache_age",
+              "rdf_sparql"
             ]
           },
           "database_name": {

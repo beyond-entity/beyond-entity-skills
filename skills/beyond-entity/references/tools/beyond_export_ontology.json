@@ -1,0 +1,50 @@
+{
+  "name": "beyond_export_ontology",
+  "description": "Generate draft OWL 2 and SHACL Turtle modules from the working BE design and reconciled schema.yaml without writes. Requires all-canvas access. Start with file=summary for counts, warnings and hashes. Request ontology.ttl, shapes.ttl, integrity.ttl (SHACL-SPARQL), inference.ttl (candidate chains only), or all. Inspect status and warnings before use. Use a stable project namespace; review proposals before inference. Read every result page.",
+  "source_mcp_version": "3.2.88",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ]
+      },
+      "page_size_bytes": {
+        "type": "integer"
+      },
+      "include_json_content": {
+        "type": "boolean"
+      },
+      "file": {
+        "type": "string",
+        "enum": [
+          "all",
+          "summary",
+          "ontology.ttl",
+          "shapes.ttl",
+          "integrity.ttl",
+          "inference.ttl"
+        ],
+        "default": "all"
+      },
+      "namespace": {
+        "type": "string",
+        "description": "Optional absolute http(s) base IRI ending in /. Omit for a project-scoped example.org base."
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}
