@@ -1,0 +1,97 @@
+{
+  "name": "beyond_review_risk_transformation",
+  "description": "Review one missing design flow for active findings after reading risk_path and verifying repository-relative code locations. Use BE lineage SQL and existing fields. Match project and branch. preview rolls back. Recheck source revision then apply with identical input and preview_hash only for authorized writes. Never executes SQL or approves risks.",
+  "source_mcp_version": "3.2.92",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "processor_id": {
+        "type": "string"
+      },
+      "sql": {
+        "type": "string"
+      },
+      "transformation_name": {
+        "type": "string"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "preview",
+          "apply"
+        ]
+      },
+      "finding_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 32,
+        "uniqueItems": true
+      },
+      "source_revision": {
+        "type": "string",
+        "description": "Full Git commit or SHA-256 of reviewed source."
+      },
+      "locations": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "properties": {
+            "source_file": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "end_line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "source_file",
+            "line"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "branch": {
+        "type": "string"
+      },
+      "preview_hash": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "semantic_expression": {
+        "type": "string"
+      },
+      "other_info": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "project_id",
+      "processor_id",
+      "sql",
+      "transformation_name",
+      "mode",
+      "finding_ids",
+      "source_revision",
+      "locations"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

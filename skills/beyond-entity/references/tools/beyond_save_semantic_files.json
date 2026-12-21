@@ -1,7 +1,7 @@
 {
   "name": "beyond_save_semantic_files",
   "description": "Atomically save one to three working ontology files for the active project. Requires project write and all-canvas access. Read first with beyond_get_semantic_files and pass expected_sha256 per file (null to create). On conflict re-read and merge. schema.yaml requires a non-empty mapping, JSONL requires one object per line. Omitted files are preserved.",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

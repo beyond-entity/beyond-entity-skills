@@ -1,7 +1,7 @@
 {
   "name": "beyond_preview_architecture",
   "description": "Default tool when the user asks to draw or show an architecture, feature flow, or dependency diagram (e.g. \"Show the signup flow\" or \"서명 요청 흐름 그려줘\"). Call once for the selected scope and let the host render the linked MCP App from _meta.ui.resourceUri. After the call, distinguish a confirmed inline viewer, a host report that it is unavailable, and an unconfirmed display. If the host exposes no display status, say it could not be verified. Reading the HTML resource does not confirm display. Do not redraw the graph with a generated widget, SVG, or image. If the viewer is unavailable, use the returned text summary. Do not open a spilled JSON file just to rebuild the picture. Returns a compact text diagram, counts, and a bounded viewer fallback in structuredContent. Detailed graph data stays in viewer metadata. Does not save a snapshot. Read the be-diagram-rendering skill and workflow, relevant source code, and current BE definitions first. Pass only Transformation IDs verified for the requested code path. After a successful preview, ask once whether to save it as an HTML file (e.g. \"HTML 파일로 남길까요?\"). If the user agrees, call beyond_render_architecture with the same preview selection and return the saved link. If the user already declined saving or asked for preview only, omit the question.",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

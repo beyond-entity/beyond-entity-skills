@@ -1,7 +1,7 @@
 {
   "guide_id": "diagram_rendering_guide",
   "guide_revision": "74e3815b6bf8f270",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "content": {
     "purpose": "Code-verified architecture and sequence HTML for a specific user question or review.",
     "required_evidence": "Before calling beyond_render_architecture OR beyond_render_sequence, read BOTH the relevant source code and the latest BE schema, Processor INPUT/OUTPUT and Transformations through MCP. Names, search hits, descriptions and shared Processor ownership identify candidates, not execution-path membership.",

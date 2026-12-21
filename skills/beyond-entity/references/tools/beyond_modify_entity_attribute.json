@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity_attribute",
   "description": "Before writing, discover be-entity-attributes via skills/list or resources/list and use resources/read (read_mcp_resource) on its exact SKILL.md and references/workflow.md URIs. Modify entity attribute properties. For pii_data_type and integer encryption_level, read beyond_get_usage_guide(workflow=\"attribute_security\") or beyond_get_definitions(definition_names=[\"attribute_security_guide\"]).",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

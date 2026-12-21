@@ -1,7 +1,7 @@
 {
   "name": "beyond_refresh_semantic_schema",
   "description": "Refresh working schema.yaml from stored expressions, preserving authored concepts and rules. Review unconfirmed evidence and missing identities. Requires project write and all-canvas access. Leaves JSONL artifacts untouched.",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

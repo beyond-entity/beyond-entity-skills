@@ -1,7 +1,7 @@
 {
   "name": "beyond_render_architecture",
   "description": "Discover be-diagram-rendering via skills/list or resources/list and read its SKILL.md and references/workflow.md via resources/read. Create and persist a self-contained HTML architecture snapshot when the user asks to save or export. For requests to draw or show an architecture or feature flow without an export request, use beyond_preview_architecture. MUST read BOTH source code and current BE definitions before calling; filter Transformation IDs against the requested code execution path, never names or Processor ownership alone. Read diagram_rendering_guide. Pass ONLY explicitly selected transformation_ids; never include all transformations of matched objects. The server re-reads names, attributes, models and exact transformation references, adding only required endpoints. Groups use BE app layer display names where defined, otherwise model names; layers remain scoped to their model. All boxes start collapsed. Returns saved HTML/resource references; include_html returns the HTML itself. Snapshots do not change BE canvas layouts. Refresh with beyond_refresh_architecture_view.",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

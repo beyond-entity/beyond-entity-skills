@@ -1,7 +1,7 @@
 {
   "guide_id": "code_analysis_guide",
-  "guide_revision": "b7915f4e7a9ecd25",
-  "source_mcp_version": "3.2.88",
+  "guide_revision": "3914264c6236148a",
+  "source_mcp_version": "3.2.92",
   "content": {
     "comparison": "For an actual design comparison, start EXTRACTION with source_commit or source_snapshot_hash and precise scope. At finish set result_summary.architecture_comparison to PARTIAL for limited coverage or DIFFERENCES for verified divergence. Reserve MATCHED for completed FULL PROJECT extraction with no unresolved targets, a clean commit or snapshot and explicit comparison. get_code_analysis.project_comparison is the latest project observation, not live source freshness. Recheck after design or source changes. A checkpoint is not a comparison.",
     "workflow": "start_code_analysis -> analyze -> finish_code_analysis -> get_code_analysis",
@@ -88,6 +88,10 @@
       "implementation": "Read schema.yaml via beyond_get_semantic_files and the enabled environment via beyond_get_data_graph_targets. Generate idempotent node and edge writes using verified identities, full composite keys, predicates, deletion handling and the chosen sync mode. Never invent missing targets, secrets or bindings."
     },
     "risk_review": [
+      "Read beyond_preview_semantic_schema(view=protection). risk_paths is keyed by active finding_id including approvals and unmapped findings. attribute_ids are explicit evidence. link_indexes are upstream/downstream context in this response only. Check truncated and missing_attribute_ids. A masked_screen_raw_download or conditional_screen_raw_download entry indicates a shared input. For missing fields or truncated paths request view=risk_path and finding_id. Check field_checks and all next_cursor pages via risk_cursor. Only explicit evidence can verify runtime controls.",
+      "For NO_MAPPING or INPUT_UNRESOLVED inspect code_review and actual code. CONSTANT_WRITE needs no invented input. Preview missing mappings with beyond_review_risk_transformation, recheck source_revision, then apply only when authorized using preview_hash. Read risk_path again. Never approve or close from design.",
+      "For an authorized remediation, reuse development_items or create a DRAFT via beyond_create_development_items with other_info.security_finding_id set to the verified finding_id. Include design controls, implementation and final-use regression checks in completion_conditions. Never include raw values or credentials. DONE is not remediation evidence.",
+      "Recheck against the changed source revision and explicit rule/file/branch coverage. Use beyond_record_security_scan. Only a successful complete scan may reconcile absence automatically. Re-read findings, linked work and risk_paths. Never close from a partial scan or a missing path.",
       "Before and after design, permission or code changes, paginate beyond_list_security_findings without an OPEN-only filter. Match source_file, target IDs, attributes and downstream uses. Report accepted residual risks by display_key even if the scan is clean.",
       "risk_state OBSERVED, NOT_OBSERVED, REMEDIATED or DISPUTED describes evidence. review_state UNREVIEWED, ACCEPTED, REVIEW_REQUIRED or CLOSED is evaluated on read. Legacy status ACCEPTED_RISK is the last decision, never proof of remediation or a current approval.",
       "For REVIEW_REQUIRED inspect review_reasons, check the actual source/sink, access, export and audit controls, update linked design and code fingerprints, rescan and ask the responsible human. Missing evidence, expiry, a changed branch or a changed baseline invalidates reliance. No live filesystem monitoring.",

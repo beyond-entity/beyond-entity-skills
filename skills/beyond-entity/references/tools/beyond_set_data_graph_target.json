@@ -1,7 +1,7 @@
 {
   "name": "beyond_set_data_graph_target",
   "description": "Replace one environment graph destination. Read first, use registered storage_type and graph_model, environment variable names only, enabled=false to disable. Requires project write and all-canvas access. Does not provision or connect.",
-  "source_mcp_version": "3.2.88",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {

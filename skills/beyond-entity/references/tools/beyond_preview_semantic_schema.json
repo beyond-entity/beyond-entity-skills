@@ -1,7 +1,7 @@
 {
   "name": "beyond_preview_semantic_schema",
-  "description": "Inspect input_reasons (one example per cause), final_uses and final_use_unmapped under protection nodes. Use view=protection to inspect declared/effective field levels, gaps, proposals, links [source,target,transformation,boundary], incomplete paths and review_hash before applying selected design declarations. Read the saved project Schema Graph or preview changes without writing. Returns concepts, relationships, rules, review findings, vocabulary and provenance. Requires all-canvas access. Read all result pages. Use design to rebuild a read-only draft without saved concepts, vocabulary or provenance. Design candidates require review. classification lists current entity field declarations keyed by BE ID. Compare its sha256 with schema.source.classification_sha256. No runtime protection or access is implied.",
-  "source_mcp_version": "3.2.88",
+  "description": "Use view=risk_path with an active finding_id for full-design context including unclassified fields. Optional risk_attribute_id must be a directly linked attribute. Follow risk_paths[finding_id].next_cursor via risk_cursor until null, restarting if stale. Check field_checks per attribute. Design reachability does not prove runtime handling. Inspect input_reasons (one example per cause), final_uses and final_use_unmapped under protection nodes. Use view=protection to inspect declared/effective field levels, gaps, proposals, links [source,target,transformation,boundary], incomplete paths and review_hash before applying selected design declarations. Read the saved project Schema Graph or preview changes without writing. Returns concepts, relationships, rules, review findings, vocabulary and provenance. Requires all-canvas access. Read all result pages. Use design to rebuild a read-only draft without saved concepts, vocabulary or provenance. Design candidates require review. classification lists current entity field declarations keyed by BE ID. Compare its sha256 with schema.source.classification_sha256. No runtime protection or access is implied.",
+  "source_mcp_version": "3.2.92",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -14,9 +14,22 @@
           "saved",
           "changes",
           "design",
-          "protection"
+          "protection",
+          "risk_path"
         ],
         "default": "saved"
+      },
+      "finding_id": {
+        "type": "string",
+        "description": "Active finding ID for risk_path."
+      },
+      "risk_attribute_id": {
+        "type": "string",
+        "description": "Optional direct attribute ID to isolate one route."
+      },
+      "risk_cursor": {
+        "type": "string",
+        "description": "Pass next_cursor unchanged with the same finding and field scope."
       },
       "response_format": {
         "type": "string",
