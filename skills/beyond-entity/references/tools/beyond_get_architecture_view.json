@@ -1,13 +1,79 @@
 {
   "name": "beyond_get_architecture_view",
-  "description": "Open a saved snapshot without refreshing its data. Re-checks current permissions. The self-contained HTML can be loaded by a BE WebView or browser; use the resource_uri or include_html.",
-  "source_mcp_version": "3.2.92",
+  "description": "Open a saved snapshot without refreshing its data. Re-checks permissions and revision evidence. Supply expected_binding to check assignment identity. The self-contained HTML can be loaded by a BE WebView or browser; use the resource_uri or include_html.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
       "view_id": {
         "type": "string",
         "pattern": "^[a-f0-9]{32}$"
+      },
+      "sharing_only": {
+        "type": "boolean",
+        "default": false,
+        "description": "Return owner review metadata only. Suppress HTML, graph and paths. Supply expected_binding for a current server pin. No grant or Studio token."
+      },
+      "expected_binding": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Pin the independently assigned project, BE branch, confirmed design and diagram type. Code mode also requires repository_id, git_branch, full source_revision and repository-relative path:line or path:start-end source_refs on each Transformation or sequence message. No workspace paths.",
+        "required": [
+          "project_id",
+          "branch",
+          "view_type",
+          "design_revision",
+          "mode"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "repository_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "git_branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "design_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "view_type": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "sequence"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "design_only",
+              "code"
+            ]
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+          }
+        }
+      },
+      "expected_html_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "SHA-256 computed over received HTML bytes."
       },
       "include_html": {
         "type": "boolean",

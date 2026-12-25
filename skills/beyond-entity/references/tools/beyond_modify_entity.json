@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity",
-  "description": "Modify entity properties.",
-  "source_mcp_version": "3.2.92",
+  "description": "Modify entity properties. Security design checklist: read attribute_security_guide. Verify exposure, criticality, PII type/level, encryption, sensitivity and all CIA inputs. Inspect semantic_sync.security_input_warning and security_review. Never guess missing levels.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -196,6 +196,15 @@
               "null"
             ],
             "description": "Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts."
+          },
+          "criticality_level": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "TARA criticality level. 1 = Low, 2 = Medium, 3 = High."
           }
         }
       }

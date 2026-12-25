@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_semantic_expressions",
-  "description": "Atomically replace only SEMANTIC_EXPRESSION on existing working-stage entity, relationship and transformation IDs in the active project. Requires project write and all-canvas access. Explicit null clears a value. Returns saved values and per-item changed flags. Repeating the same batch is safe. Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts. Use semantic_expression YAML v1: predicate from child to parent, optional inverse, meaning, rationale, qualification. Do not copy endpoints, keys or physical names. Use semantic_expression YAML v1 only for verified business effects: action, optional claims [{predicate, role, qualification}], meaning, rationale, qualification. Omit pass-throughs, raw SQL, IDs, paths and copied endpoints.",
-  "source_mcp_version": "3.2.92",
+  "description": "Use a separate batch of transformation updates with input_origins to record source evidence without changing expressions, SQL or IDs. Otherwise atomically replace SEMANTIC_EXPRESSION on existing working-stage entity, relationship and transformation IDs in the active project. Requires project write and all-canvas access. Explicit null clears a value. Returns saved values and per-item changed flags. Repeating the same batch is safe. Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts. Use semantic_expression YAML v1: predicate from child to parent, optional inverse, meaning, rationale, qualification. Do not copy endpoints, keys or physical names. Use semantic_expression YAML v1 only for verified business effects: action, optional claims [{predicate, role, qualification}], meaning, rationale, qualification. Omit pass-throughs, raw SQL, IDs, paths and copied endpoints.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -28,6 +28,15 @@
               "type": "string",
               "minLength": 1
             },
+            "input_origins": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Separate origin-only batch. Each object requires part (projections/assignments), target_attribute_id, kind (generated/parameter/entry), expression_sha256 (UTF-8 raw_expression), source_revision (Git), evidence (two or more path, line, sha256 objects). Include source_attribute_id for parameter or entry. Supply previous_sha256 on replacement.",
+              "items": {
+                "type": "object"
+              }
+            },
             "semantic_expression": {
               "type": [
                 "string",
@@ -37,8 +46,19 @@
           },
           "required": [
             "kind",
-            "id",
-            "semantic_expression"
+            "id"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "semantic_expression"
+              ]
+            },
+            {
+              "required": [
+                "input_origins"
+              ]
+            }
           ],
           "additionalProperties": false
         }

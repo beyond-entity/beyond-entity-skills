@@ -1,0 +1,332 @@
+{
+  "name": "beyond_review_generation",
+  "description": "Read-only BE design review before generating a screen, query, API or app. Supply independent parts together for combination checks. Resolve knowledge_ids or typed BE targets. A named function_button or a named service execute dependency can omit both. Service execution is always out of scope. Use purpose/recipient and component as stable codes, never send SQL, code, raw values or credentials. A/B are conditional design routes, C needs architecture review, D blocked, E missing evidence. Never treat this result as a runtime grant. Review all reasons before developing or sharing. Include boundary.ai.path (ordered relay and model endpoint IDs) and payloads, deployment endpoint and execution path for every part. Use external_ai for an unregistered external model. Explicit null ai means no AI input. Only pass categories, never actual content. Review boundary.status independently. For Instant review (scope_mode=instant_read_v1), target only the direct read. BE includes lookup and join keys, the distinct subject and exact dimensions. Upstream writers are lineage evidence only. Preserve upstream classification, encryption, PII, authorization, boundary, cohort and combined-output checks. Never add writer inputs to filters or delete mappings to clear a denial. Re-review changes and re-sign the artifact including lineage_sha256 when present. Read policy_review.state and blockers. Only an authorized BE reviewer can define boundary endpoints and restrictive policies, bind a confirmed rule, approve the exact actor, plan, release and expiry, or revoke it. Never author approvals via MCP. A review never grants execution. Recheck Gateway revocations and current access. MCP minimizes design evidence. Inspect exact fields and paths in BE. Review all four criteria including result_security and function_review. For aggregate supply subject_id (distinct person or business key) and source_ref with exact dimension targets. For function calls supply function.id (registered ordered contract) and batch_size. For writes, pin function.expected_revision from the registered function. Require the same revision at execution_contracts[function.id] in schema.yaml. Use be.function.execution/v1 for existing contracts. For decisions sharing a source state, internal steps, bounded work groups or scoped deletes, require be.function.execution/v3 in execution_review.supported_formats and the registered contract. Pin function.expected_revision and review execution_requirements against independent confirmed PROCESS, ROLE, STATE and RULE result IDs. Compare every (from, decision, to, guard) after server locking. Never drop a branch or downgrade. Use only public entrypoints. Keep internal_steps non-callable. Review all related parts together under the registered work_group and require server-side cumulative enforcement across requests. Match delete_guards to permitted routes, the exact target and server-bound filters. Check transaction_contracts revision, branch locks, precommit checks, rollback, validation before key claim, replay authorization and atomic receipts. For independent batch outcomes use per_item, each_item and ordered_replay with atomic progress. For versioned group publication require MCP 3.2.118+, execution_review.supports_atomic_revision and an explicit all_or_nothing contract. Verify batch_mode=all_or_nothing and stop on atomic_revision gaps. Never split an atomic request into individual calls. For one queued effect after two independent decisions require MCP 3.2.123+, execution_review.supports_joint_effect and identical joint_effect declarations across both functions' requirements, execution and transaction contracts. Pin distinct roles, guards and commands. Lock the same stable row exclusively, recheck the same basis revision and queue only with the last receipt. Preserve separate original responses, reauthorize before replay, and require the signed 15-case joint suite including both orders and concurrent sessions. Never infer delivery from queue insertion. For reapproval after a basis change require MCP 3.2.122+, execution_review.supports_reapproval and matching reference_recheck.reapproval under execution_requirements, execution_contracts and transaction_contracts. Pin a distinct confirmation function, its transaction revision and reverse guard. Preserve history and reservations, lock and compare the preview, return a new target revision to pending and reauthorize against its confirmed basis. Require a fresh command key. Never inherit approval, replay the original receipt or disclose results after revocation. Require the signed 22-case reapproval suite. For a single target referencing multiple records or requiring automatic marker recovery require MCP 3.2.121+, execution_review.supports_reference_set and reference_recheck.collection on all three pins. Use membership=complete_server_set, baseline=last_confirmed, restore=all_equivalent, notifications=monotonic_per_key, clear=marker_only. Add confirmed_revision, marker_action and affected_keys to audit. Lock the complete server-owned set. Distinguish an explicit undecided value from an unreadable source. Retain one pending item for all changed keys. Never clear on missing evidence, use an intermediate revision as baseline, or reopen from late notifications. Record each key and revision on recovery. No automatic approval. Verify 12 cases and the signed reference_set suite. For existing single-target writes that depend on a versioned reference require MCP 3.2.120+ and execution_review.supports_reference_recheck. Pin matching reference_recheck in execution_requirements, execution_contracts and transaction_contracts. Keep target revision strict. Lock the complete BE reference key, compare original and latest business basis under the pinned rule, run current_checks against the latest revision, and audit both revisions. Changed basis returns NEED_CONFIRM with affected keys, unchanged state and effects and one pending review per subject. Block unknown data or commit races. Require all eight reference checks and live reauthorization. Never send raw snapshots or treat a preview as permission. For a separate parent revision require MCP 3.2.119+, execution_review.supports_parent_revision, revision_scope=parent_and_members and matching parent_revision on all three declarations. Bind complete groups and both expected revisions. Stop on unresolved parent_revision gaps. Never claim runtime enforcement from a design verdict. For legacy state-only writes require be.function.execution/v2 in execution_review.supported_formats and the registered contract. For create use expected_revision=false in preconditions and state {initial, revision: 1, guard}; for existing use expected_revision=true and state {select: server_after_lock, default: deny, cases: [{from, to, guard}]}. Reference confirmed STATE and RULE knowledge IDs implementedBy the same processor. Each guard must cite the exact state revisions. In v2 allow one case per source state. Reauthorize under lock and reject zero or multiple matches. Never substitute none, a fake predecessor or client dispatch. DELETE FROM BE_OBJECT('verified_entity_id') with stored action, meaning and qualification yields a lifecycle=delete rule on the visible target concept. Do not infer a target from filters, fabricate output mappings or assume audit retention or execution. A missing function_button may be diagnosed by ID alone. Read function_review.execution.gaps and owners, correlate execution_review.blocked_parts by zero-based input index, and stop affected generation. Never invent keys, state transitions, approvals or retry semantics. Missing version support on an older runtime blocks writes. Direct writes are forbidden. Never supply policy thresholds or observed counts. Recheck each cohort before any release and verify user, approval and state on each call. Use one instant table part. display uses all lookup keys. join needs one child-to-parent relation target, output attribute targets and reviewed result_sensitivity_rules. aggregate requires subject_id, source_ref, grain, as_of and exact disclosure_rules dimension targets. Distinct subject count only. No sums or expanded JOIN counts. Review every key and selected attribute. Recheck the canonical generated JSON digest via implementation_sha256. MCP omits artifacts. Only a signed Gateway release plus live grants can serve data. Use function_proposal={} with one function_button or new_api and explicit design references to diagnose an unregistered candidate. Recheck a candidate without changing the registered plan. Only a BE reviewer may register a service. Never send row data.",
+  "source_mcp_version": "3.2.128",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "project_id",
+      "parts"
+    ],
+    "properties": {
+      "include_contract_lookup": {
+        "type": "boolean",
+        "description": "Return same-snapshot registration evidence by part index for normal reviews. Only status=read confirms counts. Never grants execution."
+      },
+      "security_proposal": {
+        "type": "object",
+        "description": "Dry-run only. Review independent Instant plans against one design revision. See security_findings guide for source references and proposal format.",
+        "required": [
+          "revision",
+          "source_revision",
+          "sources",
+          "items",
+          "policy",
+          "rules"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "string"
+          },
+          "source_revision": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "policy": {
+            "type": "object"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "project_id": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+      },
+      "branch": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "parts": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "purpose",
+            "recipient",
+            "operation",
+            "channel"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "display",
+                "filter",
+                "sort",
+                "search",
+                "compare",
+                "aggregate",
+                "join",
+                "personal_analysis",
+                "function_button",
+                "new_api",
+                "new_code",
+                "download",
+                "external_transfer",
+                "cache",
+                "store",
+                "execute",
+                "official_metric",
+                "change_rule",
+                "change_schema",
+                "change_authorization",
+                "change_contract",
+                "change_approval",
+                "skip_approval",
+                "arbitrary_sql",
+                "arbitrary_code",
+                "direct_write"
+              ]
+            },
+            "channel": {
+              "type": "string",
+              "enum": [
+                "personal",
+                "meeting",
+                "display_board",
+                "customer",
+                "studio_web",
+                "mcp",
+                "service"
+              ]
+            },
+            "purpose": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "recipient": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "grain": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "as_of": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "component": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "row_limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "knowledge_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+              },
+              "maxItems": 32
+            },
+            "targets": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "entity",
+                      "processor",
+                      "attribute",
+                      "relation",
+                      "transformation"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                  }
+                }
+              }
+            },
+            "boundary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ai": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "payloads"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                      }
+                    },
+                    "payloads": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "schema",
+                          "code",
+                          "prompt",
+                          "raw",
+                          "masked",
+                          "aggregate"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "deployment": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                },
+                "execution": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                  }
+                }
+              }
+            },
+            "subject_id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "source_ref": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+            },
+            "function": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "batch_size"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000,
+                  "description": "Required for a write to pass review. Pin the registered function revision, not the record version."
+                },
+                "batch_size": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              }
+            },
+            "instant": {
+              "type": "object",
+              "required": [
+                "view_id",
+                "concept",
+                "environment"
+              ],
+              "properties": {
+                "view_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                },
+                "concept": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                },
+                "environment": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+                }
+              },
+              "additionalProperties": false
+            },
+            "implementation_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      },
+      "function_proposal": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "One function plan. Empty object to infer a draft, or candidate with business_function and execution_contract. Redacted preview only.",
+        "properties": {
+          "candidate": {
+            "type": "object",
+            "required": [
+              "business_function",
+              "execution_contract"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "business_function": {
+                "type": "object"
+              },
+              "execution_contract": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

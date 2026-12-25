@@ -1,7 +1,7 @@
 {
   "name": "beyond_apply_protection_levels",
   "description": "Apply only explicitly reviewed attribute_ids from beyond_preview_semantic_schema(view=protection) with its unchanged review_hash. Raises PII and fills an unset, unambiguous encryption method. Incomplete paths require explicit acceptance of a PII lower bound. All-canvas write access required. Refresh schema.yaml afterwards. Does not encrypt data or authorize access.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {

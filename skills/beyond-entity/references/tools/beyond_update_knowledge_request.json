@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_knowledge_request",
   "description": "Manage a BE business clarification. create requires spec (stable topic_key, verified BE evidence and source_revision recommended). Never paste secrets. Other actions require request_id, expected_revision and source_hash from the latest read. prepare a reviewed DRAFT for manual handoff only. answer a READY request with answer text and optional option/studio_request_id. resolve ANSWERED only using the matching existing confirmed knowledge_id, knowledge_hash (SOURCE_HASH), result_id (SOURCE_RESULT_ID) after business knowledge preview/apply. cancel requires note. revise requires note and full spec, returns to DRAFT. Does not send, approve or deploy. For v31 use receive with the exact Studio reply (ANSWER, CLARIFY, or LINK_REQUEST) plus the latest request_id/expected_revision/source_hash. Reply revision pins the original published question. LINK_REQUEST stages the matching definition for a separate resolve. To split, receive CLARIFY purpose SPLIT, then create a child with spec.related_requests. cancel may include a shareable public_note. Use export with requests=[{request_id,expected_revision,source_hash}] to log and return a single handoff or BATCH of questions/statuses. No external transmission.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_create_entities",
-  "description": "Before writing, discover be-entity-attributes via skills/list or resources/list and use resources/read (read_mcp_resource) on its exact SKILL.md and references/workflow.md URIs. Create one or more entities in a model. If an attribute has is_primary_key or default_value, PrimaryKey or Default constraints may be auto-created; read auto_created_constraints and do not create duplicate PK/Default constraints afterward. For pgvector vector similarity indexes, set constraint_type to 'cosine', 'l2', or 'inner_product' instead of generic 'Index'. Entity creation automatically adds storage-type default_fields from acceptable_entities. Explicit root attributes matching column_name (trimmed, case-insensitive) take precedence. The response attributes includes all created attributes; auto_created_attributes and auto_created_attribute_ids identify added defaults. Do not add them again. Existing entities and storage-type updates are not backfilled. Entity items must be {entity_info: {entity_name, table_name, entity_storage_type}, attributes: [...]}. upper_attribute_name resolves a unique logical attribute_name or physical column_name in the same entity batch, even if its parent appears later. Each entity is atomic; the batch permits partial success. Always inspect created_entities and failed, and retry only failed items to avoid duplicates. Large responses use paged delivery even when the operation partially or fully failed. In a paged response outer success is page-delivery status only; inspect data.operation_status.success/is_error, failed_count and bounded failed_preview immediately. Retrieve and assemble ALL page_content fragments to obtain complete created objects, ID mappings and failed entries. Retry only failed items, never the entire partially successful batch. For pii_data_type and integer encryption_level, read beyond_get_usage_guide(workflow=\"attribute_security\") or beyond_get_definitions(definition_names=[\"attribute_security_guide\"]). Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts.",
-  "source_mcp_version": "3.2.92",
+  "description": "Before writing, discover be-entity-attributes via skills/list or resources/list and use resources/read (read_mcp_resource) on its exact SKILL.md and references/workflow.md URIs. Create one or more entities in a model. If an attribute has is_primary_key or default_value, PrimaryKey or Default constraints may be auto-created; read auto_created_constraints and do not create duplicate PK/Default constraints afterward. For pgvector vector similarity indexes, set constraint_type to 'cosine', 'l2', or 'inner_product' instead of generic 'Index'. Entity creation automatically adds storage-type default_fields from acceptable_entities. Explicit root attributes matching column_name (trimmed, case-insensitive) take precedence. The response attributes includes all created attributes; auto_created_attributes and auto_created_attribute_ids identify added defaults. Do not add them again. Existing entities and storage-type updates are not backfilled. Entity items must be {entity_info: {entity_name, table_name, entity_storage_type}, attributes: [...]}. upper_attribute_name resolves a unique logical attribute_name or physical column_name in the same entity batch, even if its parent appears later. Each entity is atomic; the batch permits partial success. Always inspect created_entities and failed, and retry only failed items to avoid duplicates. Large responses use paged delivery even when the operation partially or fully failed. In a paged response outer success is page-delivery status only; inspect data.operation_status.success/is_error, failed_count and bounded failed_preview immediately. Retrieve and assemble ALL page_content fragments to obtain complete created objects, ID mappings and failed entries. Retry only failed items, never the entire partially successful batch. For pii_data_type and integer encryption_level, read beyond_get_usage_guide(workflow=\"attribute_security\") or beyond_get_definitions(definition_names=[\"attribute_security_guide\"]). Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts. Security design checklist: read attribute_security_guide. Verify exposure, criticality, PII type/level, encryption, sensitivity and all CIA inputs. Inspect semantic_sync.security_input_warning and security_review. Never guess missing levels. Use check_expression on Check constraints only. Keep explicit enum_values independent. State transitions require separate confirmed STATE definitions.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -119,7 +119,7 @@
           },
           "check_expression": {
             "type": "string",
-            "description": "For CHECK constraints only. Do not use this for Unique constraints or partial unique indexes."
+            "description": "Required for Check. Store the complete predicate on the constraint, never in attribute enum_values."
           },
           "constraint_value": {
             "type": "string",
@@ -270,7 +270,7 @@
           },
           "enum_values": {
             "type": "string",
-            "description": "Comma-separated allowed values to persist on the attribute"
+            "description": "Explicit comma-separated choices only. No SQL or state transitions."
           },
           "example_values": {
             "type": "string"
@@ -899,7 +899,7 @@
           },
           "check_expression": {
             "type": "string",
-            "description": "For CHECK constraints only. Do not use this for Unique constraints or partial unique indexes."
+            "description": "Required for Check. Store the complete predicate on the constraint, never in attribute enum_values."
           },
           "constraint_value": {
             "type": "string",
@@ -1319,7 +1319,7 @@
           },
           "enum_values": {
             "type": "string",
-            "description": "Comma-separated allowed values as stored"
+            "description": "Explicit comma-separated choices only. No SQL or state transitions."
           },
           "example_values": {
             "type": "string",

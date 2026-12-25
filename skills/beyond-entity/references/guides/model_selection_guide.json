@@ -1,7 +1,7 @@
 {
   "guide_id": "model_selection_guide",
   "guide_revision": "25e0e4c4b94aa29d",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "content": {
     "spring_boot_application": {
       "model_storage_type": "spring_boot_application",

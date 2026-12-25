@@ -1,5 +1,8 @@
 # Models, entities and relationships
 
+Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
+
+
 ## Select a supported model
 
 Read live `design_navigation_guide` through `beyond_get_definitions`, then only `model_design_guide:<selected_type>`. The global catalog is distinct from an existing model's `acceptable_entities` / `acceptable_processors`: the latter are creation allowlists for that model. For remote projects, active remote definitions take precedence over a local source snapshot.
@@ -42,3 +45,11 @@ Choose optionality/identifying semantics explicitly using `relationship_type`; c
 `on_delete` / `on_update` are reference metadata in `other_info`; BE does not execute or guarantee the referential actions. They can inform separately verified DDL/code generation.
 
 Before deleting objects, attributes, constraints or models, read current dependents and the specific cascade contract. Apply only the requested deletion scope, inspect deletion receipts/failures, then re-read remaining objects. Do not silently recreate retained historical data or clean unrelated records.
+
+## CHECK constraints, options and transitions
+
+- Store each SQL predicate once on its Check constraint using check_expression and the complete ordered set of referenced attributes. Keep constraint IDs, attribute IDs and the expression together. Never put a predicate in enum_values, even for IN. Never infer a CHECK from a list of labels.
+- Use enum_values only for explicitly declared comma-separated choices. A pill presentation or a candidate label is not an approved value list, transition or authorization. Read the applicable confirmed STATE definitions, including allowed and forbidden references, guards and scope. If unknown or conflicting, block generated actions and request clarification. Never derive transitions from ordering, comparison expressions or observed history.
+- Before generation read beyond_get_model with detail_level=full and include_constraints_and_indexes=all, then inspect statistics.domain_review and each entity's domain_review. Use beyond_get_entity for the affected IDs. Compare check_expression and all linked columns with the source DDL. A missing report on an older runtime is not evidence of a clean model.
+- In beyond_export_ontology, compare domain_review.checks, declared_enums (attributes with explicit choices), state_candidates and findings. Inspect transition_review.edges, revisions and conflicts separately. Never authorize an operation from an edge. Check role and current state at execution.
+- Quarantine enum_review_required fields. The stored_value in domain_review.issues is diagnostic evidence only. Reconcile missing, ambiguous and legacy expressions with DDL and existing choices before any change. Do not delete or migrate values automatically. Re-read and compare IDs, expressions, explicit options and STATE references after authorized changes.

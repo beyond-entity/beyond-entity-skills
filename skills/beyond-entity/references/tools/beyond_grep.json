@@ -1,7 +1,7 @@
 {
   "name": "beyond_grep",
   "description": "Literal full-text substring search across working-stage BE design fields, including model names, logical/physical names, descriptions, transformation definitions/code and project documents. Not shell grep, not whole-word or semantic search; spaces are literal and %/_ have no wildcard meaning. Returns field-level matches with snippets, IDs and paging. Follow next_offset until has_more=false. Respects current canvas permissions; restricted users cannot search project-wide documents/policies.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {

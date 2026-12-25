@@ -89,6 +89,7 @@ def export(source: Path) -> None:
         "be_desktop/mcp_server.py", "be_server/mcp/service.py",
         "docs/beyond_entity_mcp_usage_guide_en.md", "docs/beyond_entity_mcp_usage_guide_ko.md",
         "be_core/project_db/attribute_security.py", "be_core/project_db/pii.py",
+        "be_core/project_db/design_revision.py", "be_server/services/design_revision.py",
     )]
     inputs += sorted((source / "be_mcp_core" / "handlers").glob("*.py"))
     before = {p.relative_to(source).as_posix(): sha(p) for p in inputs if p.is_file()}

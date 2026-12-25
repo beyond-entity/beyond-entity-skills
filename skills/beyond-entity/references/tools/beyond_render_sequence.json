@@ -1,7 +1,7 @@
 {
   "name": "beyond_render_sequence",
-  "description": "Discover be-diagram-rendering via skills/list or resources/list and read its SKILL.md and references/workflow.md via resources/read. Save a self-contained HTML sequence diagram. MUST read BOTH code and current BE definitions before calling; filter Transformation IDs against the requested code execution path. Read diagram_rendering_guide. Supply explicit ordered participants and steps; BE Transformation order is NOT execution order. participants are BE Entity/Processor IDs in display order. Steps use call/return/self, or alt/else/opt/loop/end block markers. Each step may cite selected transformation_ids and source_refs (caller-provided file/function/line evidence, not server-verified code). Reuses architecture view list/get/refresh, HTML resource and WebView routes. Does not modify BE designs.",
-  "source_mcp_version": "3.2.92",
+  "description": "Discover be-diagram-rendering via skills/list or resources/list and read its SKILL.md and references/workflow.md via resources/read. Save a self-contained HTML sequence diagram. MUST read BOTH code and current BE definitions before calling; filter Transformation IDs against the requested code execution path. Read diagram_rendering_guide. Supply explicit ordered participants and steps; BE Transformation order is NOT execution order. participants are BE Entity/Processor IDs in display order. Steps use call/return/self, or alt/else/opt/loop/end block markers. Each step may cite selected transformation_ids and source_refs (caller-provided file/function/line evidence, not server-verified code). Use revision_binding for pinned evidence. Reuses architecture view list/get/refresh, HTML resource and WebView routes. Does not modify BE designs.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -116,6 +116,62 @@
           }
         },
         "description": "Caller-provided code/BE comparison, not server-verified. Pass mismatched with concrete findings; the HTML advises code/BE alignment first. Omitted means unverified."
+      },
+      "revision_binding": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Pin the independently assigned project, BE branch, confirmed design and diagram type. Code mode also requires repository_id, git_branch, full source_revision and repository-relative path:line or path:start-end source_refs on each Transformation or sequence message. No workspace paths.",
+        "required": [
+          "project_id",
+          "branch",
+          "view_type",
+          "design_revision",
+          "mode"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "repository_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "git_branch": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "design_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "view_type": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "sequence"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "design_only",
+              "code"
+            ]
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+          }
+        }
       },
       "include_html": {
         "type": "boolean",

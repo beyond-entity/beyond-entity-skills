@@ -1,0 +1,95 @@
+{
+  "name": "beyond_get_ontology_view",
+  "description": "Read be.ontology.view/v1 JSON with full project access. Start with overview. Pin subsequent requests to the returned branch and expected_revision. Same response as POST /v1/projects/{project_id}/ontology/views/{view}. Use semantic with a concept key as focus and 1-3 hops or 0 for all components. branches preserve direction, parents and repeated references. Full overview contains projection indexes for concept search, bindings, protection and mappings. Protection projections include boundary groups and path indices when bounded. Use mapping or evidence with a relationship key and expected_revision from the same graph. Protection and risk_path use the current design and separate revisions. For risk_path supply finding_id and follow next_cursor in data.risk_paths via risk_cursor. Read all transport pages. Never infer runtime access from design. Inspect security_review even if current. Use beyond_preview_semantic_schema(view=design) for all visible missing fields. Resolve evidence before sharing.",
+  "source_mcp_version": "3.2.128",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Expected active branch. Fails on mismatch without switching branches."
+      },
+      "view": {
+        "type": "string",
+        "enum": [
+          "overview",
+          "semantic",
+          "mapping",
+          "evidence",
+          "protection",
+          "risk_path"
+        ],
+        "default": "overview"
+      },
+      "finding_id": {
+        "type": "string",
+        "description": "Active finding ID for risk_path."
+      },
+      "risk_attribute_id": {
+        "type": "string",
+        "description": "Optional direct attribute ID to isolate one route."
+      },
+      "risk_cursor": {
+        "type": "string",
+        "description": "Pass next_cursor unchanged with the same finding and field scope."
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ]
+      },
+      "page_size_bytes": {
+        "type": "integer"
+      },
+      "include_json_content": {
+        "type": "boolean"
+      },
+      "basis": {
+        "type": "string",
+        "enum": [
+          "saved",
+          "changes",
+          "design"
+        ],
+        "default": "saved"
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "compact",
+          "full"
+        ],
+        "default": "compact",
+        "description": "Full overview includes existing BE workspace details and classifications."
+      },
+      "focus": {
+        "type": "string"
+      },
+      "hops": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      },
+      "relationship": {
+        "type": "string"
+      },
+      "expected_revision": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

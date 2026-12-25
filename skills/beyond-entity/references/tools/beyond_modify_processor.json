@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_processor",
-  "description": "For api_server use at most one endpoint per processor (one Swagger/OpenAPI operation); Spring Controller classes may have multiple endpoints. Use endpoints or other_info.endpoints. Explicit endpoints takes precedence over nested endpoints and legacy method/path. On update omission preserves, a list replaces, [] empties and null clears routing. Storage is only other_info.endpoints; legacy method/path inputs are converted. Before architecture writes, read the model_storage_design_guide and acceptable_processors returned by model creation/retrieval. Use verified source, configuration, specifications or explicit user requirements; never guess missing classes, routes, framework or subtype. Omit unknown optional values and ask for required information. For spring_boot_controller, a verified handler automatically creates or reuses handler-named INPUT/OUTPUT Object containers. Read the latest processor before editing, send the complete desired endpoints array, and preserve returned endpoint_id/input_attribute_id/output_attribute_id on retained endpoints. New endpoints omit those IDs. Read data.endpoints and data.auto_created_attributes after modification; do not create duplicate containers. Removed endpoints retain attributes and lineage. Query controller_endpoint_contract_guide for the full lifecycle and examples.",
-  "source_mcp_version": "3.2.92",
+  "description": "For api_server use at most one endpoint per processor (one Swagger/OpenAPI operation); Spring Controller classes may have multiple endpoints. Use endpoints or other_info.endpoints. Explicit endpoints takes precedence over nested endpoints and legacy method/path. On update omission preserves, a list replaces, [] empties and null clears routing. Storage is only other_info.endpoints; legacy method/path inputs are converted. Before architecture writes, read the model_storage_design_guide and acceptable_processors returned by model creation/retrieval. Use verified source, configuration, specifications or explicit user requirements; never guess missing classes, routes, framework or subtype. Omit unknown optional values and ask for required information. For spring_boot_controller, a verified handler automatically creates or reuses handler-named INPUT/OUTPUT Object containers. Read the latest processor before editing, send the complete desired endpoints array, and preserve returned endpoint_id/input_attribute_id/output_attribute_id on retained endpoints. New endpoints omit those IDs. Read data.endpoints and data.auto_created_attributes after modification; do not create duplicate containers. Removed endpoints retain attributes and lineage. Query controller_endpoint_contract_guide for the full lifecycle and examples. Security design checklist: read attribute_security_guide. Verify exposure, criticality, PII type/level, encryption, sensitivity and all CIA inputs. Inspect semantic_sync.security_input_warning and security_review. Never guess missing levels.",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -286,6 +286,18 @@
                 }
               ]
             }
+          },
+          "exposure_level": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "description": "TARA exposure level. 0 = Not defined/follow model exposure level, 1 = Isolated, 2 = Internal, 3 = Partner, 4 = External, 5 = Public. Omit this or set 0 when the processor should follow the model exposure level; set it only when the processor exposure differs from the model."
           }
         },
         "allOf": [

@@ -1,8 +1,10 @@
 {
   "guide_id": "diagram_rendering_guide",
-  "guide_revision": "74e3815b6bf8f270",
-  "source_mcp_version": "3.2.92",
+  "guide_revision": "e75999db61839c00",
+  "source_mcp_version": "3.2.128",
   "content": {
+    "delegated_sharing": "MCP 3.2.127+: use beyond_get_architecture_view with sharing_only=true and expected_binding for owner review. No share is authorized by review. Never forward owner URLs or local files. Recheck the delegated list, detail, HTML and AI scopes separately before each use.",
+    "revision_binding": "3.2.125+: supply revision_binding on render. Compare the independent expected_binding on beyond_get_architecture_view. Only verification.matches_assignment=true matches that exact scope. Unbound views and refresh are historical only. Compare html_sha256 separately. Git evidence covers committed blobs, not runtime behavior or deployment.",
     "purpose": "Code-verified architecture and sequence HTML for a specific user question or review.",
     "required_evidence": "Before calling beyond_render_architecture OR beyond_render_sequence, read BOTH the relevant source code and the latest BE schema, Processor INPUT/OUTPUT and Transformations through MCP. Names, search hits, descriptions and shared Processor ownership identify candidates, not execution-path membership.",
     "workflow": [
@@ -17,7 +19,7 @@
     "missing_code": "If relevant code cannot be read, disclose that code verification and reliable filtering are incomplete. Request the missing source while continuing BE inspection; do not call either render tool and present BE-only candidates as code-verified execution.",
     "missing_mapping": "Sequence steps may describe code-verified operations without transformation_ids, labeled as missing BE mappings. Architecture cannot show unregistered connections without design changes. Read/review/render requests do not authorize BE design, analysis-run, checkpoint or status writes.",
     "code_review": "Pass code_review with status unverified/matched/mismatched, source_basis and findings. Concrete mismatches must be shown in the HTML with guidance to perform code/BE alignment first. Omission is unverified, never matched. Rendering does not authorize automatic design edits.",
-    "source_refs": "Caller-supplied file/function/line references are evidence labels. The renderer checks BE access and ownership; it does not read code or verify execution claims.",
+    "source_refs": "Ordinary references are caller labels. In code bindings BE checks committed blobs and line ranges. Semantics and execution order remain caller claims.",
     "saved_views": "Both tools save immutable self-contained HTML beside the project/workspace for browser or BE WebView use. Use beyond_list_architecture_views, beyond_get_architecture_view and beyond_refresh_architecture_view. Refresh preserves selection/steps and re-reads BE metadata; re-analyze changed code before producing a newly verified flow.",
     "comparison": "When reporting added/removed items relative to BE-only selection, identify an actual same-scope baseline. Distinguish render selection changes, scope reductions and BE design writes. If no baseline exists, report qualitative differences without inventing counts.",
     "availability": "Check live tools. Source catalogs and installed Skills do not prove deployment. If a render tool is absent, report the build/deployment gap; do not claim it was called."

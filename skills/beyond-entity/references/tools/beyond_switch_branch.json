@@ -1,7 +1,7 @@
 {
   "name": "beyond_switch_branch",
   "description": "Switch to a different branch. Requires clean workspace.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {

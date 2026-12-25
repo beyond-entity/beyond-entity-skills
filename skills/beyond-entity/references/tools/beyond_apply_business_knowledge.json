@@ -1,7 +1,7 @@
 {
   "name": "beyond_apply_business_knowledge",
   "description": "Atomically apply the identical previewed CONFIRMED Studio bundle and BE mappings to the working stage. Omit bindings to preserve. Explicit bindings replace only listed codes. No commit or deployment.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -230,7 +230,7 @@
           },
           "bindings": {
             "type": "object",
-            "description": "Optional code to complete list of {type,id,predicate}. Types: entity, processor, attribute, relation, transformation, policy. Predicates: appliesTo, implementedBy, constrains, triggeredBy, calculatedBy, enforcedBy. Empty list clears that code."
+            "description": "Optional code to complete list of {type,id,predicate}. Types: entity, processor, attribute, relation, transformation, policy. Predicates: appliesTo, implementedBy, constrains, triggeredBy, calculatedBy, enforcedBy, definedBy, usedBy. Empty list clears that code."
           }
         }
       },

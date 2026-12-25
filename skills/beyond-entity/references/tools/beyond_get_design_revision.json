@@ -1,0 +1,38 @@
+{
+  "name": "beyond_get_design_revision",
+  "description": "MCP 3.2.124+: use beyond_get_design_revision(project_id, branch) before work requiring confirmed design. Checkpoint time, a Git commit and a diagram digest are not confirmation. Pin only a current design_revision. At handoff compare expected_revision (original assignment) and submitted_revision (actual result); repeat before verification and release. Never replace a stale pin automatically. Stop on missing evidence, unavailable tool, changed, revoked, unconfirmed, superseded or conflict. Require current and matches_assignment=true for comparison. Local desktop evidence cannot substitute for server confirmation. This grants no execution authority.",
+  "source_mcp_version": "3.2.128",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "project_id",
+      "branch"
+    ],
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact active BE project."
+      },
+      "branch": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact current BE branch. Use local for Desktop."
+      },
+      "expected_revision": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "Pin recorded at assignment."
+      },
+      "submitted_revision": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "Submitted design pin. Requires expected_revision."
+      }
+    }
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

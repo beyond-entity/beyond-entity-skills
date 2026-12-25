@@ -1,0 +1,78 @@
+{
+  "name": "beyond_render_ontology",
+  "description": "Render a standalone offline BE Ontology viewer from the authorized active project. Desktop returns a private temporary html_path; server returns html via normal MCP paging. Optionally pin branch, expected_revision, concept focus and incident relationship key. include_protection embeds risk paths and code locations, so only enable it for authorized recipients. The exported file remains readable offline. Never infer runtime verification.",
+  "source_mcp_version": "3.2.128",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Expected active branch. Fails on mismatch without switching branches."
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ]
+      },
+      "page_size_bytes": {
+        "type": "integer"
+      },
+      "include_json_content": {
+        "type": "boolean"
+      },
+      "basis": {
+        "type": "string",
+        "enum": [
+          "saved",
+          "changes",
+          "design"
+        ],
+        "default": "saved"
+      },
+      "focus": {
+        "type": "string"
+      },
+      "relationship": {
+        "type": "string"
+      },
+      "expected_revision": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "ko",
+          "en",
+          "ja"
+        ],
+        "default": "ko"
+      },
+      "include_protection": {
+        "type": "boolean",
+        "default": false
+      },
+      "include_html": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "project_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_canvas",
   "description": "Get canvas details with models, entities, and processors. include_diagram_info=true returns saved independent logical/physical model and object layout for the requested canvas only, without creating placements.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -729,7 +729,7 @@
           },
           "check_expression": {
             "type": "string",
-            "description": "For CHECK constraints only. Do not use this for Unique constraints or partial unique indexes."
+            "description": "Required for Check. Store the complete predicate on the constraint, never in attribute enum_values."
           },
           "constraint_value": {
             "type": "string",
@@ -908,7 +908,7 @@
           },
           "enum_values": {
             "type": "string",
-            "description": "Comma-separated allowed values as stored"
+            "description": "Explicit comma-separated choices only. No SQL or state transitions."
           },
           "example_values": {
             "type": "string",

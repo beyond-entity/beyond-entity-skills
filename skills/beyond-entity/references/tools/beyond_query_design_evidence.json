@@ -1,0 +1,89 @@
+{
+  "name": "beyond_query_design_evidence",
+  "description": "MCP 3.2.128+ beyond_query_design_evidence reads the assigned confirmed design only. Pin expected_revision from beyond_get_design_revision. Carry evidence_revision across follow-ups, document reads and pages. Use design with storage_type to resolve IDs. Trace physical lineage by entity or attribute target_id in each direction. Names, partial results and empty records never prove absence. documents searches names only. document requires an explicit ID and separate authority. No approval, writes or runtime data.",
+  "source_mcp_version": "3.2.128",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "project_id",
+      "branch",
+      "expected_revision",
+      "kind"
+    ],
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact active BE project."
+      },
+      "branch": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exact current BE branch. Use local for Desktop."
+      },
+      "expected_revision": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "Pin recorded at assignment."
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "requirements",
+          "items",
+          "design",
+          "lineage",
+          "documents",
+          "document",
+          "knowledge",
+          "requests"
+        ]
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "upstream",
+          "downstream"
+        ]
+      },
+      "depth": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "evidence_revision": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "query": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "target_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "storage_type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    }
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

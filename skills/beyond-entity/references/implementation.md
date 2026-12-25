@@ -1,5 +1,8 @@
 # Code, analysis and implementation status
 
+Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
+
+
 ## Before editing code
 
 Follow [Ontology](ontology.md) during design, source extraction and implementation. Inspect semantic_sync on design write results. Run beyond_check_semantic_schema with project_id after design or source extraction and before code generation. Review missing expressions, identities, unbound concepts, unconfirmed evidence and unresolved mappings. Technical records can legitimately lack expressions. Correct verified meanings via beyond_update_semantic_expressions, preserving IDs. On stale or missing schema.yaml, use beyond_refresh_semantic_schema within authorized write scope, then check again. Never repeat a successful design write to repair a pending refresh. A current hash describes synchronization, not business approval.
@@ -53,3 +56,7 @@ Trace verified frontend use past responses and state, through formatters and eve
 ## Residual risk review
 
 Before and after changing a design, code, access or output, read the live security_findings_guide. Paginate beyond_list_security_findings across statuses. Match source_file, owner, transformation IDs and attribute IDs through final uses. Inspect risk_state, review_state and review_reasons separately. Include accepted risks in the handoff with display_key, exposure, scope, safeguards, reviewer and expiry. Treat missing evidence or REVIEW_REQUIRED as an outstanding check. Recheck each sink, authorization and audit behavior. Record changed source fingerprints and scope, rescan and verify the saved status. Mask evidence. Never grant, renew or suppress acceptance on your own.
+
+## Confirmed design baseline
+
+MCP 3.2.124+: use beyond_get_design_revision(project_id, branch) before work requiring confirmed design. Checkpoint time, a Git commit and a diagram digest are not confirmation. Pin only a current design_revision. At handoff compare expected_revision (original assignment) and submitted_revision (actual result); repeat before verification and release. Never replace a stale pin automatically. Stop on missing evidence, unavailable tool, changed, revoked, unconfirmed, superseded or conflict. Require current and matches_assignment=true for comparison. Local desktop evidence cannot substitute for server confirmation. This grants no execution authority.

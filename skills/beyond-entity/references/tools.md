@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.92; 129 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.128; 135 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -23,6 +23,9 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_search](tools/beyond_search.json) | `query` | declared |
 | [beyond_find_attributes](tools/beyond_find_attributes.json) | — | declared |
 | [beyond_get_model](tools/beyond_get_model.json) | `model_id` | declared |
+| [beyond_query_design_evidence](tools/beyond_query_design_evidence.json) | `project_id`, `branch`, `expected_revision`, `kind` | not declared |
+| [beyond_verify_release](tools/beyond_verify_release.json) | `project_id`, `branch`, `expected_revision`, `release_id` | not declared |
+| [beyond_get_design_revision](tools/beyond_get_design_revision.json) | `project_id`, `branch` | not declared |
 | [beyond_get_entity](tools/beyond_get_entity.json) | `entity_id` | declared |
 | [beyond_get_processor](tools/beyond_get_processor.json) | `processor_id` | declared |
 | [beyond_repair_relationship_mappings](tools/beyond_repair_relationship_mappings.json) | `project_id`, `relationship_ids` | not declared |
@@ -35,11 +38,14 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_preview_architecture](tools/beyond_preview_architecture.json) | `title` | not declared |
 | [beyond_get_knowledge_requests](tools/beyond_get_knowledge_requests.json) | `project_id` | not declared |
 | [beyond_update_knowledge_request](tools/beyond_update_knowledge_request.json) | `project_id`, `command` | not declared |
+| [beyond_review_generation](tools/beyond_review_generation.json) | `project_id`, `parts` | not declared |
 | [beyond_get_business_knowledge](tools/beyond_get_business_knowledge.json) | `project_id` | not declared |
 | [beyond_preview_business_knowledge](tools/beyond_preview_business_knowledge.json) | `project_id`, `bundle` | not declared |
 | [beyond_apply_business_knowledge](tools/beyond_apply_business_knowledge.json) | `project_id`, `bundle`, `preview_hash` | not declared |
 | [beyond_get_data_graph_targets](tools/beyond_get_data_graph_targets.json) | `project_id` | not declared |
 | [beyond_set_data_graph_target](tools/beyond_set_data_graph_target.json) | `project_id`, `environment`, `target` | not declared |
+| [beyond_render_ontology](tools/beyond_render_ontology.json) | `project_id` | not declared |
+| [beyond_get_ontology_view](tools/beyond_get_ontology_view.json) | `project_id` | not declared |
 | [beyond_get_decisions](tools/beyond_get_decisions.json) | `project_id` | not declared |
 | [beyond_manage_decision](tools/beyond_manage_decision.json) | `project_id`, `action` | not declared |
 | [beyond_ask_gateway](tools/beyond_ask_gateway.json) | `project_id`, `question` | not declared |

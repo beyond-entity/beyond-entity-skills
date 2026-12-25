@@ -1,7 +1,7 @@
 {
   "name": "beyond_preview_business_knowledge",
   "description": "Preview Studio v1 business definitions or BE bindings without writing. DRAFT is preview-only. Returns changed YAML, mapping_changes, impacted targets and preview_hash.",
-  "source_mcp_version": "3.2.92",
+  "source_mcp_version": "3.2.128",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -231,7 +231,7 @@
           },
           "bindings": {
             "type": "object",
-            "description": "Optional code to complete list of {type,id,predicate}. Types: entity, processor, attribute, relation, transformation, policy. Predicates: appliesTo, implementedBy, constrains, triggeredBy, calculatedBy, enforcedBy. Empty list clears that code."
+            "description": "Optional code to complete list of {type,id,predicate}. Types: entity, processor, attribute, relation, transformation, policy. Predicates: appliesTo, implementedBy, constrains, triggeredBy, calculatedBy, enforcedBy, definedBy, usedBy. Empty list clears that code."
           }
         }
       }

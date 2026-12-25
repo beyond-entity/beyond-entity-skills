@@ -1,7 +1,7 @@
 {
   "guide_id": "checkpoint_run_guide",
-  "guide_revision": "74568f468fea1fd1",
-  "source_mcp_version": "3.2.92",
+  "guide_revision": "5ffc3f8a9c082f89",
+  "source_mcp_version": "3.2.128",
   "content": {
     "run_flow": [
       "Read newest checkpoint cp_at; create one only if absent.",
@@ -36,6 +36,9 @@
         "PROCESSOR_NAME": "Removed processor"
       },
       "note": "Illustrative fields only: actual node_json preserves the full deleted oldData object, including audit fields and DIFF_SOURCE."
-    }
+    },
+    "design_revision": "MCP 3.2.124+: use beyond_get_design_revision(project_id, branch) before work requiring confirmed design. Checkpoint time, a Git commit and a diagram digest are not confirmation. Pin only a current design_revision. At handoff compare expected_revision (original assignment) and submitted_revision (actual result); repeat before verification and release. Never replace a stale pin automatically. Stop on missing evidence, unavailable tool, changed, revoked, unconfirmed, superseded or conflict. Require current and matches_assignment=true for comparison. Local desktop evidence cannot substitute for server confirmation. This grants no execution authority.",
+    "design_evidence": "MCP 3.2.128+ beyond_query_design_evidence reads the assigned confirmed design only. Pin expected_revision from beyond_get_design_revision. Carry evidence_revision across follow-ups, document reads and pages. Use design with storage_type to resolve IDs. Trace physical lineage by entity or attribute target_id in each direction. Names, partial results and empty records never prove absence. documents searches names only. document requires an explicit ID and separate authority. No approval, writes or runtime data.",
+    "release_revision": "MCP 3.2.126+: call beyond_verify_release with assigned expected_revision and registered release_id. Compare the current confirmed BE design and policy, Git merge branch, CI checks and signed runtime observation. Only PASS is a match. FAIL and UNVERIFIED require investigation. No execution or deployment authority."
   }
 }

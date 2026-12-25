@@ -51,3 +51,43 @@ A diagram/review request authorizes the requested artifact, not BE design change
 analysis run/status writes or checkpoints. Existing snapshots and project design
 remain untouched. If a tool is absent, report the deployment gap instead of
 claiming it was called.
+
+## Confirmed diagrams (MCP 3.2.125+)
+
+1. For a deliverable tied to a confirmed design, discover `revision_binding` and
+   `expected_binding` in the live tools. Read `beyond_get_design_revision` for
+   the assigned project and BE branch. Stop on a missing confirmation, drift,
+   different assignment or revoked access. A caller review and a checkpoint
+   cannot substitute for BE confirmation.
+2. Supply `revision_binding` on each fresh render. Use `project_id`, BE `branch`,
+   `view_type` (architecture or sequence), full `design_revision` and `mode`.
+   For `code`, include the authorized `repository_id`, `git_branch` and full
+   committed `source_revision`. Inspect that commit. Cite repository-relative
+   `path:line` or `path:start-end` in `source_refs` for every selected
+   Transformation (architecture) or call/return/self step (sequence).
+   No absolute paths, credentials, uncommitted evidence or changes to host
+   mappings. Use `design_only` solely for an explicitly design-only scope,
+   without code claims. Never downgrade a failed code check to this mode.
+3. Reopen each `view_id` with `beyond_get_architecture_view` and the independently
+   assigned values as `expected_binding`. When checking delivery, compute
+   `expected_html_sha256` from the received bytes and require
+   `verification.delivery_status=matched`. Require `verification.matches_assignment=true`.
+   Report the BE and Git revisions, view ID, graph `content_revision`,
+   `html_sha256`, check time and gaps separately. A missing view does not invalidate
+   its sibling. Neither a preview, a refresh nor a historical view proves a match.
+   A matching revision and valid line ranges do not prove behavior, approval to
+   execute, test success, merge or deployment.
+
+### Delegated diagram review (3.2.127+)
+
+For a Studio handoff call `beyond_get_architecture_view` as the owner with
+`sharing_only=true`, the assigned `expected_binding` and the received HTML
+digest if available. Never forward owner URLs, paths, HTML or local copies.
+`local_only` requires a separately authorized transfer. For `unverified`
+recheck the assignment and render a fresh bound view when necessary.
+A server pin identifies one snapshot for a human operator to review. It
+grants no access. Do not issue or widen a grant. The BE server must validate
+the delegated session and the explicit diagram permission for every list,
+detail, HTML preview and AI use. Only the dedicated AI projection may feed
+a model, subject to the current disclosure policy. Drop previous results on
+revocation, expiry or mismatch. Never fall back to an owner session.
