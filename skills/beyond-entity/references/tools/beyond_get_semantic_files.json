@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_semantic_files",
   "description": "Read project-wide working ontology files with exact text, byte counts, SHA-256 and missing names. Requires all-canvas access. Use include_content=false for metadata only.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

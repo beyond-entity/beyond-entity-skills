@@ -1,7 +1,7 @@
 {
   "guide_id": "diagram_rendering_guide",
   "guide_revision": "e75999db61839c00",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "content": {
     "delegated_sharing": "MCP 3.2.127+: use beyond_get_architecture_view with sharing_only=true and expected_binding for owner review. No share is authorized by review. Never forward owner URLs or local files. Recheck the delegated list, detail, HTML and AI scopes separately before each use.",
     "revision_binding": "3.2.125+: supply revision_binding on render. Compare the independent expected_binding on beyond_get_architecture_view. Only verification.matches_assignment=true matches that exact scope. Unbound views and refresh are historical only. Compare html_sha256 separately. Git evidence covers committed blobs, not runtime behavior or deployment.",

@@ -1,7 +1,7 @@
 {
   "name": "beyond_render_ontology",
   "description": "Render a standalone offline BE Ontology viewer from the authorized active project. Desktop returns a private temporary html_path; server returns html via normal MCP paging. Optionally pin branch, expected_revision, concept focus and incident relationship key. include_protection embeds risk paths and code locations, so only enable it for authorized recipients. The exported file remains readable offline. Never infer runtime verification.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.128; 135 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.129; 135 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 

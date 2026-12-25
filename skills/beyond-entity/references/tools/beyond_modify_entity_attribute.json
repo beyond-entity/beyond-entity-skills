@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity_attribute",
   "description": "Before writing, discover be-entity-attributes via skills/list or resources/list and use resources/read (read_mcp_resource) on its exact SKILL.md and references/workflow.md URIs. Modify entity attribute properties. For pii_data_type and integer encryption_level, read beyond_get_usage_guide(workflow=\"attribute_security\") or beyond_get_definitions(definition_names=[\"attribute_security_guide\"]). Security design checklist: read attribute_security_guide. Verify exposure, criticality, PII type/level, encryption, sensitivity and all CIA inputs. Inspect semantic_sync.security_input_warning and security_review. Never guess missing levels. Use check_expression on Check constraints only. Keep explicit enum_values independent. State transitions require separate confirmed STATE definitions.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

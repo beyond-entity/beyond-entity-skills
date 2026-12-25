@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_semantic_expressions",
   "description": "Use a separate batch of transformation updates with input_origins to record source evidence without changing expressions, SQL or IDs. Otherwise atomically replace SEMANTIC_EXPRESSION on existing working-stage entity, relationship and transformation IDs in the active project. Requires project write and all-canvas access. Explicit null clears a value. Returns saved values and per-item changed flags. Repeating the same batch is safe. Use entity_info.semantic_expression for verified intrinsic YAML v1: concept, optional role, meaning, rationale, qualification. Omit IDs, names of physical objects, paths and derived facts. Use semantic_expression YAML v1: predicate from child to parent, optional inverse, meaning, rationale, qualification. Do not copy endpoints, keys or physical names. Use semantic_expression YAML v1 only for verified business effects: action, optional claims [{predicate, role, qualification}], meaning, rationale, qualification. Omit pass-throughs, raw SQL, IDs, paths and copied endpoints.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

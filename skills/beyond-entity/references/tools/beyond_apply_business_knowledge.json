@@ -1,7 +1,7 @@
 {
   "name": "beyond_apply_business_knowledge",
   "description": "Atomically apply the identical previewed CONFIRMED Studio bundle and BE mappings to the working stage. Omit bindings to preserve. Explicit bindings replace only listed codes. No commit or deployment.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

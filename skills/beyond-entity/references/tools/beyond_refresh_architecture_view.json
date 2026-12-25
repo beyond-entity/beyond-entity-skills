@@ -1,7 +1,7 @@
 {
   "name": "beyond_refresh_architecture_view",
   "description": "Re-read exactly the saved selection against current BE data and create a NEW snapshot. Previous snapshot preserved. Refresh is unverified. Render again with revision_binding for new evidence. Fails if selected objects/transformations are missing or no longer accessible.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_review_risk_transformation",
   "description": "Review one missing design flow for active findings after reading risk_path and verifying repository-relative code locations. Use BE lineage SQL and existing fields. Match project and branch. preview rolls back. Recheck source revision then apply with identical input and preview_hash only for authorized writes. Never executes SQL or approves risks.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_modify_entity",
   "description": "Modify entity properties. Security design checklist: read attribute_security_guide. Verify exposure, criticality, PII type/level, encryption, sensitivity and all CIA inputs. Inspect semantic_sync.security_input_warning and security_review. Never guess missing levels.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

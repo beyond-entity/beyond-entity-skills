@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_canvas",
   "description": "Get canvas details with models, entities, and processors. include_diagram_info=true returns saved independent logical/physical model and object layout for the requested canvas only, without creating placements.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

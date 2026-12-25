@@ -1,7 +1,7 @@
 {
   "name": "beyond_verify_release",
   "description": "MCP 3.2.126+: call beyond_verify_release with assigned expected_revision and registered release_id. Compare the current confirmed BE design and policy, Git merge branch, CI checks and signed runtime observation. Only PASS is a match. FAIL and UNVERIFIED require investigation. No execution or deployment authority.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,

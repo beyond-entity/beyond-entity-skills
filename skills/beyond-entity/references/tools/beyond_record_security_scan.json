@@ -1,7 +1,7 @@
 {
   "name": "beyond_record_security_scan",
   "description": "Record scan detections by project-unique fingerprint. Scan items do not accept manual status decisions or branch. Default re-detection preserves metadata; refresh_scanner_fields=true refreshes supplied scanner fields/mappings. Human ACCEPTED_RISK/FALSE_POSITIVE decisions always survive. complete=true resolves absent results only in the explicit rule/file/model scope and scan branch; never use for partial/failed scans. Read beyond_get_usage_guide(workflow=\"security_findings\") or beyond_get_definitions(definition_names=[\"security_findings_guide\"]) first.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

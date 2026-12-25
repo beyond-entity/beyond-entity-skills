@@ -1,7 +1,7 @@
 {
   "name": "beyond_finish_code_analysis",
   "description": "For an actual design comparison, start EXTRACTION with source_commit or source_snapshot_hash and precise scope. At finish set result_summary.architecture_comparison to PARTIAL for limited coverage or DIFFERENCES for verified divergence. Reserve MATCHED for completed FULL PROJECT extraction with no unresolved targets, a clean commit or snapshot and explicit comparison. get_code_analysis.project_comparison is the latest project observation, not live source freshness. Recheck after design or source changes. A checkpoint is not a comparison. Atomically finalize a run and update latest node states. COMPLETED requires every planned node; PARTIAL records unresolved coverage; FAILED/CANCELLED preserves previous results. Exact retries are idempotent; stale revisions are rejected. Include supported business semantics in entity, relationship and transformation YAML during design or extraction. Verify with beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

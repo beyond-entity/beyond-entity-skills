@@ -1,7 +1,7 @@
 {
   "name": "beyond_check_semantic_schema",
   "description": "Compare stored schema.yaml with working BE expressions, identities and evidence without writing. Inspect missing, stale, unresolved, unconfirmed and unbound records and enabled environments. Requires all-canvas access. Review missing classifications, stale field references and proposed bindings. Classification hash identifies the current design declarations, not an access decision. Inspect security_review even if current. Use beyond_preview_semantic_schema(view=design) for all visible missing fields. Resolve evidence before sharing.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_query_design_evidence",
   "description": "MCP 3.2.128+ beyond_query_design_evidence reads the assigned confirmed design only. Pin expected_revision from beyond_get_design_revision. Carry evidence_revision across follow-ups, document reads and pages. Use design with storage_type to resolve IDs. Trace physical lineage by entity or attribute target_id in each direction. Names, partial results and empty records never prove absence. documents searches names only. document requires an explicit ID and separate authority. No approval, writes or runtime data.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,

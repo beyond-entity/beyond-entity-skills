@@ -4,7 +4,7 @@
 
 This repository contains a draft Skill for AI clients using Beyond Entity MCP. The Skill source is in `skills/beyond-entity/`. Shared rules live in `SKILL.md`, workflow guidance in `references/`, and tool input/output schemas and help in individual JSON files. Read only the files relevant to the current task.
 
-The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.128**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
+The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.129**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
 
 ## Security Boundary Crossing
 
@@ -43,7 +43,7 @@ Validation checks Skill links, JSON references, input/output schema availability
 For a release candidate that has passed runtime verification, record the exact tested version when packaging:
 
 ```sh
-python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version 3.2.128
+python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version 3.2.129
 ```
 
 The flag records verification performed by the maintainer. It does not run runtime tests or infer support from `source_mcp_version`. Omitting the flag leaves the validated runtime list empty.

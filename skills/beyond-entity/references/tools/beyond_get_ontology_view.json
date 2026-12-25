@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_ontology_view",
   "description": "Read be.ontology.view/v1 JSON with full project access. Start with overview. Pin subsequent requests to the returned branch and expected_revision. Same response as POST /v1/projects/{project_id}/ontology/views/{view}. Use semantic with a concept key as focus and 1-3 hops or 0 for all components. branches preserve direction, parents and repeated references. Full overview contains projection indexes for concept search, bindings, protection and mappings. Protection projections include boundary groups and path indices when bounded. Use mapping or evidence with a relationship key and expected_revision from the same graph. Protection and risk_path use the current design and separate revisions. For risk_path supply finding_id and follow next_cursor in data.risk_paths via risk_cursor. Read all transport pages. Never infer runtime access from design. Inspect security_review even if current. Use beyond_preview_semantic_schema(view=design) for all visible missing fields. Resolve evidence before sharing.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

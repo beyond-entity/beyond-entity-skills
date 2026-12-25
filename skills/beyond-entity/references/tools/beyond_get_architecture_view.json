@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_architecture_view",
   "description": "Open a saved snapshot without refreshing its data. Re-checks permissions and revision evidence. Supply expected_binding to check assignment identity. The self-contained HTML can be loaded by a BE WebView or browser; use the resource_uri or include_html.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {

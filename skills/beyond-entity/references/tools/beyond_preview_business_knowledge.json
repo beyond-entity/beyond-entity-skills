@@ -1,7 +1,7 @@
 {
   "name": "beyond_preview_business_knowledge",
   "description": "Preview Studio v1 business definitions or BE bindings without writing. DRAFT is preview-only. Returns changed YAML, mapping_changes, impacted targets and preview_hash.",
-  "source_mcp_version": "3.2.128",
+  "source_mcp_version": "3.2.129",
   "inputSchema": {
     "type": "object",
     "properties": {
