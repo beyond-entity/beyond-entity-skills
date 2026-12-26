@@ -222,3 +222,7 @@ Check execution_review.supports_function_outcomes and parts[].function_review.ex
 ## Knowledge integrity
 
 MCP 3.2.131+ beyond_get_decisions(action="integrity") reads BE Knowledge Gateway graph health and bounded check history for the active scope. Requires explicit integrity_read. Never request credentials, raw identifiers or customer evidence. The summary covers checked graph reads only. NOT_CHECKED, NO_CHECKS, expired, restricted, failed and incomplete coverage never prove health, absence or permission. Keep observed and documented facts, derived facts, approved rules, AI inferences, hypotheses and assessments distinct. Never promote an inference by repetition, count copies as independent sources or use a model answer as a verified fact. Recheck original evidence, current scope, generation and expiry. Do not bypass a blocked read through another source. Human review and a new signed publication are required for corrections.
+
+## Scheduled graph reconciliation
+
+MCP 3.2.132+ may additionally return reconciliation (be.reconciliation/v1) with explicit reconciliation_read. Separate read evidence from scheduled source comparison. MATCHED covers the signed partition at its published watermark only. Missing, pending, disabled, stale, empty, unavailable, unaligned or limited checks never prove completeness. Escalate REVIEW_REQUIRED to the publisher. Never request source rows, trigger scans, delete data or promote inferences.

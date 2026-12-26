@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.23"
+  version: "0.1.24"
 ---
 
 # Beyond Entity
@@ -26,7 +26,7 @@ Use `beyond_get_design_revision` (3.2.124+) for work assigned against a confirme
 
 ## Rules for every workflow
 
-- For knowledge health, read [Ontology](references/ontology.md). On MCP 3.2.131+ use beyond_get_decisions(action="integrity") with explicit permission. Never count AI assessments or hypotheses as verified facts. A successful scoped graph read does not establish global health or completeness.
+- For knowledge health, read [Ontology](references/ontology.md). On MCP 3.2.131+ use beyond_get_decisions(action="integrity") with explicit permission. In 3.2.132+ inspect optional reconciliation separately. Never count AI assessments or hypotheses as verified facts. A successful scoped graph read does not establish global health or completeness.
 
 - For Studio diagram requests, follow [delegated diagram review](references/diagram-rendering.md). Use `sharing_only=true` for owner review. Do not forward owner links or assume permission to send a preview to AI.
 
