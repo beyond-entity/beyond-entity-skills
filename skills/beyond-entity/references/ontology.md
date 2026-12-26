@@ -226,3 +226,7 @@ MCP 3.2.131+ beyond_get_decisions(action="integrity") reads BE Knowledge Gateway
 ## Scheduled graph reconciliation
 
 MCP 3.2.132+ may additionally return reconciliation (be.reconciliation/v1) with explicit reconciliation_read. Separate read evidence from scheduled source comparison. MATCHED covers the signed partition at its published watermark only. Missing, pending, disabled, stale, empty, unavailable, unaligned or limited checks never prove completeness. Escalate REVIEW_REQUIRED to the publisher. Never request source rows, trigger scans, delete data or promote inferences.
+
+## Quarantine and reviewed restoration
+
+MCP 3.2.133+ quarantine (be.quarantine/v1) is read-only. Check quarantine.blocked before relying on graph results or earlier decisions. MATCHED alone never clears an incident. Missing status is unknown. Stop on a hold, inform the reviewer and revalidate affected decisions after restoration. Only an authorized human in BE can request correction and approve a new signed generation after reconciliation. Never use alternate channels to bypass isolation.
