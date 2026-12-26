@@ -1,7 +1,7 @@
 {
   "guide_id": "design_navigation_guide",
   "guide_revision": "734f349ec474b295",
-  "source_mcp_version": "3.2.130",
+  "source_mcp_version": "3.2.131",
   "content": {
     "rules": [
       "Check this current-runtime catalog before claiming a technology is unsupported. A current model allowlist is not the global catalog.",
