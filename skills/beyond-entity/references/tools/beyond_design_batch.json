@@ -1,0 +1,74 @@
+{
+  "name": "beyond_design_batch",
+  "description": "Bulk design import in the active project and branch. begin returns batch_id. apply accepts ordered items (key, tool, arguments) using the original public tool contracts. Each write commits independently. Inspect every receipt and read back IDs. Duplicate keys never re-execute. Use status after interruption, inspect unknown and partial writes before retrying only confirmed omissions with new keys. finish or recover synchronizes schema.yaml and security once. No rollback or execution approval. Only explicit apply items defer sync. Full project read and write access required.",
+  "source_mcp_version": "3.2.134",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "project_id",
+      "action"
+    ],
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "begin",
+          "apply",
+          "status",
+          "finish",
+          "recover"
+        ]
+      },
+      "batch_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 50,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "tool",
+            "arguments"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._:-]{1,96}$"
+            },
+            "tool": {
+              "type": "string",
+              "enum": [
+                "beyond_create_model",
+                "beyond_create_entities",
+                "beyond_create_processors",
+                "beyond_create_model_objects",
+                "beyond_add_entity_attributes",
+                "beyond_add_processor_attributes",
+                "beyond_create_relationships",
+                "beyond_add_constraints",
+                "beyond_add_transformation_by_sql",
+                "beyond_update_semantic_expressions"
+              ]
+            },
+            "arguments": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

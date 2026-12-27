@@ -81,3 +81,56 @@ For first publication and same-state republication (MCP 3.2.117+), use the opt-i
 For multi-key first publication or same-state republication (3.2.118+), establish the failure boundary with the owner. Preserve successful independent groups as separate commands. Tie explicitly linked changes such as a swap to one registered command. Never infer a group from adjacent edits. Count all submitted keys against max_batch including unchanged members. Verify the server-owned work group, one transaction revision, full PK and expected_input per member. Check live command and member permissions before replay and again under lock. Bind the whole canonical body including membership, values and expected revisions. Require identical batch maps in execution_requirements, execution_contracts and transaction_contracts with mode=all_or_nothing, item_key=business_key, authorize=command_and_each_item, results=whole_receipt, duplicates=reject, lock_order=business_key, changes=changed_only, fingerprint_order=business_key, membership=server_verified. Require limit_scope=server_work_group, matching max_batch > 1, with_effect and committed_only. Use one receipt, no per-item cursor. Verify the seven atomic_revision cases in BE using distinct synthetic key digests in business-key order. Check mixed insert/update, stale member, denied member, duplicate key, late rollback, changed-only writes and reversed-order replay. Pin the exact signed suite in Gateway. A design verdict or report alone grants no execution rights. Never send test keys, templates or receipts to AI.
 
 For an independently versioned parent and fixed-size members, read the actual BE one-to-many relation, all key pairs, both full PKs and revision attributes. Require server-owned complete membership, a distinct parent expected input, separate parent INSERT, UPDATE and history INSERT steps and exclusive parent locks before member locks on every route. Pin batch.revision_scope=parent_and_members and identical parent_revision maps (relation, resource, key, revision_attribute, expected_input, members_per_parent, advance=once_if_any_changed, insert, update, history) in the business requirements, function declaration and confirmed transaction. Count all submitted members including unchanged ones. Keep the function revision, transaction revision, parent and member revisions independent. Only changed members advance. Each affected parent advances once. A no-op advances neither. One command, one receipt, one commit including both histories and any outbox. Never invent a missing parent from a receipt or split a group. Compare function_review.execution.revision_scope and require the signed 12-case suite including parent conflict, denial, incomplete group, late parent failure and no changes. Use opaque isolated digests in parent lock order with member blocks in the same order. Do not grant execution or expose internal evidence.
+
+## Durable design imports (MCP 3.2.134+)
+
+Check tools/list for beyond_design_batch. Desktop batch_mode and beyond_batch_stop
+only manage connection reuse. They do not publish or recover semantic changes.
+For a reviewed import with full project write and canvas access, use the active
+project_id on every call. Keep the branch fixed and avoid concurrent edits.
+
+### Desktop connection reuse and safe shutdown
+
+- Discover live tools and check the checkout input schema before using either feature.
+  For repeated local project operations, use
+  `beyond_checkout_project({"project_id":"<active-id>","batch_mode":true})`.
+  Confirm the selected local project and batch mode. Do not send batch_mode to
+  remote checkout. On older MCPs without beyond_design_batch use existing
+  multi-object tools and normal per-call verification. Never assume sync was deferred.
+- batch_mode defaults to false. It reuses connections for local core calls. The
+  desktop edit lock is acquired per call. A quiet connection closes after 30 seconds
+  and reopens on demand. This neither commits a whole import nor ends a design batch.
+- Await outstanding calls. In a finally block call `beyond_batch_stop({})` on the
+  same local session, including on failure. This is safe after idle timeout and
+  preserves project selection, batch mode and committed data. Check out again with
+  batch_mode=false to disable reuse. Never call finish blindly in finally.
+- Example for 110 independent transformations: status → begin → apply 50 → apply 50
+  → apply 10 → verify receipts → finish once → inspect sync and security → stop.
+  Use one batch_id across chunks. Avoid other writes, concurrent chunks, branch
+  switches and unattended pending batches. On interruption, stop sending items,
+  reconnect, inspect status and reconcile first. A new begin discards finished
+  receipts, so never use a new batch to retry an uncertain submission.
+
+### Design batch lifecycle
+
+1. action=status first. If pending, reconcile that batch before starting another.
+   action=begin returns batch_id and replaces the previous finished receipt. Archive
+   previous results first. Keep a stable key per operation, not per delivery attempt.
+2. action=apply with batch_id and 1–50 items. Example item shape (replace IDs):
+   `{"key":"map-01","tool":"beyond_add_transformation_by_sql","arguments":{"processor_id":"...","sql":"...","transformation_name":"..."}}`.
+   Use the nested tool's full current schema, security metadata and evidence.
+   Submit dependent operations only after reading the saved IDs. Each writer commits
+   independently. Drain pages, inspect each item, counts and security warnings.
+   The same key and arguments return saved IDs without re-execution. A changed
+   payload conflicts. Reconcile failed/partial items and send only verified missing
+   work under new keys. Never blindly retry unknown items or restart the import.
+3. After a disconnect, checkout the same project and branch as the same user and
+   read status. Verify persisted objects, including beyond_get_processor with
+   include_transformations=true and both source and target attribute IDs.
+   Resume missing items only. Use finish normally or recover after interruption.
+   Both reconcile the saved design once, without replaying writes or rolling back
+   successful items. Unknown receipts still require manual reconciliation.
+4. Until finished, treat batch_pending as unchecked. Inspect finish/recover semantic_sync, security findings and individual
+   receipts before handoff. If the response was lost or edits followed, verify
+   beyond_check_semantic_schema once. Do not refresh after every item. Finished does not mean
+   all items succeeded or that any security policy was approved.

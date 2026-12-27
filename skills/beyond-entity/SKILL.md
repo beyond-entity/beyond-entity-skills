@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.25"
+  version: "0.1.26"
 ---
 
 # Beyond Entity
@@ -19,6 +19,11 @@ Use BE as the shared, persistent architecture memory. Keep intended design, veri
 2. On initial connection or resumption, read recent checkpoints, relevant project documents and HUMAN-authored documents not already in context. A checkpoint is a handoff, not a complete record of every edit. Inspect current affected objects before changing them.
 3. Select only the relevant reference below. Follow the installed server's tool schemas, inline guidance and selected-type guides. This package is a source-derived baseline, not proof of the connected server's capabilities.
 4. Before coding from BE design, call `beyond_load_schema`; keep current processor transformations in working context. For a separate processor read, set `include_transformations=true`. Re-read affected state before writes if another worker may have changed it.
+
+For bulk design imports and recovery follow [Project context](references/project-context.md).
+Local batch_mode=true reuses connections. Await all operations and call beyond_batch_stop
+in finally. On MCP 3.2.134+ discover beyond_design_batch and inspect status before begin.
+Verify receipts before finish or recover. Never replay uncertain writes.
 
 ## Confirmed design assignments
 
@@ -76,7 +81,7 @@ For an exact tool input/output shape, use [the tool index](references/tools.md),
 
 For decision reviews, discover the Gateway contract with `beyond_get_decisions` first. Use [domain-specific metrics](references/ontology.md#decision-metrics) for non-monetary assessments. Missing evidence is unknown, and a result never authorizes execution.
 
-Baseline: inspected `beserv` source at MCP **3.2.133**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
+Baseline: inspected `beserv` source at MCP **3.2.134**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.
 

@@ -1,7 +1,7 @@
 {
   "guide_id": "transformation_design_guide",
   "guide_revision": "0b329556eb81486a",
-  "source_mcp_version": "3.2.133",
+  "source_mcp_version": "3.2.134",
   "content": {
     "code_to_transformation": [
       "Scope. Read the current BE project, branch, recent checkpoints, processor contracts, transformations and ontology. Identify the actual source revision and active entry points. Record included and excluded clients, roles, build variants and files. Start a bounded EXTRACTION run for authorized work.",

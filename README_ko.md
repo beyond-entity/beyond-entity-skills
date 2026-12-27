@@ -4,7 +4,11 @@
 
 BE MCP를 사용하는 AI용 Skill 저장소 초안입니다. Skill 원본은 `skills/beyond-entity/`에 있습니다. 공통 규칙은 `SKILL.md`, 작업별 절차는 `references/`, 도구별 입력·출력 스키마와 Help는 개별 JSON으로 분리했습니다. AI는 필요한 파일만 읽습니다.
 
-이 초안은 `beserv`의 실제 public definition loader와 Guide/Help 구현을 참조합니다. 소스 MCP 버전은 3.2.133이며, 배포된 서버와의 호환성 보장은 아닙니다. 출처·해시는 `skills/beyond-entity/references/source-provenance.json`을 확인하세요. 명시된 outputSchema가 없는 도구는 null로 표시하며 출력 계약을 추정하지 않습니다.
+이 초안은 `beserv`의 실제 public definition loader와 Guide/Help 구현을 참조합니다. 소스 MCP 버전은 3.2.134이며, 배포된 서버와의 호환성 보장은 아닙니다. 출처·해시는 `skills/beyond-entity/references/source-provenance.json`을 확인하세요. 명시된 outputSchema가 없는 도구는 null로 표시하며 출력 계약을 추정하지 않습니다.
+
+## 대량 설계 저장
+
+로컬 프로젝트에서는 `batch_mode=true`로 연결을 재사용합니다. MCP 3.2.134 이상에서 `beyond_design_batch`로 작업별 결과를 확인하고 마지막에 한 번 검증합니다. 중단 시 같은 프로젝트와 브랜치에서 `status`부터 확인하세요. `beyond_batch_stop`은 연결만 닫습니다. [저장·복구 순서](skills/beyond-entity/references/project-context.md#durable-design-imports-mcp-32134)
 
 ## 생성 전 보안 경계 확인
 
@@ -43,7 +47,7 @@ Exporter는 서버 소스나 프로젝트 데이터를 수정하지 않습니다
 런타임 검증을 통과한 릴리스 후보는 검증한 정확한 버전을 기록하여 패키징합니다.
 
 ```sh
-python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version 3.2.133
+python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version 3.2.134
 ```
 
 이 옵션은 관리자가 수행한 검증을 기록합니다. 런타임 테스트를 실행하거나 `source_mcp_version`에서 호환성을 추정하지 않습니다. 옵션을 생략하면 검증된 런타임 목록은 비어 있습니다.

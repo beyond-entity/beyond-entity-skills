@@ -61,3 +61,56 @@ replace an assignment or assume that work status proves a passed test.
   data, user files and AI disclosure permissions distinct.
 - Studio uses its own BE delegation endpoint. Never substitute a general BE
   token, MCP result or local copy for a denied delegated request.
+
+## Durable design imports (MCP 3.2.134+)
+
+Check tools/list for beyond_design_batch. Desktop batch_mode and beyond_batch_stop
+only manage connection reuse. They do not publish or recover semantic changes.
+For a reviewed import with full project write and canvas access, use the active
+project_id on every call. Keep the branch fixed and avoid concurrent edits.
+
+### Desktop connection reuse and safe shutdown
+
+- Discover live tools and check the checkout input schema before using either feature.
+  For repeated local project operations, use
+  `beyond_checkout_project({"project_id":"<active-id>","batch_mode":true})`.
+  Confirm the selected local project and batch mode. Do not send batch_mode to
+  remote checkout. On older MCPs without beyond_design_batch use existing
+  multi-object tools and normal per-call verification. Never assume sync was deferred.
+- batch_mode defaults to false. It reuses connections for local core calls. The
+  desktop edit lock is acquired per call. A quiet connection closes after 30 seconds
+  and reopens on demand. This neither commits a whole import nor ends a design batch.
+- Await outstanding calls. In a finally block call `beyond_batch_stop({})` on the
+  same local session, including on failure. This is safe after idle timeout and
+  preserves project selection, batch mode and committed data. Check out again with
+  batch_mode=false to disable reuse. Never call finish blindly in finally.
+- Example for 110 independent transformations: status → begin → apply 50 → apply 50
+  → apply 10 → verify receipts → finish once → inspect sync and security → stop.
+  Use one batch_id across chunks. Avoid other writes, concurrent chunks, branch
+  switches and unattended pending batches. On interruption, stop sending items,
+  reconnect, inspect status and reconcile first. A new begin discards finished
+  receipts, so never use a new batch to retry an uncertain submission.
+
+### Design batch lifecycle
+
+1. action=status first. If pending, reconcile that batch before starting another.
+   action=begin returns batch_id and replaces the previous finished receipt. Archive
+   previous results first. Keep a stable key per operation, not per delivery attempt.
+2. action=apply with batch_id and 1–50 items. Example item shape (replace IDs):
+   `{"key":"map-01","tool":"beyond_add_transformation_by_sql","arguments":{"processor_id":"...","sql":"...","transformation_name":"..."}}`.
+   Use the nested tool's full current schema, security metadata and evidence.
+   Submit dependent operations only after reading the saved IDs. Each writer commits
+   independently. Drain pages, inspect each item, counts and security warnings.
+   The same key and arguments return saved IDs without re-execution. A changed
+   payload conflicts. Reconcile failed/partial items and send only verified missing
+   work under new keys. Never blindly retry unknown items or restart the import.
+3. After a disconnect, checkout the same project and branch as the same user and
+   read status. Verify persisted objects, including beyond_get_processor with
+   include_transformations=true and both source and target attribute IDs.
+   Resume missing items only. Use finish normally or recover after interruption.
+   Both reconcile the saved design once, without replaying writes or rolling back
+   successful items. Unknown receipts still require manual reconciliation.
+4. Until finished, treat batch_pending as unchecked. Inspect finish/recover semantic_sync, security findings and individual
+   receipts before handoff. If the response was lost or edits followed, verify
+   beyond_check_semantic_schema once. Do not refresh after every item. Finished does not mean
+   all items succeeded or that any security policy was approved.
