@@ -1,5 +1,7 @@
 # Project ontology
 
+On MCP 3.2.135+ check derived_rules entries with processor_output against the real OUTPUT attribute and the expression fingerprint. Preserve repeated operands in order. Require one verified business subject and a single calculated projection for an output-only action. Do not create a table for a returned value. Check semantic_origin before reuse. Report unresolved claims separately from missing expressions, including reviewed direct projections. See [ordered calculation lineage](transformations.md).
+
 Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
 
 

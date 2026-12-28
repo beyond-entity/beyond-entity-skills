@@ -134,3 +134,10 @@ project_id on every call. Keep the branch fixed and avoid concurrent edits.
    receipts before handoff. If the response was lost or edits followed, verify
    beyond_check_semantic_schema once. Do not refresh after every item. Finished does not mean
    all items succeeded or that any security policy was approved.
+
+## Ordered calculation lineage (MCP 3.2.135+)
+
+- Give each SQL source role a distinct alias. Bind the same verified BE object twice for a self-join. Preserve the order of noncommutative arguments and explicit JOIN conditions. Declare the real Processor OUTPUT port before storing the SELECT. Never invent a persistence entity for a returned calculation.
+- Re-read beyond_get_processor with include_transformations=true. Compare projections[].source_operands in 1-based expression order against raw_expression, JOIN roles, source attribute IDs and target attribute ID. Repeated IDs can be valid. source_attributes is a mapping list, not the argument order. A legacy join_recovered role needs a matching stored JOIN and the same source owner. Empty or absent operands do not establish a complete calculation. Review ambiguous roles and nested queries in the source, without guessing missing edges.
+- For a verified output-only calculation with a single business subject, use version: 1 and action with optional meaning, qualification and rationale. Leave direct pass-throughs unset. Do not use an entity claim to represent a processor output. Check beyond_check_semantic_schema and compare derived_rules[].processor_output with the actual output and ordered operands. An annotation is design evidence only. It grants no execution rights and does not establish the computed value. Keep normal PII, encryption and boundary checks.
+- On full-project beyond_get_lineage reads, inspect transformation_evidence[].operand_roles on the matching physical projection edge. Preserve one physical dependency even when multiple roles use that ID. Restricted graphs may omit roles. Verify subtraction in both orders, distinct outputs, filters and negative cases with synthetic data.

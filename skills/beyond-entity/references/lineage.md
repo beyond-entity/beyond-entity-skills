@@ -1,5 +1,7 @@
 # Lineage and impact analysis
 
+On MCP 3.2.135+ a single physical projection edge can carry multiple transformation_evidence[].operand_roles. Compare the 1-based positions and aliases with projections[].source_operands from the Processor. Check join_recovered against the expression and both JOIN bindings. Roles can be omitted on restricted reads or truncated. Never treat missing roles as proof of absence. See [ordered calculation lineage](transformations.md).
+
 Use `beyond_get_lineage` for bounded traversal; initial requests need verified `entity_id` or `attribute_ids`. Choose direction, depth, canvas scope and policy from the task. Up to 64 explicit roots can narrow wide objects. `beyond_get_entity` / `beyond_get_processor` may embed partial lineage, but detail reads default to no lineage.
 
 ## Scope and completeness
