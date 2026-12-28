@@ -1,7 +1,7 @@
 {
   "guide_id": "transformation_design_guide",
-  "guide_revision": "0b329556eb81486a",
-  "source_mcp_version": "3.2.135",
+  "guide_revision": "51fc429b43f22d36",
+  "source_mcp_version": "3.2.136",
   "content": {
     "code_to_transformation": [
       "Scope. Read the current BE project, branch, recent checkpoints, processor contracts, transformations and ontology. Identify the actual source revision and active entry points. Record included and excluded clients, roles, build variants and files. Start a bounded EXTRACTION run for authorized work.",
@@ -13,6 +13,7 @@
     ],
     "frontend_use": "Trace verified frontend use past responses and state, through formatters and event guards to screen, reveal, download (CSV/Excel/PDF), clipboard, storage/cache, print, email, external API or access log. Use a separate SQL projection per handling and destination. Screen rendering uses LOOKUP where allowed, exported artifacts use an existing or predeclared OUTPUT. Preserve real source IDs, transformation names and conditions. Supply other_info.frontend_usage with kind (screen|reveal|download|clipboard|storage|print|email|external_api|log), handling (raw|masked|conditional|derived|unknown), repository-relative source_file, line and optional end_line. Keep guard/log failure evidence in description. Never include samples or credentials. Re-read mappings and preview_semantic_schema(view=protection) for input_reasons, final_uses and final_use_unmapped. No use found is not proof of safety.",
     "scope": "A transformation represents verified data movement or derivation inside or between modeled processors/entities. SQL is BE lineage notation, not a requirement that the runtime executes SQL.",
+    "insert_parameter_lineage": "For calculated INSERT VALUES, declare each named bind as an unambiguous caller INPUT. Verify source_attributes by ID and source_operands by occurrence, including repeated binds. Compare raw_expression and expression_sha256 for operators, parentheses and constants. Check both directions INPUT → OUTPUT → destination with beyond_get_lineage (physical). Check sensitivity, CIA, PII type/level and encryption against inputs and destination. New OUTPUTs inherit design requirements, never runtime or release approval. Conflicting methods/types need explicit review, never a numeric maximum. Legacy parameter_recovered is read-only evidence, path_status=unverified. Recheck current bindings, policy and source revision. Never promote notes or inferred dependencies to verified execution, Instant or AI authorization.",
     "rules": [
       "Review relevant UI, interaction, state, application/service, integration and data-access flows. Do not restrict transformations to processors with runtime SQL or to DAO/Repository.",
       "Model meaningful field mappings, calculations, request arguments, returned results and state changes with beyond_add_transformation_by_sql over verified BE objects/attributes. BE records lineage; it does not execute this SQL.",

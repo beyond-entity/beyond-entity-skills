@@ -1,7 +1,7 @@
 {
   "guide_id": "security_findings_guide",
   "guide_revision": "52d712ddb84804f1",
-  "source_mcp_version": "3.2.135",
+  "source_mcp_version": "3.2.136",
   "content": {
     "tools": [
       "beyond_add_security_findings",
