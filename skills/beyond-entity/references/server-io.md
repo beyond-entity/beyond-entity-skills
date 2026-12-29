@@ -38,3 +38,29 @@ Use this workflow when writing, changing, generating or accepting a server. A ma
 Use the dedicated verifier I/O contract on collector v2 records and independent, authenticated witnesses. Do not inject extended events into the legacy port CLI. Match expected slots including runs with zero events. Compare independent DB and egress observations with logged sites. Transaction finality requires a separate transaction check. Keep release and operating evidence separate. A blocked scenario needs proof of rejection and non-delivery.
 
 Report the revision, generated bindings, tested sites, expected versus observed counts, missing observations, violations, unresolved paths, safe evidence references and the checker version. A known violation stays FAIL even if evidence is also missing. Insufficient proof stays UNVERIFIED. Input and execution errors are separate. PASS covers only the registered scenario. Do not infer deployment approval from a report, test string, diagram or storage acknowledgement.
+
+## 3.2.141 delivery contract
+
+Read beyond_get_context.integration for local capabilities; missing/unknown is not approval.
+For server_io_v1 use the generated BatchSender behind one serialized bounded producer per
+emitter. Use only ordinal observations, never raw values. Bind one test_run_id to run_id;
+a retry of an entire test needs a new ID. Restart with a new approved emitter_id, batch
+and sequence starting at 1. Never continue the previous emitter. Provide a workload-owned
+transport with TLS, no redirects, bounded timeouts, no credential logging. POST identical
+bytes on retry to /internal/io/batches/{batch}. Check the stored response, batch number
+and request_sha256. Send X-IO-Final: 1 and X-IO-Lost-Count on the final batch only.
+A 409 is a conflict, not a retry. Missing final, unavailable sender, crashes, lost events
+or missing receipts are incomplete, never proof of no access. For strict grants use
+GET /internal/io/receipt after closing. Keep the independently trusted witness separate.
+Verify the receipt against every expected emitter with be-verifier and delivery_required=true.
+A storage ACK is never authorization or proof of business commit. Require independent
+evidence for asynchronous children and observation of sensitive egress.
+
+For strict delivery set delivery_required=true on both workload grants and independent
+plans. Fetch /internal/io/receipt?last_batch=N per emitter and attach the complete response
+to the authenticated witness receipts. Require exact run, scope, emitter, build, manifest,
+per-batch hashes and loss counts. Absent or quarantined streams cannot be certified.
+Verify the configured HTTPS deployment origin with the operator before using
+scripts/check_integration.py --be ORIGIN --web WEB_ORIGIN. Compare the renderer digest
+and exact POST/DELETE preflights. Local metadata is not proof of deployed availability,
+role mapping, user delegation, or revocation. Never include credentials in diagnostic URLs.

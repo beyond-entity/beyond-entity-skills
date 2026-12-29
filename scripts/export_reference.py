@@ -108,6 +108,8 @@ def export(source: Path, *, inspect_git: bool = True) -> None:
             "be_mcp_core/design_evidence.py", "be_server/services/design_evidence.py",
             "be_mcp_core/io_manifest.py", "be_mcp_core/io_codegen.py",
             "be_mcp_core/io_delivery.py", "app/routers/io_collector.py",
+            "be_mcp_core/integration_status.py", "be_mcp_core/web/ontology-viewer.js",
+            "app/studio_cors.py", "app/routers/ontology.py", "scripts/check_integration.py",
         )
     ]
     for sub in ("be_mcp_core", "be_server/services", "app/routers", "be_desktop"):
