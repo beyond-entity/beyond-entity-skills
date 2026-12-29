@@ -1,5 +1,7 @@
 # Attribute classifications and security findings
 
+[Server I/O verification](server-io.md) — Check payload protection independently of log redaction. Deny unapproved transmission and keep ambiguous evidence unverified.
+
 ## Security design completion
 
 Treat security metadata as part of every new design and code-to-design extraction. Read `beyond_get_usage_guide(workflow="attribute_security")` and confirm the live tool schema before writing. Inspect existing model and field declarations before changing them.
@@ -91,3 +93,7 @@ Read the live definition of `beyond_update_semantic_expressions`. Inspect the cu
 ## INSERT parameter lineage (MCP 3.2.136+)
 
 Verify sensitivity_level and effective_sensitivity_level, PII type and level, CIA and the full set of required encryption methods for each INPUT → calculated OUTPUT → destination. A newly generated port may inherit stronger restrictions. Multiple methods cannot be ranked. Existing declarations are preserved. A declaration_gap, incomplete path or recovered bind requires review before Instant execution or AI transmission. Classification metadata never proves runtime encryption.
+
+## Reviewing existing design evidence
+
+MCP 3.2.137+ | Use beyond_preview_design_review(project_id, branch, items) on a working branch with full project access. Use kind=lineage, id=INSERT transformation ID and output_id=OUTPUT attribute ID. Compare every operand occurrence, original SQL, destination and current classifications against independent evidence. With explicit reviewer authorization only, use beyond_apply_design_review with the same identity, preview review_hash, decision=confirm or revoke and a non-secret evidence reference. Never send credentials or personal values. Malformed, ambiguous, unauthorized or stale requests must stop. One item per transformation per batch. Never recreate or edit ~bind IDs. Re-read both physical directions and protection. Review validity is recomputed from current evidence. Treat stale, revoked or unresolved inputs as unverified. Distinguish response_complete, traversal_complete and path_status. Design confirmation does not grant runtime, AI or disclosure rights.

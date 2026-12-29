@@ -1,5 +1,7 @@
 # Code, analysis and implementation status
 
+[Server I/O verification](server-io.md) — Pin the assigned design before generation and require a coverage and evidence report before marking server work complete.
+
 Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
 
 

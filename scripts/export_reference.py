@@ -73,7 +73,7 @@ def group(name: str) -> str:
     return "Discovery and reads"
 
 
-def export(source: Path) -> None:
+def export(source: Path, *, inspect_git: bool = True) -> None:
     if not (source / "be_mcp_core" / "definitions.py").is_file():
         raise SystemExit("--source must point to a trusted beserv source checkout")
     # Capture hashes before importing the exact local definition builders.
@@ -95,6 +95,24 @@ def export(source: Path) -> None:
         "be_core/project_db/design_revision.py", "be_server/services/design_revision.py",
     )]
     inputs += sorted((source / "be_mcp_core" / "handlers").glob("*.py"))
+    # Include newly added I/O paths, even when the source snapshot is untracked.
+    io_sources = [
+        source / rel for rel in (
+            "be_desktop/mcp_definition.json", "be_desktop/core_read_handlers.py",
+            "be_mcp_core/skill_protocol.py", "be_mcp_core/skill_package.py",
+            "be_mcp_core/skill_registry.py", "be_mcp_core/skill_discovery.py",
+            "be_mcp_core/skills/be-io-verification/SKILL.md",
+            "be_mcp_core/skills/be-io-verification/references/workflow.md",
+            "be_mcp_core/skills/be-processor-io/SKILL.md",
+            "be_mcp_core/skills/be-processor-io/references/workflow.md",
+            "be_mcp_core/design_evidence.py", "be_server/services/design_evidence.py",
+            "be_mcp_core/io_manifest.py", "be_mcp_core/io_codegen.py",
+            "be_mcp_core/io_delivery.py", "app/routers/io_collector.py",
+        )
+    ]
+    for sub in ("be_mcp_core", "be_server/services", "app/routers", "be_desktop"):
+        io_sources += sorted((source / sub).glob("io_*.py"))
+    inputs += io_sources
     before = {p.relative_to(source).as_posix(): sha(p) for p in inputs if p.is_file()}
     sys.path.insert(0, str(source))
     from be_mcp_core.definitions import load_public_definition_document
@@ -105,6 +123,15 @@ def export(source: Path) -> None:
     definitions = document["definitions"]
     tools = document["tools"]
     names = [tool["name"] for tool in tools]
+    if "beyond_export_io_manifest" in names:
+        if any(not path.is_file() for path in io_sources):
+            raise SystemExit("Incomplete I/O export provenance")
+        desktop = json.loads((source / "be_desktop/mcp_definition.json").read_text())
+        def io_entry(doc):
+            return next(t for t in doc["tools"] if t["name"] == "beyond_export_io_manifest")
+        if (desktop["mcp_server"]["version"] != MCP_SERVER_VERSION or
+                io_entry(desktop)["inputSchema"] != io_entry(document)["inputSchema"]):
+            raise SystemExit("Inconsistent Desktop/server I/O source")
     if len(names) != len(set(names)):
         raise SystemExit("Duplicate public tool names")
     if document["mcp_server"]["version"] != MCP_SERVER_VERSION:
@@ -176,12 +203,12 @@ def export(source: Path) -> None:
         for path in directory.glob("*.json"):
             if path.resolve() not in expected:
                 path.unlink()
-    status = git(source, "status", "--porcelain", "--untracked-files=no")
+    status = git(source, "status", "--porcelain", "--untracked-files=no") if inspect_git else None
     provenance = {
         "schema_version": 1,
         "source_project": "beserv",
         "source_mcp_version": MCP_SERVER_VERSION,
-        "source_git_commit": git(source, "rev-parse", "HEAD"),
+        "source_git_commit": git(source, "rev-parse", "HEAD") if inspect_git else None,
         "source_tracked_worktree_dirty": bool(status) if status is not None else None,
         "basis": "Current working-tree files, dynamically loaded through be_mcp_core.definitions.load_public_definition_document; commit alone is not the full source identity.",
         "source_file_sha256": before,
@@ -203,4 +230,6 @@ def export(source: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
-    export(parser.parse_args().source.resolve())
+    parser.add_argument("--no-git", action="store_true", help="Use only source bytes, without invoking Git")
+    args = parser.parse_args()
+    export(args.source.resolve(), inspect_git=not args.no_git)

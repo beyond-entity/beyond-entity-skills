@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.28"
+  version: "0.1.32"
 ---
 
 # Beyond Entity
@@ -14,6 +14,8 @@ Preserve business meaning, integrity, permissions and execution contracts across
 Use BE as the shared, persistent architecture memory. Keep intended design, verified implementation, proposals and unresolved gaps distinguishable. Access project records through MCP, never by reading or editing `.bemdl` or underlying project databases.
 
 ## Start with current state
+
+Read the lineage and modeling references before reviewing calculated inputs or repairing CHECK bindings. Require independent evidence and explicit approval for any confirmation, repair, promotion or revocation.
 
 1. Discover the connected tools and call `beyond_get_context`. Reuse the intended active project; otherwise list projects and check out a returned ID. Tell the user the returned current branch. Creating a project requires a returned organization with `can_create_project=true`.
 2. On initial connection or resumption, read recent checkpoints, relevant project documents and HUMAN-authored documents not already in context. A checkpoint is a handoff, not a complete record of every edit. Inspect current affected objects before changing them.
@@ -81,11 +83,13 @@ For an exact tool input/output shape, use [the tool index](references/tools.md),
 
 For decision reviews, discover the Gateway contract with `beyond_get_decisions` first. Use [domain-specific metrics](references/ontology.md#decision-metrics) for non-monetary assessments. Missing evidence is unknown, and a result never authorizes execution.
 
-For INSERT calculations on MCP 3.2.136+, verify every named INPUT, generated OUTPUT, and destination in both directions. Review [bind recovery](references/lineage.md) and [output protection](references/security.md) before relying on the result.
+For server generation, edits and completion, read the live be-io-verification workflow and use [server I/O verification](references/server-io.md). Require the assigned confirmed revision, discover beyond_export_io_manifest at build time, reconcile call sites and report missing evidence. Never embed MCP or storage credentials in generated code.
+
+For INSERT calculations on MCP 3.2.137+, verify every named INPUT, generated OUTPUT, and destination in both directions. Review [bind recovery](references/lineage.md) and [output protection](references/security.md) before relying on the result.
 
 For calculations on MCP 3.2.135+, verify ordered source_operands, JOIN aliases and the real OUTPUT against [transformation evidence](references/transformations.md). Never infer argument order from a set of IDs.
 
-Baseline: inspected `beserv` source at MCP **3.2.136**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
+Baseline: inspected `beserv` source at MCP **3.2.139**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.
 

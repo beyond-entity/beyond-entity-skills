@@ -1,0 +1,55 @@
+{
+  "name": "beyond_preview_design_review",
+  "description": "Read-only working design preview. Supply 1-200 items. lineage: id=INSERT transformation ID + output_id=calculated OUTPUT attribute ID. check: id=unbound CHECK ID. legacy_check: id=CHECK ID with predicate in legacy enum. Compare suggested attribute_ids and ordered operands with independent evidence. Never auto-confirm.",
+  "source_mcp_version": "3.2.139",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "lineage",
+                "check",
+                "legacy_check"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "project_id",
+      "branch",
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

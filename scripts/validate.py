@@ -25,7 +25,7 @@ def local_refs(node: object):
             yield from local_refs(child)
 
 
-def validate() -> dict:
+def validate(source: Path | None = None) -> dict:
     body = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert body.startswith("---\nname: beyond-entity\ndescription: "), "Invalid Skill frontmatter"
     assert "[TODO" not in body, "Unfinished Skill scaffold"
@@ -40,6 +40,34 @@ def validate() -> dict:
             assert target.is_file(), f"Broken link: {path}: {raw}"
 
     provenance = json.loads((REF / "source-provenance.json").read_text())
+    if source is not None:
+        source = source.resolve(strict=True)
+        for relative, expected in provenance["source_file_sha256"].items():
+            target = (source / relative).resolve(strict=True)
+            assert target.is_relative_to(source)
+            assert hashlib.sha256(target.read_bytes()).hexdigest() == expected, f"Source drift: {relative}"
+    if (REF / "tools/beyond_export_io_manifest.json").is_file():
+        for name in ("io_codegen", "io_manifest", "io_delivery"):
+            assert f"be_mcp_core/{name}.py" in provenance["source_file_sha256"]
+        for name in ("app/routers/io_collector.py", "be_mcp_core/skill_protocol.py",
+                     "be_mcp_core/skill_registry.py", "be_mcp_core/skill_discovery.py",
+                     "be_mcp_core/skills/be-io-verification/SKILL.md",
+                     "be_mcp_core/skills/be-io-verification/references/workflow.md",
+                     "be_mcp_core/skills/be-processor-io/SKILL.md",
+                     "be_mcp_core/skills/be-processor-io/references/workflow.md"):
+            assert name in provenance["source_file_sha256"], name
+        if source is not None:
+            for folder in ("be_mcp_core", "be_server/services", "app/routers", "be_desktop"):
+                for path in (source / folder).glob("io_*.py"):
+                    assert path.relative_to(source).as_posix() in provenance["source_file_sha256"], path
+        for name in ("implementation", "processors", "security"):
+            assert "server-io.md" in (REF / f"{name}.md").read_text()
+        assert "server-io.md" in body
+        guide_text = (REF / "server-io.md").read_text()
+        usage = json.loads((REF / "tools/beyond_get_usage_guide.json").read_text())
+        workflows = usage["inputSchema"]["properties"]["workflow"]["enum"]
+        for workflow in ("skill_io_verification", "skill_io_verification_workflow"):
+            assert workflow in workflows and workflow in guide_text, workflow
     tools = list((REF / "tools").glob("*.json"))
     assert len(tools) == provenance["public_tool_count"], "Tool count differs"
     output_count = 0
@@ -83,4 +111,7 @@ def validate() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(validate(), ensure_ascii=False, indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, help="Also verify the original beserv source digests")
+    print(json.dumps(validate(parser.parse_args().source), ensure_ascii=False, indent=2))

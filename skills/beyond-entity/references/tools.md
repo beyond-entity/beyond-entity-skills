@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.136; 136 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.139; 139 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -28,6 +28,8 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_get_design_revision](tools/beyond_get_design_revision.json) | `project_id`, `branch` | not declared |
 | [beyond_get_entity](tools/beyond_get_entity.json) | `entity_id` | declared |
 | [beyond_get_processor](tools/beyond_get_processor.json) | `processor_id` | declared |
+| [beyond_preview_design_review](tools/beyond_preview_design_review.json) | `project_id`, `branch`, `items` | not declared |
+| [beyond_apply_design_review](tools/beyond_apply_design_review.json) | `project_id`, `branch`, `items` | not declared |
 | [beyond_repair_relationship_mappings](tools/beyond_repair_relationship_mappings.json) | `project_id`, `relationship_ids` | not declared |
 | [beyond_render_sequence](tools/beyond_render_sequence.json) | `title`, `participants`, `steps` | not declared |
 | [beyond_render_architecture](tools/beyond_render_architecture.json) | `title` | not declared |
@@ -52,6 +54,7 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_export_ontology](tools/beyond_export_ontology.json) | `project_id` | not declared |
 | [beyond_design_batch](tools/beyond_design_batch.json) | `project_id`, `action` | not declared |
 | [beyond_apply_protection_levels](tools/beyond_apply_protection_levels.json) | `project_id`, `review_hash`, `attribute_ids` | not declared |
+| [beyond_export_io_manifest](tools/beyond_export_io_manifest.json) | `project_id`, `branch`, `expected_revision`, `environment` | not declared |
 
 ## MCP review board
 

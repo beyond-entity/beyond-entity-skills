@@ -1,5 +1,7 @@
 # Processor IO and HTTP contracts
 
+[Server I/O verification](server-io.md) — Reconcile handler, caller, callee, every entity access and actual egress against independent code sites. Preserve port and direction.
+
 Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
 
 

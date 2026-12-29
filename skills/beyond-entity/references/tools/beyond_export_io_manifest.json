@@ -1,0 +1,137 @@
+{
+  "name": "beyond_export_io_manifest",
+  "description": "MCP 3.2.138+ beyond_export_io_manifest reads confirmed server design only. Read be-io-verification before generating bindings. Pin expected_revision from beyond_get_design_revision. Supply server_model_ids or processor_ids (max 256 each). Default manifest only. Reassemble every page and verify manifest_bytes and manifest_sha256 before generation. Review partial routes against independent call sites. No runtime MCP, execution authorization, frontend logging or credentials.",
+  "source_mcp_version": "3.2.139",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "project_id": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Project Id",
+        "type": "string"
+      },
+      "branch": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Branch",
+        "type": "string"
+      },
+      "expected_revision": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Expected Revision",
+        "type": "string"
+      },
+      "server_model_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Server Model Ids"
+      },
+      "processor_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S+$",
+              "type": "string"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Processor Ids"
+      },
+      "environment": {
+        "maxLength": 256,
+        "minLength": 1,
+        "pattern": "^\\S+$",
+        "title": "Environment",
+        "type": "string"
+      },
+      "profile": {
+        "const": "server_io_v1",
+        "default": "server_io_v1",
+        "title": "Profile",
+        "type": "string"
+      },
+      "language": {
+        "default": "manifest",
+        "enum": [
+          "rust",
+          "python",
+          "java",
+          "all",
+          "manifest"
+        ],
+        "title": "Language",
+        "type": "string"
+      },
+      "include_example": {
+        "default": false,
+        "title": "Include Example",
+        "type": "boolean"
+      },
+      "include_logging_adapter": {
+        "default": false,
+        "title": "Include Logging Adapter",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "project_id",
+      "branch",
+      "expected_revision",
+      "environment"
+    ],
+    "title": "Export",
+    "type": "object",
+    "anyOf": [
+      {
+        "required": [
+          "server_model_ids"
+        ],
+        "properties": {
+          "server_model_ids": {
+            "type": "array"
+          }
+        }
+      },
+      {
+        "required": [
+          "processor_ids"
+        ],
+        "properties": {
+          "processor_ids": {
+            "type": "array"
+          }
+        }
+      }
+    ]
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

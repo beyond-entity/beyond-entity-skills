@@ -1,10 +1,12 @@
 # Beyond Entity Skills
 
+[Server I/O verification and source checks](skills/beyond-entity/references/server-io.md) · MCP 3.2.139
+
 **English** · [한국어](README_ko.md)
 
 This repository contains a draft Skill for AI clients using Beyond Entity MCP. The Skill source is in `skills/beyond-entity/`. Shared rules live in `SKILL.md`, workflow guidance in `references/`, and tool input/output schemas and help in individual JSON files. Read only the files relevant to the current task.
 
-The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.136**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
+The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.139**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
 
 ## Bulk design imports
 
@@ -35,10 +37,13 @@ Installing the Skill does not establish an MCP connection or acknowledge server 
 Regenerate tool contracts from a trusted local `beserv` checkout using a Python environment with its dependencies installed. The exporter executes the checkout's Python definition builders.
 
 ```sh
-/path/to/beserv/.venv-mcp-build/bin/python scripts/export_reference.py --source /path/to/beserv
-python3 scripts/validate.py
+/path/to/beserv/.venv-mcp-build/bin/python scripts/export_reference.py --source /path/to/beserv --no-git
+python3 scripts/validate.py --source /path/to/beserv
+/path/to/beserv/.venv-mcp-build/bin/python -B scripts/check_server_io.py --source /path/to/beserv
 python3 scripts/build_package.py --output /path/to/package-output
 ```
+
+For an isolated check of a trusted native build, add `--binary /path/to/beyond-entity-mcp` to the check_server_io.py command. It must match the exported version and both public input schemas.
 
 The exporter reads server source without modifying it or accessing project data. It regenerates the tool contracts and selected help snapshots used as the initial migration baseline. Workflow Markdown is maintained in this repository. A future single-source guide integration will require the server to consume a pinned content version from this repository. Existing server Skill and guide sources are still in place.
 
@@ -47,7 +52,7 @@ Validation checks Skill links, JSON references, input/output schema availability
 For a release candidate that has passed runtime verification, record the exact tested version when packaging:
 
 ```sh
-python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version 3.2.136
+python3 scripts/build_package.py --output /path/to/package-output --validated-runtime-version "$TESTED_MCP_VERSION"
 ```
 
 The flag records verification performed by the maintainer. It does not run runtime tests or infer support from `source_mcp_version`. Omitting the flag leaves the validated runtime list empty.
