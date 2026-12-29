@@ -40,6 +40,8 @@ verification of its final revision. Report transaction evidence separately
 from generic tests. Never infer deployment from a push, build, diagram, worker
 statement or planned release. No result authorizes execution or deployment.
 
+For externally enforced transactions require MCP 3.2.142+ with a matching verifier. Confirm live_controls and each corresponding checks[].live_control are PASS in addition to the overall PASS. Missing, stale or incomplete independent runtime measurements require a new observation. Stop on disabled or changed controls, review the installation and reverify. Do not copy CI measurements into runtime receipts or infer freshness from a running process. Recheck on changes and before use.
+
 ### Read confirmed design evidence (3.2.128+)
 
 Check the active project and branch. Compare the assigned BE design revision via

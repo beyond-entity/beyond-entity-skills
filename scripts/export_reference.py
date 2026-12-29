@@ -87,6 +87,7 @@ def export(source: Path, *, inspect_git: bool = True) -> None:
         "be_mcp_core/handlers/semantic_schema.py", "be_mcp_core/handlers/semantic_sync.py",
         "be_mcp_core/lineage_graph.py", "be_mcp_core/handlers/lineage.py",
         "be_mcp_core/version.py", "be_mcp_core/reader_contract.py",
+        "be_mcp_core/release_revision.py", "be_mcp_core/skills/be-project-context/references/workflow.md",
         "be_mcp_core/architecture_tools.py", "be_mcp_core/sequence_renderer.py",
         "be_mcp_core/architecture_renderer.py", "be_mcp_core/architecture_routing.py",
         "be_desktop/mcp_server.py", "be_server/mcp/service.py",
