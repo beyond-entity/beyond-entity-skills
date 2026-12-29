@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.32"
+  version: "0.1.33"
 ---
 
 # Beyond Entity

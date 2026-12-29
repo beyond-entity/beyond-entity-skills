@@ -232,3 +232,9 @@ MCP 3.2.132+ may additionally return reconciliation (be.reconciliation/v1) with 
 ## Quarantine and reviewed restoration
 
 MCP 3.2.133+ quarantine (be.quarantine/v1) is read-only. Check quarantine.blocked before relying on graph results or earlier decisions. MATCHED alone never clears an incident. Missing status is unknown. Stop on a hold, inform the reviewer and revalidate affected decisions after restoration. Only an authorized human in BE can request correction and approve a new signed generation after reconciliation. Never use alternate channels to bypass isolation.
+
+### External enforcement (3.2.140+)
+
+For writes requiring cross-row constraints, external invariants or serialization, ask the owner for each real processor and target. In the confirmed v3 execution_requirements.<function>.external_enforcement list record id, processor, timing (before_write, before_commit or at_commit), max_age_seconds (1..1000000), scope_sha256 (tenant, source, database, revision), control_sha256 (approved installed definition), input_sha256, rule_sha256 and probes (case ID to expected concurrent result SHA-256). Use lowercase hex; no raw data. Missing declarations are not proof of safety.
+
+Check beyond_review_generation for missing bindings. The full verification_template is for authorized reviewers. Never set runtime_verified or create receipts from predictions. Independently observe installation, enabled state, fresh scope and concurrent outcomes for every run. Require be-verifier transaction PASS and pin external_enforcement=true on the corresponding transaction in the trusted release plan. Recheck at release and before actual use. Stale, changed, missing or conflicting observations block promotion. Keep evidence in the controlled CI store. Neither generation A nor a PASS grants write authority.
