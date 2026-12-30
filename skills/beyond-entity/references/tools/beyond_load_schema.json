@@ -1,7 +1,7 @@
 {
   "name": "beyond_load_schema",
   "description": "Start large projects with response_detail=models, then read schema for affected model_ids including upstream dependencies before coding. Default schema includes processor transformations and stable IDs, without lineage details. Use names_and_data_types_only=false for full attributes. Include business semantics in design YAML. Verify beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
-  "source_mcp_version": "3.2.144",
+  "source_mcp_version": "3.2.145",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -3254,6 +3254,11 @@
           },
           "other_info": {
             "type": "object"
+          },
+          "parent_model_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Defaults to child model_id. For two PostgreSQL schemas in one design database, supply the parent model ID. Cross-model edges have no canvas drawing and require all-canvas access."
           },
           "parent_entity_id": {
             "type": "string",

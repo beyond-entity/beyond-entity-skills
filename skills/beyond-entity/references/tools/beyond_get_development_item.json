@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_development_item",
   "description": "Get work content, completion conditions, resource forecast and optionally linked requirements. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.144",
+  "source_mcp_version": "3.2.145",
   "inputSchema": {
     "type": "object",
     "properties": {

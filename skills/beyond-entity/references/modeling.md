@@ -29,6 +29,8 @@ Each entity is atomic but a batch can partially succeed. Inspect the complete cr
 
 ## Relationships and deletion
 
+For PostgreSQL schemas in the same design database, use the child model_id and set parent_model_id per relationship or as a batch default. Omit it for local edges. Verify the database identity and both schemas before writing. Require all-canvas write access. Read back both endpoint models and the ordered FK pairs through design tools. Cross-model edges have no canvas drawing.
+
 Prefer explicit `parent_entity_id` / `parent_attribute_ids` and `child_entity_id` / `child_attribute_ids` after checking the [relationship tool schema](tools/beyond_create_relationships.json). Parent owns the complete PK; child owns the FK. Preserve pair ordering. Legacy `from` / `to` names have surprising direction and alias semantics; never infer their meaning from prefixes.
 
 For verified business entities, set entity_info.semantic_expression to YAML text with

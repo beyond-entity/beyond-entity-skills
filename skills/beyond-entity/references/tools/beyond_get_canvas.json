@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_canvas",
   "description": "Get canvas details with models, entities, and processors. include_diagram_info=true returns saved independent logical/physical model and object layout for the requested canvas only, without creating placements.",
-  "source_mcp_version": "3.2.144",
+  "source_mcp_version": "3.2.145",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -4287,6 +4287,11 @@
           },
           "other_info": {
             "type": "object"
+          },
+          "parent_model_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Defaults to child model_id. For two PostgreSQL schemas in one design database, supply the parent model ID. Cross-model edges have no canvas drawing and require all-canvas access."
           },
           "parent_entity_id": {
             "type": "string",
