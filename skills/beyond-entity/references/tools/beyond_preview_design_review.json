@@ -1,7 +1,7 @@
 {
   "name": "beyond_preview_design_review",
   "description": "Read-only working design preview. Supply 1-200 items. lineage: id=INSERT transformation ID + output_id=calculated OUTPUT attribute ID. check: id=unbound CHECK ID. legacy_check: id=CHECK ID with predicate in legacy enum. Compare suggested attribute_ids and ordered operands with independent evidence. Never auto-confirm.",
-  "source_mcp_version": "3.2.142",
+  "source_mcp_version": "3.2.144",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -116,3 +116,12 @@ project_id on every call. Keep the branch fixed and avoid concurrent edits.
    receipts before handoff. If the response was lost or edits followed, verify
    beyond_check_semantic_schema once. Do not refresh after every item. Finished does not mean
    all items succeeded or that any security policy was approved.
+
+## Scoped schema reads
+
+Check the active runtime's input contract for `beyond_load_schema` first. For remote projects verify support at both ends. Use the existing canvas and targeted object reads on older releases.
+
+- Discover with `response_detail="models"` only when needed. Headers omit all objects. Never treat this as an empty schema or use it to implement a design.
+- Load the affected models and their dependencies with `response_detail="snapshot"`, `model_ids`, `names_and_data_types_only=false` and `include_relationships=true`. Follow cross-model references and read relevant processors and transformations. Omit the model filter when project-wide coverage is required. Assemble and verify every page.
+- Only if the complete previous response is still available to this user in this authorized context, send its `schema_sha256` as `known_schema_sha256` on the identical snapshot request. On `unchanged=true` reuse only that exact projection. On false replace it after assembling the new response. After context loss or a partial response omit the digest. Stop on access denial and discard retained data.
+- The digest says nothing about excluded fields or models. Verify design revisions, permissions, business rules and deployment evidence separately. Do not persist or forward protected data for token savings.

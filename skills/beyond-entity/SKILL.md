@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.35"
+  version: "0.1.36"
 ---
 
 # Beyond Entity
@@ -20,7 +20,7 @@ Read the lineage and modeling references before reviewing calculated inputs or r
 1. Discover the connected tools and call `beyond_get_context`. Reuse the intended active project; otherwise list projects and check out a returned ID. Tell the user the returned current branch. Creating a project requires a returned organization with `can_create_project=true`.
 2. On initial connection or resumption, read recent checkpoints, relevant project documents and HUMAN-authored documents not already in context. A checkpoint is a handoff, not a complete record of every edit. Inspect current affected objects before changing them.
 3. Select only the relevant reference below. Follow the installed server's tool schemas, inline guidance and selected-type guides. This package is a source-derived baseline, not proof of the connected server's capabilities.
-4. Before coding from BE design, call `beyond_load_schema`; keep current processor transformations in working context. For a separate processor read, set `include_transformations=true`. Re-read affected state before writes if another worker may have changed it.
+4. Before coding from BE design, call `beyond_load_schema`. On supported runtimes, discover large projects with `response_detail=models`, then read the affected models and dependencies using `model_ids`. Keep current processor transformations in working context. Follow [scoped rereads](references/project-context.md#scoped-schema-reads) when rechecking. For a separate processor read, set `include_transformations=true`. Re-read affected state before writes if another worker may have changed it.
 
 For bulk design imports and recovery follow [Project context](references/project-context.md).
 Local batch_mode=true reuses connections. Await all operations and call beyond_batch_stop
@@ -89,7 +89,7 @@ For INSERT calculations on MCP 3.2.137+, verify every named INPUT, generated OUT
 
 For calculations on MCP 3.2.135+, verify ordered source_operands, JOIN aliases and the real OUTPUT against [transformation evidence](references/transformations.md). Never infer argument order from a set of IDs.
 
-Baseline: inspected `beserv` source at MCP **3.2.139**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
+Baseline: inspected `beserv` source at MCP **3.2.144**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.
 
