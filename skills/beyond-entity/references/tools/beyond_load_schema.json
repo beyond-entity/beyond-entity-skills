@@ -1,7 +1,7 @@
 {
   "name": "beyond_load_schema",
   "description": "Start large projects with response_detail=models, then read schema for affected model_ids including upstream dependencies before coding. Default schema includes processor transformations and stable IDs, without lineage details. Use names_and_data_types_only=false for full attributes. Include business semantics in design YAML. Verify beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
-  "source_mcp_version": "3.2.152",
+  "source_mcp_version": "3.2.153",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -3214,7 +3214,9 @@
               "1_TO_M_MAN",
               "1_TO_M_IDE",
               "1_TO_1_MAN",
-              "1_TO_1_IDE"
+              "1_TO_1_IDE",
+              "one_to_one_optional",
+              "1_TO_1_OPT"
             ],
             "description": "Required. Cardinality alone cannot determine optionality or identifying semantics. Choose one of the listed values explicitly."
           },
@@ -3253,7 +3255,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Legacy form (no from_attribute_ids): CHILD FK IDs, despite the to_ prefix. Paired form with from_attribute_ids: PARENT PK IDs. Prefer explicit parent_attribute_ids/child_attribute_ids."
+            "description": "Legacy form (no from_attribute_ids): CHILD FK IDs, despite the to_ prefix. Paired form with from_attribute_ids: PARENT key column IDs. Prefer explicit parent_attribute_ids/child_attribute_ids."
           },
           "relationship_description": {
             "type": "string",
@@ -3269,7 +3271,7 @@
           },
           "parent_entity_id": {
             "type": "string",
-            "description": "Explicit parent entity ID. Parent owns the PK; child owns the FK."
+            "description": "Explicit parent entity ID. Parent owns the referenced key and child owns the FK."
           },
           "attribute_mappings": {
             "type": "array",
@@ -3308,7 +3310,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Existing parent attribute IDs, in matching pair order. Parent must supply the complete PK."
+            "description": "Existing parent attribute IDs, in matching pair order. Use the full PK or the complete ordered UNIQUE selected by parent_constraint_id."
           },
           "parent_attribute_id": {
             "type": "string",
@@ -3316,7 +3318,7 @@
           },
           "child_entity_id": {
             "type": "string",
-            "description": "Explicit child entity ID. Parent owns the PK; child owns the FK."
+            "description": "Explicit child entity ID. Parent owns the referenced key and child owns the FK."
           },
           "child_attribute_ids": {
             "type": "array",
@@ -3325,7 +3327,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Existing child attribute IDs, in matching pair order. Parent must supply the complete PK."
+            "description": "Existing child attribute IDs, in matching pair order. Use the full PK or the complete ordered UNIQUE selected by parent_constraint_id."
           },
           "child_attribute_id": {
             "type": "string",
@@ -3338,7 +3340,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Paired from/to form: CHILD FK IDs; to_attribute_ids then denotes PARENT PK IDs. Without this field, legacy to_attribute_ids denotes CHILD FK IDs."
+            "description": "Paired from/to form: CHILD FK IDs; to_attribute_ids then denotes PARENT key column IDs. Without this field, legacy to_attribute_ids denotes CHILD FK IDs."
           },
           "on_delete": {
             "type": "string",
@@ -3361,6 +3363,20 @@
               "NO_ACTION"
             ],
             "description": "on_delete/on_update are NOT supported BE relationship behavior settings. Inputs are preserved only as reference metadata in relationship other_info. Creation and FK/relationship reads return other_info and metadata_guide when these keys are present. They may inform source SQL analysis or code/DDL authoring; BE does not apply or guarantee these rules. relationship_description remains the separate supported relationship description."
+          },
+          "parent_constraint_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "child_unique_constraint_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "SIMPLE"
+            ]
           }
         },
         "required": [
@@ -3430,7 +3446,7 @@
             ]
           }
         ],
-        "description": "Create FK relationships. Use attribute_mappings or paired IDs for composite keys. Child-only inputs require unique matching physical names. On AMBIGUOUS_COMPOSITE_KEY_MAPPING verify pairs and retry explicitly. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the complete PK; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
+        "description": "Create FK relationships. Use attribute_mappings or paired IDs for composite keys. Child-only inputs require unique matching physical names. On AMBIGUOUS_COMPOSITE_KEY_MAPPING verify pairs and retry explicitly. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the PK or the selected unconditional UNIQUE in full; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
       },
       "sorting_item": {
         "type": "object",

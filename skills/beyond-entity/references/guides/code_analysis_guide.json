@@ -1,7 +1,7 @@
 {
   "guide_id": "code_analysis_guide",
   "guide_revision": "115bf92485df56cf",
-  "source_mcp_version": "3.2.152",
+  "source_mcp_version": "3.2.153",
   "content": {
     "comparison": "For an actual design comparison, start EXTRACTION with source_commit or source_snapshot_hash and precise scope. At finish set result_summary.architecture_comparison to PARTIAL for limited coverage or DIFFERENCES for verified divergence. Reserve MATCHED for completed FULL PROJECT extraction with no unresolved targets, a clean commit or snapshot and explicit comparison. get_code_analysis.project_comparison is the latest project observation, not live source freshness. Recheck after design or source changes. A checkpoint is not a comparison.",
     "workflow": "start_code_analysis -> analyze -> finish_code_analysis -> get_code_analysis",

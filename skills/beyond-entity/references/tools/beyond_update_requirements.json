@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_requirements",
   "description": "Atomically update existing requirements by requirement_code. Update content/status/DEV_PHASE/priority/interview notes; preserve omitted fields. Reflect only confirmed review conclusions. Default response_detail=compact. Use full for complete records. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.152",
+  "source_mcp_version": "3.2.153",
   "inputSchema": {
     "type": "object",
     "properties": {

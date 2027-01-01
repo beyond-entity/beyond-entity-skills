@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_model",
   "description": "For model reuse or creation, discover be-model-design via skills/list or resources/list and read its SKILL.md and references/workflow.md via resources/read. Get model details with entities and processors. Defaults to detail_level='name-only' for compact hierarchy with IDs, logical names, and physical names. Use compact for IDs/names only, or full for detailed model/entity/processor data. Relationships and constraints require explicit flags even with full detail. sections distinguishes omitted data from empty results. include_design_guidance=false removes authoring guidance. Before architecture writes, read the model_storage_design_guide and acceptable_processors returned by model creation/retrieval. Use verified source, configuration, specifications or explicit user requirements; never guess missing classes, routes, framework or subtype. Omit unknown optional values and ask for required information. Guide delivery is session-scoped by guide_id and guide_revision: first delivery includes delivery=full and content, subsequent responses use delivery=reference without content. MUST read and follow full content. A paged guide counts as delivered only after every page is returned. If context was lost, use the details call (beyond_get_definitions, mode=full, include_examples=true) to retrieve the full guide again. A new session, changed revision or expired delivery cache resends content. Delivery records do not prove the AI read it. Never retry model creation merely to recover expired pages; re-read the model. Set include_transformations=true with detail_level=full to include processor transformation bodies, item definitions and reference identities. Assemble all response pages before using a model cache. Review domain_review for legacy CHECKs, unverified choices and pill candidates. For models request full detail with all constraints and inspect statistics.domain_review. Never infer transitions or menu options from SQL.",
-  "source_mcp_version": "3.2.152",
+  "source_mcp_version": "3.2.153",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -4216,7 +4216,9 @@
               "1_TO_M_MAN",
               "1_TO_M_IDE",
               "1_TO_1_MAN",
-              "1_TO_1_IDE"
+              "1_TO_1_IDE",
+              "one_to_one_optional",
+              "1_TO_1_OPT"
             ],
             "description": "Required. Cardinality alone cannot determine optionality or identifying semantics. Choose one of the listed values explicitly."
           },
@@ -4255,7 +4257,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Legacy form (no from_attribute_ids): CHILD FK IDs, despite the to_ prefix. Paired form with from_attribute_ids: PARENT PK IDs. Prefer explicit parent_attribute_ids/child_attribute_ids."
+            "description": "Legacy form (no from_attribute_ids): CHILD FK IDs, despite the to_ prefix. Paired form with from_attribute_ids: PARENT key column IDs. Prefer explicit parent_attribute_ids/child_attribute_ids."
           },
           "relationship_description": {
             "type": "string",
@@ -4271,7 +4273,7 @@
           },
           "parent_entity_id": {
             "type": "string",
-            "description": "Explicit parent entity ID. Parent owns the PK; child owns the FK."
+            "description": "Explicit parent entity ID. Parent owns the referenced key and child owns the FK."
           },
           "attribute_mappings": {
             "type": "array",
@@ -4310,7 +4312,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Existing parent attribute IDs, in matching pair order. Parent must supply the complete PK."
+            "description": "Existing parent attribute IDs, in matching pair order. Use the full PK or the complete ordered UNIQUE selected by parent_constraint_id."
           },
           "parent_attribute_id": {
             "type": "string",
@@ -4318,7 +4320,7 @@
           },
           "child_entity_id": {
             "type": "string",
-            "description": "Explicit child entity ID. Parent owns the PK; child owns the FK."
+            "description": "Explicit child entity ID. Parent owns the referenced key and child owns the FK."
           },
           "child_attribute_ids": {
             "type": "array",
@@ -4327,7 +4329,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Existing child attribute IDs, in matching pair order. Parent must supply the complete PK."
+            "description": "Existing child attribute IDs, in matching pair order. Use the full PK or the complete ordered UNIQUE selected by parent_constraint_id."
           },
           "child_attribute_id": {
             "type": "string",
@@ -4340,7 +4342,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Paired from/to form: CHILD FK IDs; to_attribute_ids then denotes PARENT PK IDs. Without this field, legacy to_attribute_ids denotes CHILD FK IDs."
+            "description": "Paired from/to form: CHILD FK IDs; to_attribute_ids then denotes PARENT key column IDs. Without this field, legacy to_attribute_ids denotes CHILD FK IDs."
           },
           "on_delete": {
             "type": "string",
@@ -4363,6 +4365,20 @@
               "NO_ACTION"
             ],
             "description": "on_delete/on_update are NOT supported BE relationship behavior settings. Inputs are preserved only as reference metadata in relationship other_info. Creation and FK/relationship reads return other_info and metadata_guide when these keys are present. They may inform source SQL analysis or code/DDL authoring; BE does not apply or guarantee these rules. relationship_description remains the separate supported relationship description."
+          },
+          "parent_constraint_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "child_unique_constraint_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "match_type": {
+            "type": "string",
+            "enum": [
+              "SIMPLE"
+            ]
           }
         },
         "required": [
@@ -4432,7 +4448,7 @@
             ]
           }
         ],
-        "description": "Create FK relationships. Use attribute_mappings or paired IDs for composite keys. Child-only inputs require unique matching physical names. On AMBIGUOUS_COMPOSITE_KEY_MAPPING verify pairs and retry explicitly. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the complete PK; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
+        "description": "Create FK relationships. Use attribute_mappings or paired IDs for composite keys. Child-only inputs require unique matching physical names. On AMBIGUOUS_COMPOSITE_KEY_MAPPING verify pairs and retry explicitly. Prefer explicit child_entity_id/child_attribute_ids and parent_entity_id/parent_attribute_ids, plus required relationship_type. Parent IDs must cover the PK or the selected unconditional UNIQUE in full; child IDs are reused, not duplicated. Legacy from_entity_id=child, to_entity_id=parent; legacy to_attribute_ids (without from_attribute_ids) unusually denotes CHILD FK IDs. Paired from_attribute_ids/to_attribute_ids instead belongs to each matching entity. cardinality alone is insufficient; choose optional/mandatory/identifying explicitly. The tool creates the FK constraint and RELATION references; do not duplicate them with beyond_add_constraints. Each relationship is atomic; inspect created_relationships and failed, retry only failed items."
       },
       "sorting_item": {
         "type": "object",
