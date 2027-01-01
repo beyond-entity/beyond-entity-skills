@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_development_plan",
   "description": "Update an existing plan. Omitted fields preserve values; null clears optional fields. Identity cannot change. Default response_detail=compact. Use full for complete records. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.150",
+  "source_mcp_version": "3.2.152",
   "inputSchema": {
     "type": "object",
     "properties": {

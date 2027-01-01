@@ -1,7 +1,7 @@
 {
   "name": "beyond_rename_fk_constraints",
   "description": "Preview physical FK renames with changes [{relationship_id,constraint_id,expected_name,new_name}]. Apply the identical list with apply=true and preview_hash. Atomic, requires full project write and all canvases. Keeps logical names, mappings, IDs and layout.",
-  "source_mcp_version": "3.2.150",
+  "source_mcp_version": "3.2.152",
   "inputSchema": {
     "type": "object",
     "properties": {
