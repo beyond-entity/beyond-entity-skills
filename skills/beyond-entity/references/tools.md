@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.148; 141 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.149; 142 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -30,6 +30,7 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_get_processor](tools/beyond_get_processor.json) | `processor_id` | declared |
 | [beyond_preview_design_review](tools/beyond_preview_design_review.json) | `project_id`, `branch`, `items` | not declared |
 | [beyond_apply_design_review](tools/beyond_apply_design_review.json) | `project_id`, `branch`, `items` | not declared |
+| [beyond_rename_fk_constraints](tools/beyond_rename_fk_constraints.json) | `project_id`, `changes` | not declared |
 | [beyond_repair_relationship_mappings](tools/beyond_repair_relationship_mappings.json) | `project_id`, `relationship_ids` | not declared |
 | [beyond_render_sequence](tools/beyond_render_sequence.json) | `title`, `participants`, `steps` | not declared |
 | [beyond_render_architecture](tools/beyond_render_architecture.json) | `title` | not declared |

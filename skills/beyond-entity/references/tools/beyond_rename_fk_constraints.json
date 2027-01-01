@@ -1,0 +1,61 @@
+{
+  "name": "beyond_rename_fk_constraints",
+  "description": "Preview physical FK renames with changes [{relationship_id,constraint_id,expected_name,new_name}]. Apply the identical list with apply=true and preview_hash. Atomic, requires full project write and all canvases. Keeps logical names, mappings, IDs and layout.",
+  "source_mcp_version": "3.2.149",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "changes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "properties": {
+            "relationship_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "constraint_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "new_name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "relationship_id",
+            "constraint_id",
+            "expected_name",
+            "new_name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "apply": {
+        "type": "boolean",
+        "default": false
+      },
+      "preview_hash": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_id",
+      "changes"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

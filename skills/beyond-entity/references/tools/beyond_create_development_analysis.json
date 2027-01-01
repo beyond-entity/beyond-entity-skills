@@ -1,7 +1,7 @@
 {
   "name": "beyond_create_development_analysis",
   "description": "Create a new analysis code for each analysis/reanalysis. Chat output may be HTML/PDF/PPT but ANALYSIS_CONTENT MUST be full Markdown, never binary/base64/HTML document or just a link. Save representative forecasts and consistent structured OTHER_INFO together. Existing codes are rejected. Default response_detail=compact. Use full for complete records. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.148",
+  "source_mcp_version": "3.2.149",
   "inputSchema": {
     "type": "object",
     "properties": {
