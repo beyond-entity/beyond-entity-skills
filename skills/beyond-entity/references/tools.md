@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.145; 139 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.148; 141 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -55,6 +55,8 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_design_batch](tools/beyond_design_batch.json) | `project_id`, `action` | not declared |
 | [beyond_apply_protection_levels](tools/beyond_apply_protection_levels.json) | `project_id`, `review_hash`, `attribute_ids` | not declared |
 | [beyond_export_io_manifest](tools/beyond_export_io_manifest.json) | `project_id`, `branch`, `expected_revision`, `environment` | not declared |
+| [beyond_list_canvases](tools/beyond_list_canvases.json) | — | not declared |
+| [beyond_render_canvas](tools/beyond_render_canvas.json) | `canvas_id` | not declared |
 
 ## MCP review board
 

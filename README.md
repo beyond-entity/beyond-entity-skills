@@ -6,7 +6,7 @@
 
 This repository contains a draft Skill for AI clients using Beyond Entity MCP. The Skill source is in `skills/beyond-entity/`. Shared rules live in `SKILL.md`, workflow guidance in `references/`, and tool input/output schemas and help in individual JSON files. Read only the files relevant to the current task.
 
-The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.145**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
+The reference baseline comes from the actual public definition loader and guide/help implementations in `beserv`, at source MCP version **3.2.148**. This baseline does not establish compatibility with a deployed server. See [source provenance](skills/beyond-entity/references/source-provenance.json) for source hashes. Tools without a declared `outputSchema` have a null output schema, so missing output contracts are explicit.
 
 ## Bulk design imports
 

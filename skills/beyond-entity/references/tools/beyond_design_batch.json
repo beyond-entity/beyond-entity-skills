@@ -1,7 +1,7 @@
 {
   "name": "beyond_design_batch",
-  "description": "Bulk design import in the active project and branch. begin returns batch_id. apply accepts ordered items (key, tool, arguments) using the original public tool contracts. Each write commits independently. Inspect every receipt and read back IDs. Duplicate keys never re-execute. Use status after interruption, inspect unknown and partial writes before retrying only confirmed omissions with new keys. finish or recover synchronizes schema.yaml and security once. No rollback or execution approval. Only explicit apply items defer sync. Full project read and write access required.",
-  "source_mcp_version": "3.2.145",
+  "description": "Bulk design import in the active project and branch. begin returns batch_id. apply accepts ordered items (key, tool, arguments) using the original public tool contracts. Each write commits independently. Inspect every receipt and read back IDs. Duplicate keys never re-execute. Use status after interruption, inspect unknown and partial writes before retrying only confirmed omissions with new keys. Remote finish/recover synchronizes once. Local finish/recover closes receipts only (remote_only, security unchecked). No rollback or execution approval. Only explicit apply items defer sync. Full project read and write access required.",
+  "source_mcp_version": "3.2.148",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,

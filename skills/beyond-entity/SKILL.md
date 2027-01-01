@@ -1,9 +1,11 @@
 ---
 name: beyond-entity
-description: Use Beyond Entity MCP to inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
+description: Use Beyond Entity MCP to arrange ERD canvases, inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.37"
+  version: "0.1.40"
 ---
+
+For an existing BE canvas use the [original canvas workflow](references/diagram-rendering.md). Discover `beyond_list_canvases` and `beyond_render_canvas` first. Do not generate a new architecture view or change layout to open an existing design.
 
 # Beyond Entity
 
@@ -14,6 +16,8 @@ Preserve business meaning, integrity, permissions and execution contracts across
 Use BE as the shared, persistent architecture memory. Keep intended design, verified implementation, proposals and unresolved gaps distinguishable. Access project records through MCP, never by reading or editing `.bemdl` or underlying project databases.
 
 ## Start with current state
+
+Check beyond_get_context project_scope and capabilities. Ontology generation, synchronization and management require a remote project. Local design writes keep existing files unchanged. semantic_sync.status=remote_only is not a failure or proof of freshness. Never retry a committed edit to force sync. Ontology procedures apply only to remote projects. See [migration](references/project-context.md#project-scope-mcp-32147).
 
 Read the lineage and modeling references before reviewing calculated inputs or repairing CHECK bindings. Require independent evidence and explicit approval for any confirmation, repair, promotion or revocation.
 
@@ -67,7 +71,7 @@ Use `beyond_get_design_revision` (3.2.124+) for work assigned against a confirme
 | Architecture/sequence HTML, code-based Transformation filtering and saved WebViews | [Diagram rendering](references/diagram-rendering.md) |
 | Project selection, context recovery, project documents | [Project context](references/project-context.md) |
 | Ontology expressions, schema graph, vocabulary and provenance | [Ontology](references/ontology.md) |
-| Model/type selection, entities, attributes, constraints, relationships | [Modeling](references/modeling.md) |
+| Model/type selection, entities, attributes, constraints, relationships and ERD canvas layout | [Modeling](references/modeling.md) |
 | Processor INPUT/LOOKUP/OUTPUT, HTTP routes, nested contracts | [Processors and contracts](references/processors.md) |
 | SQL notation, transformation names, cross-layer flows and parser errors | [Transformations](references/transformations.md) |
 | Impact analysis, lineage continuations and completeness | [Lineage](references/lineage.md) |
@@ -89,7 +93,7 @@ For INSERT calculations on MCP 3.2.137+, verify every named INPUT, generated OUT
 
 For calculations on MCP 3.2.135+, verify ordered source_operands, JOIN aliases and the real OUTPUT against [transformation evidence](references/transformations.md). Never infer argument order from a set of IDs.
 
-Baseline: inspected `beserv` source at MCP **3.2.145**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
+Baseline: inspected `beserv` source at MCP **3.2.148**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.
 

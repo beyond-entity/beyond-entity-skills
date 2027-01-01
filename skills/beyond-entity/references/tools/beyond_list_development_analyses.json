@@ -1,7 +1,7 @@
 {
   "name": "beyond_list_development_analyses",
   "description": "List report summaries without large Markdown content or large OTHER_INFO. Multiple analysis codes per plan are supported. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.145",
+  "source_mcp_version": "3.2.148",
   "inputSchema": {
     "type": "object",
     "properties": {

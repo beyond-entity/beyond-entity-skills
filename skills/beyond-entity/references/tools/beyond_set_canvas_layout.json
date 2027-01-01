@@ -1,7 +1,7 @@
 {
   "name": "beyond_set_canvas_layout",
   "description": "Set positions for entities and processors on canvas.",
-  "source_mcp_version": "3.2.145",
+  "source_mcp_version": "3.2.148",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -223,7 +223,7 @@
       },
       "recalculate": {
         "type": "object",
-        "description": "Instead of providing positions, ask server to auto-calculate layout. Cannot be combined with logical_canvas/physical_canvas.",
+        "description": "Save a new layout for entire selected sheets. For tabular entity-model canvases use algorithm=erd. Omit models, logical_canvas and physical_canvas.",
         "properties": {
           "target": {
             "type": "string",
@@ -235,11 +235,20 @@
             "default": "both",
             "description": "Which sheet(s) to recalculate"
           },
+          "anchor_entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "description": "ERD only. Distinct entity IDs on this canvas. Omit for automatic hubs per model. Anchors may move."
+          },
           "algorithm": {
             "type": "string",
             "enum": [
               "hierarchical",
               "force_directed",
+              "erd",
               "grid"
             ],
             "default": "hierarchical"

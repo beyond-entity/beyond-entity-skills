@@ -1,7 +1,7 @@
 {
   "name": "beyond_list_development_plans",
   "description": "List development plans and their status/constraints, with pagination. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.145",
+  "source_mcp_version": "3.2.148",
   "inputSchema": {
     "type": "object",
     "properties": {

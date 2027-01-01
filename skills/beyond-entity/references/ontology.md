@@ -1,5 +1,14 @@
 # Project ontology
 
+## Project scope (MCP 3.2.147+)
+
+Check beyond_get_context project_scope and capabilities. Ontology generation, synchronization and management require a remote project. Local design writes keep existing files unchanged. semantic_sync.status=remote_only is not a failure or proof of freshness. Never retry a committed edit to force sync.
+
+This rule takes precedence over ontology instructions below. Local projects retain architecture, intrinsic semantic_expression metadata, lineage, SQL, checkpoints and design batches. Use beyond_load_schema for design. Read legacy artifacts with beyond_get_semantic_files only as historical evidence. Do not generate, validate, publish or edit a local ontology, even via alternate tools. A local finish or recover closes receipts only. Security remains unchecked. Never infer permission from a capability or skip protection checks.
+
+For migration, obtain authorization for the destination organization and data transfer. Finish or recover pending batches, then import the original .bemdl via platform project creation. Preserve the original. Check out the returned remote ID and verify its branch, access and transferred schema, vocabulary and provenance. Run beyond_check_semantic_schema, review differences before authorized refresh, then recheck. Revalidate evidence, approvals and Gateway bindings separately. Do not assume ongoing synchronization between local and remote. If context is ambiguous, verify scope before proceeding.
+
+
 On MCP 3.2.135+ check derived_rules entries with processor_output against the real OUTPUT attribute and the expression fingerprint. Preserve repeated operands in order. Require one verified business subject and a single calculated projection for an output-only action. Do not create a table for a returned value. Check semantic_origin before reuse. Report unresolved claims separately from missing expressions, including reviewed direct projections. See [ordered calculation lineage](transformations.md).
 
 Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.

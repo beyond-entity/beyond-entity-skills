@@ -1,0 +1,53 @@
+{
+  "name": "beyond_render_canvas",
+  "description": "Display one original BE canvas without saving or re-layout. Use PNG for chat. Confirm AI disclosure separately. HTML/SVG and typed scene JSON are available to authorized clients.",
+  "source_mcp_version": "3.2.148",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "canvas_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sheet": {
+        "type": "string",
+        "enum": [
+          "logical",
+          "physical"
+        ],
+        "default": "logical"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "png",
+          "html",
+          "svg",
+          "json"
+        ],
+        "default": "png"
+      },
+      "focus_id": {
+        "type": "string",
+        "description": "Optional visible entity or processor ID to frame with immediate neighbors."
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "paged"
+        ],
+        "default": "auto",
+        "description": "Transport delivery for large HTML results. Resources request full delivery."
+      }
+    },
+    "required": [
+      "canvas_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

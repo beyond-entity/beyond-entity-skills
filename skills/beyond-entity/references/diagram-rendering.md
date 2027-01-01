@@ -1,4 +1,15 @@
-# Code-verified diagram rendering
+# BE canvases and generated diagrams
+
+## Existing BE canvas · MCP 3.2.148+
+
+For a request to **open an existing canvas**, use the read-only path below before the generated-flow workflow.
+
+1. Discover `beyond_list_canvases` and `beyond_render_canvas` on the active runtime and remote host. Check project and branch. Page using coverage.next_offset and resolve a visible canvas by name and ID. Disambiguate duplicate names. Do not inspect the project file directly.
+2. Check permission to disclose design metadata to the AI and chat recipients. Viewing a Studio canvas does not grant AI or download rights. If approval is unknown, keep the design in the authorized human viewer. Never relay bearer tokens or owner links.
+3. Use `beyond_render_canvas(canvas_id=…,sheet="logical",format="png")` for chat. Use `sheet="physical"` for the physical sheet. Optional `focus_id` frames a visible entity or processor and direct neighbors. HTML provides a read-only pan, zoom and search viewer. Use SVG for authorized vector output. Request JSON only for explicit structured analysis and handle paged responses.
+4. The source is the working sheet. A render is neither design approval nor verified implementation. Missing routes are calculated and theme defaults may differ. Empty canvas, missing deployment and denied access are distinct. Never create a snapshot, relayout boxes or substitute a generated diagram to satisfy an open request. For delegated viewing call canvases/list, detail and render with the selected branch and revision. Refresh detail after HTTP 409. Stop on 403.
+
+## Generated diagrams
 
 Before calling either `beyond_render_architecture` or `beyond_render_sequence`, read
 BOTH the relevant source code and latest BE definitions through MCP. Use the live

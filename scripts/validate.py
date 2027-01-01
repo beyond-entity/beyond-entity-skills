@@ -46,6 +46,13 @@ def validate(source: Path | None = None) -> dict:
             target = (source / relative).resolve(strict=True)
             assert target.is_relative_to(source)
             assert hashlib.sha256(target.read_bytes()).hexdigest() == expected, f"Source drift: {relative}"
+    if "be_core/erd_layout.py" in provenance["source_file_sha256"]:
+        layout = json.loads((REF / "tools/beyond_set_canvas_layout.json").read_text())
+        recalc = layout["inputSchema"]["properties"]["recalculate"]["properties"]
+        assert "erd" in recalc["algorithm"]["enum"]
+        assert recalc["anchor_entity_ids"]["uniqueItems"] is True
+        assert "anchor_entity_ids" in (REF / "modeling.md").read_text()
+        assert "erd_layout" in (REF / "guides/design_navigation_guide.json").read_text()
     if (REF / "tools/beyond_export_io_manifest.json").is_file():
         for name in ("io_codegen", "io_manifest", "io_delivery"):
             assert f"be_mcp_core/{name}.py" in provenance["source_file_sha256"]

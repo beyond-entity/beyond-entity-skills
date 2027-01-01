@@ -1,7 +1,7 @@
 {
   "guide_id": "design_navigation_guide",
-  "guide_revision": "f72c125619e8f122",
-  "source_mcp_version": "3.2.145",
+  "guide_revision": "d75063a847e83af4",
+  "source_mcp_version": "3.2.148",
   "content": {
     "rules": [
       "Check runtime support here. Model allowlists cover one model only.",
@@ -9,6 +9,7 @@
       "React frontend uses react_application. Use Tauri only when requested or verified.",
       "Remote catalog governs remote support. Missing types may require deployment."
     ],
+    "erd_layout": "For a saved tabular ERD, read beyond_get_canvas with include_diagram_info=true before and after beyond_set_canvas_layout. Use recalculate.algorithm=erd with optional distinct anchor_entity_ids on that canvas. Choose target explicitly. This moves all entities on the selected sheets.",
     "models": [
       {
         "model_storage_type": "mysql",
@@ -306,9 +307,9 @@
     "ontology": {
       "generation_review": "Before generation read attribute_security_guide.generation_review via beyond_get_definitions and call beyond_review_generation. Check combined outputs, recipients and AI boundaries. Missing evidence never grants permission. Review is not execution approval.",
       "security_completion": "Read attribute_security_guide. Resolve model exposure, criticality and each attribute's PII type and level, encryption, sensitivity and CIA, including processor IO. Report unresolved security_review items even for a current schema.",
-      "design_and_extraction": "Check the existing ontology first. Include intrinsic semantic_expression YAML when designing or extracting supported business concepts, child-to-parent predicates and transformation actions. Keep evidence and inferred proposals separate.",
-      "verification": "Inspect semantic_sync after writes. Use beyond_check_semantic_schema after design, extraction and external edits. Correct BE with beyond_update_semantic_expressions and reconcile with beyond_refresh_semantic_schema. Recheck unresolved or unconfirmed evidence.",
-      "implementation": "Read schema.yaml via beyond_get_semantic_files and the enabled environment via beyond_get_data_graph_targets. Generate idempotent node and edge writes using verified identities, full composite keys, predicates, deletion handling and the chosen sync mode. Never invent missing targets, secrets or bindings."
+      "design_and_extraction": "Record intrinsic semantic_expression YAML for concepts, child-to-parent predicates and actions. Separate proposals from evidence. Check remote ontology first.",
+      "verification": "beyond_get_context.project_scope: local preserves files (remote_only, unchecked). Remote: beyond_check_semantic_schema after edits, beyond_refresh_semantic_schema if authorized. Recheck evidence.",
+      "implementation": "Remote: read beyond_get_semantic_files and beyond_get_data_graph_targets. Verify enabled target, identities, full keys, predicates, deletes and sync mode. Write idempotently. Never invent secrets or bindings."
     },
     "risk_review": [
       "Before risk review read security_findings_guide.risk_review via beyond_get_definitions. Inspect protection paths including approved risks. Recheck changed evidence. Missing or truncated paths remain unresolved."

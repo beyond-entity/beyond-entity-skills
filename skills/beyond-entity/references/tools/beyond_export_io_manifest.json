@@ -1,7 +1,7 @@
 {
   "name": "beyond_export_io_manifest",
   "description": "MCP 3.2.141+ includes bounded sender adapters. Use test_run_id as run_id, new emitter per restart and reconcile be.io.receipt/v1 with independent evidence. beyond_export_io_manifest reads confirmed server design only. Read be-io-verification before generating bindings. Pin expected_revision from beyond_get_design_revision. Supply server_model_ids or processor_ids (max 256 each). Default manifest only. Reassemble every page and verify manifest_bytes and manifest_sha256 before generation. Review partial routes against independent call sites. No runtime MCP, execution authorization, frontend logging or credentials.",
-  "source_mcp_version": "3.2.145",
+  "source_mcp_version": "3.2.148",
   "inputSchema": {
     "additionalProperties": false,
     "properties": {

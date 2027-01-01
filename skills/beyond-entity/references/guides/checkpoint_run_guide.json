@@ -1,7 +1,7 @@
 {
   "guide_id": "checkpoint_run_guide",
   "guide_revision": "408037584d616c1f",
-  "source_mcp_version": "3.2.145",
+  "source_mcp_version": "3.2.148",
   "content": {
     "run_flow": [
       "Read newest checkpoint cp_at; create one only if absent.",

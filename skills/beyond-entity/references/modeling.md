@@ -1,5 +1,17 @@
 # Models, entities and relationships
 
+## Arrange a saved ERD canvas
+
+1. For a request to arrange tables, check that the connected `beyond_set_canvas_layout` schema advertises `recalculate.algorithm=erd`. Check the actual remote runtime separately. Use only an authorized tabular entity-model canvas. For an application screen or a rendered architecture diagram use the corresponding workflow.
+2. Read `beyond_get_canvas` with `canvas_id`, `include_relationships=true` and `include_diagram_info=true`. Retain both sheets for comparison. Resolve the core tables to distinct entity IDs present on this canvas. Omit `anchor_entity_ids` for automatic selection by distinct connected neighbors per model. Anchors guide placement and can move. They do not limit the set of moved boxes.
+3. This write replaces positions across the selected sheets. Preserve manual layouts unless rearrangement was requested. Use `logical_only` or `physical_only` for one sheet. The default `both` updates both. Do not mix recalculation with explicit models or coordinates. ERD ignores spacing overrides. For example, substitute the returned IDs in this logical-only request.
+
+```json
+{"canvas_id":"<canvas_id>","recalculate":{"algorithm":"erd","target":"logical_only","anchor_entity_ids":["<entity_id_1>","<entity_id_2>"]}}
+```
+
+4. Models are arranged separately using relationships drawn on the canvas. Cross-model links cannot pull tables together. Check the write result and read the canvas again, including after an interrupted response. Compare the model offsets and model-relative entity positions, entity IDs and untouched sheet. Report the canvas, sheets, chosen or automatic anchors and any missing placements. Do not infer a new relationship from proximity.
+
 Follow [Security design completion](security.md) for both design and extraction. Review exposure, criticality, PII type/level, encryption, sensitivity and all CIA fields, including nested processor IO. Check security_input_warning and security_review even if schema.yaml is current. Report unresolved fields separately.
 
 

@@ -1,5 +1,14 @@
 # Project context
 
+## Project scope (MCP 3.2.147+)
+
+Check beyond_get_context project_scope and capabilities. Ontology generation, synchronization and management require a remote project. Local design writes keep existing files unchanged. semantic_sync.status=remote_only is not a failure or proof of freshness. Never retry a committed edit to force sync.
+
+This rule takes precedence over ontology instructions below. Local projects retain architecture, intrinsic semantic_expression metadata, lineage, SQL, checkpoints and design batches. Use beyond_load_schema for design. Read legacy artifacts with beyond_get_semantic_files only as historical evidence. Do not generate, validate, publish or edit a local ontology, even via alternate tools. A local finish or recover closes receipts only. Security remains unchecked. Never infer permission from a capability or skip protection checks.
+
+For migration, obtain authorization for the destination organization and data transfer. Finish or recover pending batches, then import the original .bemdl via platform project creation. Preserve the original. Check out the returned remote ID and verify its branch, access and transferred schema, vocabulary and provenance. Run beyond_check_semantic_schema, review differences before authorized refresh, then recheck. Revalidate evidence, approvals and Gateway bindings separately. Do not assume ongoing synchronization between local and remote. If context is ambiguous, verify scope before proceeding.
+
+
 ## Connect and recover
 
 Call `beyond_get_context` first. Its compact response is model-level context, not full entity/processor detail. Inspect the active project, branch, permissions, checkout state and relevant document hints. If a project is absent, call `beyond_list_projects`, then `beyond_checkout_project` with an actual returned project ID. Checkout returns a project overview; announce the branch from the response. Do not switch a correctly selected project merely because a repository directory has a different name: one BE project can span multiple code repositories.
@@ -87,7 +96,7 @@ project_id on every call. Keep the branch fixed and avoid concurrent edits.
   preserves project selection, batch mode and committed data. Check out again with
   batch_mode=false to disable reuse. Never call finish blindly in finally.
 - Example for 110 independent transformations: status → begin → apply 50 → apply 50
-  → apply 10 → verify receipts → finish once → inspect sync and security → stop.
+  → apply 10 → verify receipts → finish once → verify remote_only locally or inspect remote sync and security → stop.
   Use one batch_id across chunks. Avoid other writes, concurrent chunks, branch
   switches and unattended pending batches. On interruption, stop sending items,
   reconnect, inspect status and reconcile first. A new begin discards finished
