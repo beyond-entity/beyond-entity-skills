@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_canvas",
   "description": "Get canvas details with models, entities, and processors. include_diagram_info=true returns saved independent logical/physical model and object layout for the requested canvas only, without creating placements.",
-  "source_mcp_version": "3.2.149",
+  "source_mcp_version": "3.2.150",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -754,8 +754,15 @@
               "object",
               "null"
             ],
-            "description": "Preserved relationship metadata. on_delete/on_update are reference annotations, not supported BE behaviors.",
-            "additionalProperties": true
+            "description": "Preserved relationship metadata. on_delete/on_update are reference annotations, not supported BE behaviors. PostgreSQL Unique/Index: where is an optional local column predicate. Omit for unconditional keys.",
+            "additionalProperties": true,
+            "properties": {
+              "where": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              }
+            }
           },
           "relationship_description": {
             "type": [

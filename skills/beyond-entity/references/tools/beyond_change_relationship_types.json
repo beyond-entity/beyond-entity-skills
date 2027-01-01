@@ -1,0 +1,62 @@
+{
+  "name": "beyond_change_relationship_types",
+  "description": "Preview mandatory FK cardinality edits in place. changes: [{relationship_id,expected_type,new_type}] using one_to_one_mandatory and one_to_many_mandatory. Check conditional_keys and unconditional_keys. No DDL or key changes. Apply the original changes with apply=true and preview_hash after authorization. Requires full write and all canvases.",
+  "source_mcp_version": "3.2.150",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string"
+      },
+      "changes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "properties": {
+            "relationship_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_type": {
+              "type": "string",
+              "enum": [
+                "one_to_one_mandatory",
+                "one_to_many_mandatory"
+              ]
+            },
+            "new_type": {
+              "type": "string",
+              "enum": [
+                "one_to_one_mandatory",
+                "one_to_many_mandatory"
+              ]
+            }
+          },
+          "required": [
+            "relationship_id",
+            "expected_type",
+            "new_type"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "apply": {
+        "type": "boolean",
+        "default": false
+      },
+      "preview_hash": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "project_id",
+      "changes"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

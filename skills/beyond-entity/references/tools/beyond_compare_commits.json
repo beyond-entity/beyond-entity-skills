@@ -1,7 +1,7 @@
 {
   "name": "beyond_compare_commits",
   "description": "Compare two commits.",
-  "source_mcp_version": "3.2.149",
+  "source_mcp_version": "3.2.150",
   "inputSchema": {
     "type": "object",
     "properties": {

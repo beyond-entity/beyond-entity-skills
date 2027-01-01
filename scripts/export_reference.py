@@ -91,6 +91,7 @@ def export(source: Path, *, inspect_git: bool = True) -> None:
         "be_server/services/project_import.py", "be_core/project_db/schema_store.py",
         "be_core/erd_layout.py", "be_mcp_core/skills/be-model-design/SKILL.md",
         "be_mcp_core/skills/be-model-design/references/workflow.md",
+        "be_mcp_core/skills/be-entity-attributes/references/workflow.md",
         "be_mcp_core/version.py", "be_mcp_core/reader_contract.py",
         "be_mcp_core/release_revision.py", "be_mcp_core/skills/be-project-context/references/workflow.md",
         "be_mcp_core/canvas_renderer.py", "be_mcp_core/canvas_view.py",
