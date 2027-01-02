@@ -1,7 +1,7 @@
 {
   "guide_id": "diagram_rendering_guide",
   "guide_revision": "d5864d139d1b9a1d",
-  "source_mcp_version": "3.2.157",
+  "source_mcp_version": "3.2.158",
   "content": {
     "existing_canvas": "For a working BE canvas, discover beyond_list_canvases and beyond_render_canvas on both endpoints. Choose the returned canvas_id and logical or physical sheet. Use PNG for chat only when AI disclosure is authorized. Use Studio canvases/list, detail, render with live delegation for human viewing. Never substitute generated diagrams, expose raw scenes as AI context or infer approval from a rendering.",
     "delegated_sharing": "MCP 3.2.127+: use beyond_get_architecture_view with sharing_only=true and expected_binding for owner review. No share is authorized by review. Never forward owner URLs or local files. Recheck the delegated list, detail, HTML and AI scopes separately before each use.",

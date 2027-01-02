@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_development_plan",
   "description": "Get a plan; optionally include bounded requirements/items/report summaries. Each included collection has its own total/has_more/next_offset. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.157",
+  "source_mcp_version": "3.2.158",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_apply_physical_changes",
   "description": "MCP 3.2.154+ beyond_apply_physical_changes: require Desktop 3.2.155+ for remote forwarding of explicit nested nulls. Include expected_default even when null. Never substitute zero or an empty string. Supported scope is atomic PostgreSQL Check, unconditional Unique and integer Default. From 3.2.157 use a separate Relationship-only batch for atomic FK creation. Use child model_id per item, explicit constraint_name and relationship_name, existing ordered attribute_mappings, match_type=SIMPLE and optional parent_model_id. Verify key IDs and optionality, compare planned_relationships and historical evidence before apply. Avoid beyond_create_relationships for preservation. Never infer approval from a new relationship. Use semantic_mode=preserve. Preview first. Compare working_sha256 and saved_schema_sha256 with the reviewed state, existing vs additional semantic changes and representative mismatches. Only after authorization send identical changes, apply=true and preview_hash. Never fall back to individual writes, design batch or automatic refresh. On conflict or lost reply re-read all IDs and values before any retry. Preservation is not approval. Local projects never generate ontology.",
-  "source_mcp_version": "3.2.157",
+  "source_mcp_version": "3.2.158",
   "inputSchema": {
     "type": "object",
     "properties": {

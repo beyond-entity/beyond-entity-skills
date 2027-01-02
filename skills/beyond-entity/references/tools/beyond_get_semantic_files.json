@@ -1,7 +1,7 @@
 {
   "name": "beyond_get_semantic_files",
   "description": "Local files are preserved snapshots only. Read project-wide working ontology files with exact text, byte counts, SHA-256 and missing names. Requires all-canvas access. Use include_content=false for metadata only.",
-  "source_mcp_version": "3.2.157",
+  "source_mcp_version": "3.2.158",
   "inputSchema": {
     "type": "object",
     "properties": {

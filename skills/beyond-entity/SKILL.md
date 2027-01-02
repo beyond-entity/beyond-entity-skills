@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to arrange ERD canvases, inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.48"
+  version: "0.1.49"
 ---
 
 For an existing BE canvas use the [original canvas workflow](references/diagram-rendering.md). Discover `beyond_list_canvases` and `beyond_render_canvas` first. Do not generate a new architecture view or change layout to open an existing design.
