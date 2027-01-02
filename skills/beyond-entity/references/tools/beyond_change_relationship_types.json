@@ -1,7 +1,7 @@
 {
   "name": "beyond_change_relationship_types",
   "description": "Preview mandatory FK cardinality edits in place. changes: [{relationship_id,expected_type,new_type}] using one_to_one_mandatory and one_to_many_mandatory. Check conditional_keys and unconditional_keys. No DDL or key changes. Apply the original changes with apply=true and preview_hash after authorization. Requires full write and all canvases. For an atomic type and wording change on MCP 3.2.152+, use beyond_change_relationship_types with relationship_id, expected_type, new_type, separate relationship_description and complete semantic_expression YAML plus expected containing both original texts verbatim (including nulls). Review both texts independently, key restrictions and mapping. Never copy one text into the other automatically. Apply only the original changes with apply=true and preview_hash. Re-read after conflict or lost response. Never split this operation into multiple writes.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "beyond_apply_design_review",
   "description": "After explicit reviewer authorization only. Atomically apply 1-200 previewed items. Include each review_hash, non-secret evidence and decision: lineage confirm/revoke, check bind or legacy_check promote. Include output_id for lineage, independently checked attribute_ids for CHECK. Re-read. Not a grant of execution, access or disclosure.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {

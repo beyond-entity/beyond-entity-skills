@@ -1,7 +1,7 @@
 {
   "name": "beyond_list_canvases",
   "description": "List visible working BE design canvases, not generated diagrams. Read only.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {

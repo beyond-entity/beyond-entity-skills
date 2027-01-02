@@ -1,7 +1,7 @@
 {
   "name": "beyond_load_schema",
   "description": "Start large projects with response_detail=models, then read schema for affected model_ids including upstream dependencies before coding. Default schema includes processor transformations and stable IDs, without lineage details. Use names_and_data_types_only=false for full attributes. Include business semantics in design YAML. Verify beyond_check_semantic_schema and review beyond_get_data_graph_targets before implementation.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {

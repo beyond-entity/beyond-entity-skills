@@ -1,7 +1,7 @@
 {
   "name": "beyond_update_requirement_review",
   "description": "Edit review text only. Authenticated author and project write permission are required; another participant author/name cannot be supplied. Default response_detail=compact. Use full for complete records. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {

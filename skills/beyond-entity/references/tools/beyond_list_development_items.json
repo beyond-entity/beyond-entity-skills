@@ -1,7 +1,7 @@
 {
   "name": "beyond_list_development_items",
   "description": "List items by plan, linked requirement or status. Each DEV_ITEM_ID is returned once; shared work must not be double-counted. Current/next guides and server-generated values included.",
-  "source_mcp_version": "3.2.155",
+  "source_mcp_version": "3.2.157",
   "inputSchema": {
     "type": "object",
     "properties": {
