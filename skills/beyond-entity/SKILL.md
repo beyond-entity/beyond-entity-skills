@@ -2,7 +2,7 @@
 name: beyond-entity
 description: Use Beyond Entity MCP to arrange ERD canvases, inspect and maintain project architecture, entities, processor contracts and transformations; implement or review code against BE designs; and manage BE requirements, analysis and checkpoints. Use when the task involves a Beyond Entity project or its modeled code.
 metadata:
-  version: "0.1.44"
+  version: "0.1.46"
 ---
 
 For an existing BE canvas use the [original canvas workflow](references/diagram-rendering.md). Discover `beyond_list_canvases` and `beyond_render_canvas` first. Do not generate a new architecture view or change layout to open an existing design.
@@ -93,7 +93,7 @@ For INSERT calculations on MCP 3.2.137+, verify every named INPUT, generated OUT
 
 For calculations on MCP 3.2.135+, verify ordered source_operands, JOIN aliases and the real OUTPUT against [transformation evidence](references/transformations.md). Never infer argument order from a set of IDs.
 
-Baseline: inspected `beserv` source at MCP **3.2.148**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
+Baseline: inspected `beserv` source at MCP **3.2.155**. See [source provenance](references/source-provenance.json) for source hashes and the source working-tree state. Always check the live tool list and input schema, even at the same version. Desktop and server differ in Git operations and some model, checkout, overview and layout inputs. Confirm source-only features are deployed before use.
 
 Current `guide_id` / `guide_revision` tracking records delivery, not comprehension or local Skill installation. This Skill does not implement a server-side read gate. Do not claim an acknowledgement or bypass a server prerequisite; no proposed `be_help`, capability or acknowledgement-token API is assumed to exist.
 

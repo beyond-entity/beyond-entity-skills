@@ -1,7 +1,7 @@
 {
   "guide_id": "design_navigation_guide",
   "guide_revision": "d75063a847e83af4",
-  "source_mcp_version": "3.2.153",
+  "source_mcp_version": "3.2.155",
   "content": {
     "rules": [
       "Check runtime support here. Model allowlists cover one model only.",

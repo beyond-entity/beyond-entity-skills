@@ -1,0 +1,190 @@
+{
+  "name": "beyond_apply_physical_changes",
+  "description": "MCP 3.2.154+ beyond_apply_physical_changes: require Desktop 3.2.155+ for remote forwarding of explicit nested nulls. Include expected_default even when null. Never substitute zero or an empty string. Supported scope is atomic PostgreSQL Check, unconditional Unique and integer Default only. Use semantic_mode=preserve. Preview first. Compare working_sha256 and saved_schema_sha256 with the reviewed state, existing vs additional semantic changes and representative mismatches. Only after authorization send identical changes, apply=true and preview_hash. Never fall back to individual writes, design batch or automatic refresh. On conflict or lost reply re-read all IDs and values before any retry. Preservation is not approval. Local projects never generate ontology.",
+  "source_mcp_version": "3.2.155",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "branch": {
+        "type": "string",
+        "minLength": 1
+      },
+      "semantic_mode": {
+        "type": "string",
+        "enum": [
+          "preserve"
+        ]
+      },
+      "changes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "Check"
+                  ]
+                },
+                "entity_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "constraint_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attribute_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "check_expression": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "entity_id",
+                "constraint_name",
+                "attribute_ids",
+                "columns",
+                "check_expression"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "Unique"
+                  ]
+                },
+                "entity_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "constraint_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attribute_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "kind",
+                "entity_id",
+                "constraint_name",
+                "attribute_ids",
+                "columns"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "Default"
+                  ]
+                },
+                "entity_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attribute_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected_default": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default_value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "kind",
+                "entity_id",
+                "attribute_id",
+                "column",
+                "expected_default",
+                "default_value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "apply": {
+        "type": "boolean",
+        "default": false
+      },
+      "preview_hash": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "project_id",
+      "branch",
+      "semantic_mode",
+      "changes"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": null,
+  "output_schema_declared": false,
+  "output_contract_note": "No outputSchema is declared by the inspected public source definition. Consult live help and actual results; do not infer a missing output contract."
+}

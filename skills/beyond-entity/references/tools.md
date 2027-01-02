@@ -1,6 +1,6 @@
 # Tool input/output and Help index
 
-Source baseline: MCP 3.2.153; 143 tools. Read only the relevant tool JSON.
+Source baseline: MCP 3.2.155; 144 tools. Read only the relevant tool JSON.
 
 Each file contains the tool description/help, self-contained inputSchema and declared outputSchema. Required columns below show top-level fields only; nested and conditional requirements remain in the schema. A missing declared output is explicit, not an empty response. Prefer live definitions for the connected runtime.
 
@@ -82,6 +82,7 @@ Each file contains the tool description/help, self-contained inputSchema and dec
 | [beyond_compare_branches](tools/beyond_compare_branches.json) | `base_branch` | not declared |
 | [beyond_compare_commits](tools/beyond_compare_commits.json) | `base_commit` | not declared |
 | [beyond_get_commit_history](tools/beyond_get_commit_history.json) | — | not declared |
+| [beyond_apply_physical_changes](tools/beyond_apply_physical_changes.json) | `project_id`, `branch`, `semantic_mode`, `changes` | not declared |
 
 ## Ontology
 
